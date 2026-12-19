@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Mẫu sản phẩm\ndesign_models" as design_models {
+ id : PK
+}
+entity "Dòng đơn hàng\norder_items" as order_items {
+ id : PK
+ design_model_id : FK [NULL]
+ quantity
+}
+entity "Tồn kho thành phẩm\nfinished_goods_inventory" as finished_goods_inventory {
+ design_model_id : PK, FK
+ on_hand_quantity
+ version
+}
+entity "Lượng giữ hiện hành\norder_item_reservations" as order_item_reservations {
+ id : PK
+ order_item_id : FK, UQ
+ design_model_id : FK
+ reserved_quantity
+}
+entity "Biến động tồn kho\ninventory_movements" as inventory_movements {
+ id : PK
+ design_model_id : FK
+ quantity_delta
+}
+entity "Lịch sử giữ hàng\nreservation_events" as reservation_events {
+ id : PK
+ reservation_id : FK
+ quantity_before / quantity_after
+}
+design_models "1" -- "0..1" finished_goods_inventory
+design_models "0..1" -- "0..*" order_items
+finished_goods_inventory "1" -- "0..*" inventory_movements
+finished_goods_inventory "1" -- "0..*" order_item_reservations
+order_items "1" -- "0..1" order_item_reservations
+order_item_reservations "1" -- "0..*" reservation_events
+@enduml

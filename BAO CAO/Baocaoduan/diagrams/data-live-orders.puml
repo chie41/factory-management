@@ -1,0 +1,38 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Khách hàng\ncustomers" as customers {
+ id : PK
+ customer_code : UQ
+ name
+}
+entity "Đơn hàng\norders" as orders {
+ id : PK
+ customer_id : FK
+ order_code : UQ
+ status
+}
+entity "Dòng sản phẩm\norder_items" as order_items {
+ id : PK
+ order_id : FK [NULL]
+ ledger_id : FK [NULL]
+ design_model_id : FK [NULL]
+ quantity
+}
+entity "Mẫu sản phẩm\ndesign_models" as design_models {
+ id : PK
+ code : UQ
+}
+customers "1" -- "0..*" orders
+orders "0..1" -- "0..*" order_items
+design_models "0..1" -- "0..*" order_items
+@enduml

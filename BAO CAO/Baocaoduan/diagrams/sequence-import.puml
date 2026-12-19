@@ -1,0 +1,40 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+skinparam roundcorner 8
+
+actor "Người nhập" as U
+boundary "Giao diện" as UI
+control "Dịch vụ nhập Excel" as S
+control "Bộ đọc tệp" as P
+database "Cơ sở dữ liệu" as D
+U -> UI: Chọn tệp và yêu cầu xem trước
+UI -> S: Gửi yêu cầu phân tích
+S -> P: Đọc sheet và chuẩn hóa dòng
+P --> S: Dòng hợp lệ, cảnh báo, lỗi
+S -> D: Đọc khách và dấu vết đã nhập
+D --> S: Dữ liệu đối chiếu
+S --> UI: Kết quả xem trước
+UI --> U: Hiển thị dữ liệu cần kiểm tra
+note over S,D: Xem trước không ghi giao dịch nghiệp vụ
+U -> UI: Kiểm tra và xác nhận nhập
+UI -> S: Yêu cầu xác nhận
+S -> S: Kiểm tra điều kiện và dữ liệu nguồn
+alt Đủ điều kiện
+ S -> D: Bắt đầu giao dịch; ghi dữ liệu và dấu vết
+ alt Thành công
+  D --> S: Xác nhận hoàn tất
+  S --> UI: Kết quả nhập
+ else Ghi dữ liệu thất bại
+  D --> S: Hoàn tác
+  S --> UI: Báo lỗi, không ghi dở dang
+ end
+else Chưa đủ điều kiện
+ S --> UI: Báo lỗi hoặc yêu cầu kiểm tra lại
+end
+UI --> U: Hiển thị kết quả
+
+@enduml

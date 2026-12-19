@@ -1,0 +1,42 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Người thao tác\nusers" as users {
+ id : PK
+ username : UQ
+}
+entity "Phiên tịnh vàng\ngold_refining_sessions" as gold_refining_sessions {
+ id : PK
+ business_date : UQ
+ status
+ version
+ created_by : FK
+ layout_snapshot
+}
+entity "Lịch sử phiên\ngold_refining_session_events" as gold_refining_session_events {
+ id : PK
+ session_id : FK
+ actor_id : FK
+ action
+}
+entity "Phiên bản biểu mẫu\ngold_refining_layout_versions" as gold_refining_layout_versions {
+ id : PK
+ effective_from : UQ
+ changed_by : FK
+ template
+}
+users "1" -- "0..*" gold_refining_sessions
+gold_refining_sessions "1" -- "0..*" gold_refining_session_events
+users "1" -- "0..*" gold_refining_session_events
+users "1" -- "0..*" gold_refining_layout_versions
+gold_refining_layout_versions ..> gold_refining_sessions : chép biểu mẫu vào JSON
+@enduml

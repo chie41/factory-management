@@ -1,0 +1,62 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Người dùng" as U
+participant "Màn hình đơn hàng" as UI
+participant "API đơn hàng" as S
+database "Cơ sở dữ liệu" as DB
+loop Chưa tạo được đơn hàng
+ U -> UI: Nhập thông tin và nhấn Tạo đơn hàng
+ activate UI
+ UI --> U: Hiển thị xác nhận tạo đơn
+ deactivate UI
+ alt Hủy xác nhận
+  U -> UI: Chọn Hủy
+  activate UI
+  UI --> U: Đóng hộp thoại; giữ form và dữ liệu
+  deactivate UI
+ else Xác nhận tạo đơn
+  U -> UI: Chọn Tạo đơn hàng
+  activate UI
+  UI -> S: Gửi dữ liệu đơn và các dòng hàng
+  activate S
+  S -> S: Kiểm tra quyền và dữ liệu
+  alt Yêu cầu bị từ chối
+   S --> UI: Nội dung cần kiểm tra
+   UI --> U: Giữ form để điều chỉnh
+  else Hợp lệ
+   S -> DB: Lưu đơn và các dòng nhất quán
+   activate DB
+   DB --> S: Kết quả hoàn tất hoặc hoàn tác
+   deactivate DB
+   alt Thành công
+    S --> UI: Đơn đã tạo
+    UI --> U: Hiển thị đơn trên màn hình tổng hợp
+   else Lỗi lưu
+    S --> UI: Lỗi tạo đơn; không lưu dở dang
+    UI --> U: Giữ dữ liệu để thử lại
+   end
+  end
+  deactivate S
+  deactivate UI
+ end
+end
+@enduml

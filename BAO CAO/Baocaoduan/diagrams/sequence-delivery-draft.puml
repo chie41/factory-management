@@ -1,0 +1,66 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Người được cấp quyền" as U
+participant "Màn hình kết quả giao hàng" as UI
+participant "API kết quả giao hàng" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Chọn đơn và mở kết quả giao hàng
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Đọc đơn, kết quả và phiên bản phiếu
+activate DB
+DB --> S: Thông tin đơn và phiếu
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị số đặt và số giao thực tế
+deactivate UI
+
+opt In phiếu trước khi giao (A1)
+ U -> UI: Yêu cầu in phiếu
+ activate UI
+ UI --> U: Phiếu giấy theo thông tin đơn
+ deactivate UI
+ note over UI,DB: Không đổi trạng thái; không tạo giao dịch\nkhách hàng.
+end
+loop Nhập / bổ sung kết quả trước khi xác nhận
+ U -> UI: Nhập số giao thực tế; nhấn Lưu
+ activate UI
+ UI -> S: Số liệu và phiên bản phiếu
+ activate S
+ S -> DB: Kiểm tra điều kiện; lưu số liệu chưa\nxác nhận
+ activate DB
+ DB --> S: Kết quả lưu / từ chối / hoàn tác
+ deactivate DB
+ alt Thành công
+  S --> UI: Kết quả chưa xác nhận
+  UI --> U: Sửa tiếp / lưu tạm / chuyển xác nhận
+ else Không đủ điều kiện / xung đột / lỗi
+  S --> UI: Lý do; giữ dữ liệu đã lưu trước đó
+  UI --> U: Giữ nội dung nhập để kiểm tra lại
+ end
+ deactivate S
+ deactivate UI
+end
+note over UI,DB: Lưu số liệu chưa khóa phiếu và chưa ghi sổ\nkhách hàng.
+@enduml

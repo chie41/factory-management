@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+
+hide circle
+hide methods
+entity customers
+entity customers_ledger
+entity design_model_groups
+entity design_models
+entity boms
+entity bom_items
+entity components
+customers ||--o{ customers_ledger
+design_model_groups |o--o{ design_models
+design_models ||--o{ boms
+boms ||--o{ bom_items
+components |o--o{ bom_items
+
+@enduml

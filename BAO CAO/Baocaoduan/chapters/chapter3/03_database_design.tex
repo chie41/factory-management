@@ -1,0 +1,8 @@
+% !TeX root = ../../main.tex
+\section{Thiết kế cơ sở dữ liệu}
+Cơ sở dữ liệu được tổ chức theo mô hình quan hệ trên PostgreSQL. Các bảng được chia theo nhóm nghiệp vụ, bao gồm tài khoản và phân quyền, danh mục sản phẩm, đơn hàng và giữ hàng, giao hàng, sổ khách hàng và thanh toán, sản xuất và tịnh vàng. Khóa chính, khóa ngoại và các ràng buộc dữ liệu bảo đảm thông tin giữa các nhóm được liên kết nhất quán.
+
+Phần này trình bày lược đồ quan hệ và cấu trúc các bảng trọng tâm. Các quan hệ được giải thích cùng ví dụ nghiệp vụ nhằm làm rõ cách lưu trữ, tra cứu và cập nhật dữ liệu trong các ca sử dụng đã mô tả.
+
+\input{chapters/chapter3/database/relational_schema}
+\input{chapters/chapter3/database/table_details}

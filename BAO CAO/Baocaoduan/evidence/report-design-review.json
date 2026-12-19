@@ -1,0 +1,13 @@
+{
+  "scope": "Report database design aligned with use-case specifications",
+  "detailed_tables": 33,
+  "relational_diagrams": 10,
+  "database_modified": false,
+  "application_modified": false,
+  "design_changes": [
+    "manual stock reservations and inventory history",
+    "one payment with multiple ledger allocations",
+    "draft delivery result before ledger confirmation"
+  ],
+  "note": "The PostgreSQL snapshot and CSV files remain historical source evidence; updated report design is described in LaTeX tables and PlantUML diagrams."
+}

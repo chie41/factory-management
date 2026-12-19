@@ -1,0 +1,74 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Quản lý sản xuất" as U
+participant "Màn hình kết quả sản xuất" as UI
+participant "API kết quả sản xuất" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Chọn lô, công đoạn và phiếu giao\nviệc
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Đọc công việc và kết quả lũy kế
+activate DB
+DB --> S: Thông tin công việc và kết quả hiện\ntại
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị dữ liệu để ghi nhận
+deactivate UI
+
+loop Ghi nhận và rà soát
+ U -> UI: Nhập giao nguyên liệu / vàng
+ activate UI
+ alt Chỉ giao nguyên liệu (A1)
+  UI --> U: Giao nguyên liệu; chưa hoàn thành\nviệc
+ else Có kết quả toàn bộ hoặc từng phần
+  U -> UI: Nhập sản lượng, trọng lượng, thu hồi
+  UI -> UI: Đối chiếu giao - nhận - còn giữ
+  UI --> U: Hiển thị kết quả và phần chưa đối\nsoát
+  note over UI,S: Thiếu số liệu: chưa chốt đối soát;\nkhông mặc định vàng chưa trả là hao hụt.
+ end
+ U -> UI: Rà soát, giải trình và yêu cầu lưu
+ UI --> U: Hiển thị tổng hợp để xác nhận
+ alt Hủy xác nhận
+  U -> UI: Hủy
+  UI --> U: Giữ dữ liệu chưa lưu
+ else Xác nhận
+  U -> UI: Xác nhận kết quả
+  UI -> S: Dữ liệu và phiên bản công việc
+  activate S
+  S -> DB: Kiểm tra hiện hành và điều kiện đối\nsoát; lưu phát sinh, kết quả và lịch\nsử
+  activate DB
+  DB --> S: Kết quả và trạng thái phù hợp
+  deactivate DB
+  alt Thành công
+   S --> UI: Giao nhận, sản lượng và tiến độ mới
+   UI --> U: Hiển thị kết quả lũy kế
+  else Bị từ chối hoặc lỗi lưu
+   S --> UI: Từ chối hoặc hoàn tác; lý do
+   UI --> U: Giữ dữ liệu để kiểm tra lại
+  end
+  deactivate S
+ end
+ deactivate UI
+end
+@enduml

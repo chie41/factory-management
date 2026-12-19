@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Mở tạo lô hoặc điều chỉnh kế\nhoạch;
+:Chọn mẫu; tải quy trình hiệu\nlực\nvà phiên bản vào bản nháp;
+repeat
+ :Nhập / sửa số lượng, thời\ngian, ghi chú;\nrà soát quy trình riêng của\nlô;
+ if (Phân công thợ ngay?) then (Có)
+  :Chọn thợ cho một phần\nhoặc toàn bộ công đoạn;
+ else (Không)
+  :Để trống phân công; có thể bổ\nsung sau;
+ endif
+ if (Chọn thao tác?) then (Hủy)
+  :Xác nhận bỏ dữ liệu chưa lưu\nnếu có;
+  if (Bỏ thay đổi?) then (Có)
+   :Quay về danh sách; không lưu\nlần sửa;
+   stop
+  else (Không)
+   :Tiếp tục nhập bản nháp;
+  endif
+ else (Tạo / lưu lô)
+  :Kiểm tra quyền, kế hoạch, quy\ntrình,\nphiên bản và phân công nếu\ncó;\nlưu kế hoạch cùng dữ liệu\nliên quan nếu hợp lệ;
+  if (Lưu thành công?) then (Có)
+   :Thông báo đã lưu kế hoạch,\nquy trình,\nphân công và lịch sử nhất\nquán;
+  else (Không)
+   :Từ chối / hoàn tác; báo lỗi\nhoặc xung đột;
+  endif
+ endif
+ backward :Giữ bản nháp để sửa hoặc đối\nchiếu nguồn;
+repeat while (Chưa lưu thành công?) is (Có) not (Không)
+:Mở chi tiết lô; hiển thị kế\nhoạch\nvà tình trạng phân công;
+stop
+@enduml

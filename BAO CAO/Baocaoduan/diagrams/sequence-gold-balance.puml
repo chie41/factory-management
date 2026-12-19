@@ -1,0 +1,68 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Tổng quản lý" as U
+participant "Màn hình tịnh vàng" as UI
+participant "API tịnh vàng" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Chọn ngày; tạo hoặc mở phiên tịnh\nvàng
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Tạo / mở phiên ngày; đọc biểu mẫu và\ndữ liệu đối chiếu
+activate DB
+DB --> S: Phiên hiện có / phiên mới và dữ liệu\nđối chiếu
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị biểu mẫu, số liệu và trạng\nthái
+deactivate UI
+
+note over UI,DB: Không tạo trùng phiên ngày; có thể mở phiên\ntạo tự động.\nPhiên đã khóa chỉ được xem, muốn sửa phải\nmở lại (A7).
+loop Hoàn thiện phiên chưa khóa
+ U -> UI: Kiểm tra nguồn; nhập số liệu thực tế
+ activate UI
+ UI -> UI: Tính theo biểu mẫu; so sánh phiên\ntrước
+ UI --> U: Kết quả, chênh lệch và dữ liệu còn\nthiếu
+ opt Bổ sung phát sinh / giải trình (A3, A4)
+  ref over U,DB: Bổ sung phát sinh tại nghiệp vụ nguồn theo\nquyền;\ncập nhật số liệu liên quan vào phiên chưa\nkhóa (A3).
+  U -> UI: Bổ sung giải trình chênh lệch
+  UI -> UI: Tính lại trên dữ liệu bổ sung và số\nthực tế
+  UI --> U: Kết quả và chênh lệch mới
+ end
+ U -> UI: Lưu kết quả tịnh vàng
+ UI -> S: Số liệu, kết quả, ghi chú và phiên\nbản
+ activate S
+ S -> DB: Kiểm tra dữ liệu và trạng thái; lưu\nkết quả phiên chưa khóa
+ activate DB
+ DB --> S: Kết quả lưu / từ chối / hoàn tác
+ deactivate DB
+ alt Lưu thành công
+  S --> UI: Kết quả đã lưu; phiên vẫn chưa chốt
+  UI --> U: Tiếp tục sửa, kết thúc tạm hoặc\nchuyển\nchốt
+ else Bị từ chối hoặc lỗi lưu
+  S --> UI: Lý do từ chối / xung đột / lỗi
+  UI --> U: Giữ dữ liệu; kiểm tra trạng thái mới
+ end
+ deactivate S
+ deactivate UI
+end
+@enduml

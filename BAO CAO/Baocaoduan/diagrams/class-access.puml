@@ -1,0 +1,49 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+class Employee {
+ +id: UUID
+ +employeeCode: String
+ +fullName: String
+}
+class User {
+ +id: UUID
+ +username: String
+ +status: AccountStatus
+}
+class Role {
+ +id: UUID
+ +code: String
+}
+class Permission {
+ +id: UUID
+ +code: String
+}
+class AuthService <<service>> {
+ +login(dto)
+ +getMe(authorization)
+}
+class RbacService <<service>> {
+ +active(userId)
+ +effective(userId)
+ +require(userId, permissions)
+}
+User -[hidden]right-> RbacService
+Employee "0..1" -- "0..*" User : hồ sơ
+User "0..*" -- "0..*" Role : được gán
+Role "0..*" -right- "0..*" Permission : có quyền
+AuthService ..> User : xác thực
+AuthService ..> RbacService : kiểm tra truy cập
+RbacService ..> Permission : xác định quyền hiệu lực
+
+@enduml

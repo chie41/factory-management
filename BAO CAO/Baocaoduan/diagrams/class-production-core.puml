@@ -1,0 +1,58 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+class ProductionBatch {
+ +id: UUID
+ +code: String
+ +plannedQuantity: Integer
+ +status: BatchStatus
+}
+class BatchStep {
+ +stepId: String
+ +name: String
+ +executionStatus: StepStatus
+}
+class BatchAssignment {
+ +id: UUID
+ +employeeId: UUID
+ +plannedQuantity: Integer [0..1]
+}
+class BatchOutput {
+ +id: UUID
+ +quantity: Integer
+ +occurredAt: DateTime
+}
+class OutputContribution {
+ +quantity: Integer
+}
+class MaterialMovement {
+ +id: UUID
+ +materialType: String
+ +quantity: Decimal
+ +kind: String
+}
+class ExecutionService <<service>> {
+ +assign(batch, step, dto)
+ +output(batch, step, dto)
+ +recordGold(batch, step, dto)
+ +reconcile(batch, step, dto)
+}
+ProductionBatch "1" *-- "1..*" BatchStep
+BatchStep "1" -- "0..*" BatchAssignment
+BatchStep "1" -- "0..*" BatchOutput
+BatchStep "1" -- "0..*" MaterialMovement
+BatchOutput "1" *-- "0..*" OutputContribution
+BatchAssignment "1" -- "0..*" OutputContribution
+ExecutionService ..> BatchStep : xử lý công đoạn
+
+@enduml

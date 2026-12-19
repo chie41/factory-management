@@ -1,0 +1,47 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Nhân viên\nemployees" as employees {
+ id : PK
+ employee_code : UQ
+ full_name
+}
+entity "Tài khoản\nusers" as users {
+ id : PK
+ employee_id : FK [NULL]
+ username : UQ
+ status
+}
+entity "Gán vai trò\nuser_roles" as user_roles {
+ user_id : PK, FK
+ role_id : PK, FK
+}
+entity "Vai trò\nroles" as roles {
+ id : PK
+ code : UQ
+ name
+}
+entity "Quyền của vai trò\nrole_permissions" as role_permissions {
+ role_id : PK, FK
+ permission_id : PK, FK
+}
+entity "Quyền thao tác\npermissions" as permissions {
+ id : PK
+ code : UQ
+ name
+}
+employees "0..1" -- "0..*" users
+users "1" -- "0..*" user_roles
+roles "1" -- "0..*" user_roles
+roles "1" -- "0..*" role_permissions
+permissions "1" -- "0..*" role_permissions
+@enduml

@@ -1,0 +1,144 @@
+﻿schema,table_name,name,definition
+public,batch_assignment_events,batch_assignment_events_pkey,CREATE UNIQUE INDEX batch_assignment_events_pkey ON public.batch_assignment_events USING btree (id)
+public,batch_assignments,batch_assignments_batch_id_step_id_employee_id_key,"CREATE UNIQUE INDEX batch_assignments_batch_id_step_id_employee_id_key ON public.batch_assignments USING btree (batch_id, step_id, employee_id)"
+public,batch_assignments,batch_assignments_pkey,CREATE UNIQUE INDEX batch_assignments_pkey ON public.batch_assignments USING btree (id)
+public,batch_audit_events,batch_audit_events_batch_idx,"CREATE INDEX batch_audit_events_batch_idx ON public.batch_audit_events USING btree (batch_id, created_at, id)"
+public,batch_audit_events,batch_audit_events_pkey,CREATE UNIQUE INDEX batch_audit_events_pkey ON public.batch_audit_events USING btree (id)
+public,batch_execution_requests,batch_execution_requests_pkey,CREATE UNIQUE INDEX batch_execution_requests_pkey ON public.batch_execution_requests USING btree (request_id)
+public,batch_labor_entries,batch_labor_entries_pkey,CREATE UNIQUE INDEX batch_labor_entries_pkey ON public.batch_labor_entries USING btree (id)
+public,batch_loss_entries,batch_loss_entries_pkey,CREATE UNIQUE INDEX batch_loss_entries_pkey ON public.batch_loss_entries USING btree (id)
+public,batch_material_movements,batch_material_balance_idx,"CREATE INDEX batch_material_balance_idx ON public.batch_material_movements USING btree (batch_id, step_id, employee_id, material_type, material_name, unit)"
+public,batch_material_movements,batch_material_movements_pkey,CREATE UNIQUE INDEX batch_material_movements_pkey ON public.batch_material_movements USING btree (id)
+public,batch_material_movements,batch_material_movements_reverses_id_key,CREATE UNIQUE INDEX batch_material_movements_reverses_id_key ON public.batch_material_movements USING btree (reverses_id)
+public,batch_output_adjustments,batch_output_adjustments_output_idx,"CREATE INDEX batch_output_adjustments_output_idx ON public.batch_output_adjustments USING btree (output_id, assignment_id)"
+public,batch_output_adjustments,batch_output_adjustments_pkey,CREATE UNIQUE INDEX batch_output_adjustments_pkey ON public.batch_output_adjustments USING btree (id)
+public,batch_output_contributions,batch_output_contributions_pkey,"CREATE UNIQUE INDEX batch_output_contributions_pkey ON public.batch_output_contributions USING btree (output_id, assignment_id)"
+public,batch_outputs,batch_outputs_batch_id_step_id_work_reference_key,"CREATE UNIQUE INDEX batch_outputs_batch_id_step_id_work_reference_key ON public.batch_outputs USING btree (batch_id, step_id, work_reference)"
+public,batch_outputs,batch_outputs_pkey,CREATE UNIQUE INDEX batch_outputs_pkey ON public.batch_outputs USING btree (id)
+public,batch_reconciliation_events,batch_reconciliation_events_pkey,CREATE UNIQUE INDEX batch_reconciliation_events_pkey ON public.batch_reconciliation_events USING btree (id)
+public,batch_status_history,batch_status_history_batch_idx,"CREATE INDEX batch_status_history_batch_idx ON public.batch_status_history USING btree (batch_id, created_at, id)"
+public,batch_status_history,batch_status_history_pkey,CREATE UNIQUE INDEX batch_status_history_pkey ON public.batch_status_history USING btree (id)
+public,batch_step_dependencies,batch_step_dependencies_pkey,"CREATE UNIQUE INDEX batch_step_dependencies_pkey ON public.batch_step_dependencies USING btree (batch_id, step_id, depends_on_id)"
+public,batch_steps,batch_steps_pkey,"CREATE UNIQUE INDEX batch_steps_pkey ON public.batch_steps USING btree (batch_id, step_id)"
+public,batch_transaction_changes,batch_transaction_changes_pkey,CREATE UNIQUE INDEX batch_transaction_changes_pkey ON public.batch_transaction_changes USING btree (id)
+public,batch_transaction_changes,batch_transaction_changes_root_idx,"CREATE INDEX batch_transaction_changes_root_idx ON public.batch_transaction_changes USING btree (batch_id, transaction_id, created_at DESC, id DESC)"
+public,batch_worker_reconciliations,batch_worker_reconciliations_pkey,CREATE UNIQUE INDEX batch_worker_reconciliations_pkey ON public.batch_worker_reconciliations USING btree (assignment_id)
+public,batch_workflow_snapshots,batch_workflow_snapshots_batch_id_revision_key,"CREATE UNIQUE INDEX batch_workflow_snapshots_batch_id_revision_key ON public.batch_workflow_snapshots USING btree (batch_id, revision)"
+public,batch_workflow_snapshots,batch_workflow_snapshots_pkey,CREATE UNIQUE INDEX batch_workflow_snapshots_pkey ON public.batch_workflow_snapshots USING btree (id)
+public,bom_items,bom_items_bom_idx,CREATE INDEX bom_items_bom_idx ON public.bom_items USING btree (bom_id)
+public,bom_items,bom_items_component_idx,CREATE INDEX bom_items_component_idx ON public.bom_items USING btree (component_id)
+public,bom_items,bom_items_pkey,CREATE UNIQUE INDEX bom_items_pkey ON public.bom_items USING btree (id)
+public,boms,boms_design_model_idx,CREATE INDEX boms_design_model_idx ON public.boms USING btree (design_model_id)
+public,boms,boms_pkey,CREATE UNIQUE INDEX boms_pkey ON public.boms USING btree (id)
+public,cash_categories,cash_categories_code_key,CREATE UNIQUE INDEX cash_categories_code_key ON public.cash_categories USING btree (code)
+public,cash_categories,cash_categories_pkey,CREATE UNIQUE INDEX cash_categories_pkey ON public.cash_categories USING btree (id)
+public,cash_report_periods,cash_report_periods_pkey,CREATE UNIQUE INDEX cash_report_periods_pkey ON public.cash_report_periods USING btree (id)
+public,cash_transactions,cash_transactions_payment_id_key,CREATE UNIQUE INDEX cash_transactions_payment_id_key ON public.cash_transactions USING btree (payment_id)
+public,cash_transactions,cash_transactions_pkey,CREATE UNIQUE INDEX cash_transactions_pkey ON public.cash_transactions USING btree (id)
+public,cash_transactions,cash_transactions_refund_id_key,CREATE UNIQUE INDEX cash_transactions_refund_id_key ON public.cash_transactions USING btree (refund_id)
+public,catalog_images,catalog_images_pkey,CREATE UNIQUE INDEX catalog_images_pkey ON public.catalog_images USING btree (id)
+public,components,components_code_key,CREATE UNIQUE INDEX components_code_key ON public.components USING btree (code)
+public,components,components_pkey,CREATE UNIQUE INDEX components_pkey ON public.components USING btree (id)
+public,customer_group_labor_prices,customer_group_labor_prices_customer_id_design_model_group__key,"CREATE UNIQUE INDEX customer_group_labor_prices_customer_id_design_model_group__key ON public.customer_group_labor_prices USING btree (customer_id, design_model_group_id)"
+public,customer_group_labor_prices,customer_group_labor_prices_group_idx,CREATE INDEX customer_group_labor_prices_group_idx ON public.customer_group_labor_prices USING btree (design_model_group_id)
+public,customer_group_labor_prices,customer_group_labor_prices_pkey,CREATE UNIQUE INDEX customer_group_labor_prices_pkey ON public.customer_group_labor_prices USING btree (id)
+public,customer_ledger_monthly_balances,customer_ledger_monthly_balances_customer_id_period_key,"CREATE UNIQUE INDEX customer_ledger_monthly_balances_customer_id_period_key ON public.customer_ledger_monthly_balances USING btree (customer_id, period)"
+public,customer_ledger_monthly_balances,customer_ledger_monthly_balances_pkey,CREATE UNIQUE INDEX customer_ledger_monthly_balances_pkey ON public.customer_ledger_monthly_balances USING btree (id)
+public,customer_ledger_monthly_balances,customer_ledger_monthly_valid_idx,"CREATE INDEX customer_ledger_monthly_valid_idx ON public.customer_ledger_monthly_balances USING btree (customer_id, period DESC) WHERE (NOT is_dirty)"
+public,customer_model_labor_prices,customer_model_labor_prices_customer_id_design_model_id_key,"CREATE UNIQUE INDEX customer_model_labor_prices_customer_id_design_model_id_key ON public.customer_model_labor_prices USING btree (customer_id, design_model_id)"
+public,customer_model_labor_prices,customer_model_labor_prices_model_idx,CREATE INDEX customer_model_labor_prices_model_idx ON public.customer_model_labor_prices USING btree (design_model_id)
+public,customer_model_labor_prices,customer_model_labor_prices_pkey,CREATE UNIQUE INDEX customer_model_labor_prices_pkey ON public.customer_model_labor_prices USING btree (id)
+public,customers,customers_customer_code_all_unique,CREATE UNIQUE INDEX customers_customer_code_all_unique ON public.customers USING btree (customer_code)
+public,customers,customers_customer_code_key,CREATE UNIQUE INDEX customers_customer_code_key ON public.customers USING btree (customer_code)
+public,customers,customers_pkey,CREATE UNIQUE INDEX customers_pkey ON public.customers USING btree (id)
+public,customers_ledger,customers_ledger_business_date_idx_35258678,CREATE INDEX customers_ledger_business_date_idx_35258678 ON public.customers_ledger USING btree (business_date)
+public,customers_ledger,customers_ledger_customer_business_idx,"CREATE INDEX customers_ledger_customer_business_idx ON public.customers_ledger USING btree (customer_id, business_date)"
+public,customers_ledger,customers_ledger_customer_id_idx_e16dfa6b,CREATE INDEX customers_ledger_customer_id_idx_e16dfa6b ON public.customers_ledger USING btree (customer_id)
+public,customers_ledger,customers_ledger_pkey,CREATE UNIQUE INDEX customers_ledger_pkey ON public.customers_ledger USING btree (id)
+public,customers_ledger,customers_ledger_request_unique,CREATE UNIQUE INDEX customers_ledger_request_unique ON public.customers_ledger USING btree (request_id) WHERE (request_id IS NOT NULL)
+public,customers_ledger,customers_ledger_reversed_by_idx_65a9e823,CREATE INDEX customers_ledger_reversed_by_idx_65a9e823 ON public.customers_ledger USING btree (reversed_by)
+public,customers_ledger,customers_ledger_updated_by_idx_65a72f86,CREATE INDEX customers_ledger_updated_by_idx_65a72f86 ON public.customers_ledger USING btree (updated_by)
+public,customers_ledger,ledger_order_delivery_once,CREATE UNIQUE INDEX ledger_order_delivery_once ON public.customers_ledger USING btree (reference_id) WHERE ((reference_type)::text = 'ORDER_DELIVERY'::text)
+public,delivery_events,delivery_events_pkey,CREATE UNIQUE INDEX delivery_events_pkey ON public.delivery_events USING btree (id)
+public,delivery_trip_orders,delivery_trip_orders_pkey,"CREATE UNIQUE INDEX delivery_trip_orders_pkey ON public.delivery_trip_orders USING btree (trip_id, order_id)"
+public,delivery_trips,delivery_trips_pkey,CREATE UNIQUE INDEX delivery_trips_pkey ON public.delivery_trips USING btree (id)
+public,design_model_groups,design_model_groups_name_unique,CREATE UNIQUE INDEX design_model_groups_name_unique ON public.design_model_groups USING btree (lower(btrim((name)::text)))
+public,design_model_groups,design_model_groups_pkey,CREATE UNIQUE INDEX design_model_groups_pkey ON public.design_model_groups USING btree (id)
+public,design_models,design_models_code_key,CREATE UNIQUE INDEX design_models_code_key ON public.design_models USING btree (code)
+public,design_models,design_models_group_idx,CREATE INDEX design_models_group_idx ON public.design_models USING btree (group_id)
+public,design_models,design_models_pkey,CREATE UNIQUE INDEX design_models_pkey ON public.design_models USING btree (id)
+public,employees,employees_employee_code_all_unique,CREATE UNIQUE INDEX employees_employee_code_all_unique ON public.employees USING btree (employee_code)
+public,employees,employees_employee_code_key,CREATE UNIQUE INDEX employees_employee_code_key ON public.employees USING btree (employee_code)
+public,employees,employees_pkey,CREATE UNIQUE INDEX employees_pkey ON public.employees USING btree (id)
+public,factory_sql_migrations,factory_sql_migrations_pkey,CREATE UNIQUE INDEX factory_sql_migrations_pkey ON public.factory_sql_migrations USING btree (name)
+public,gold_refining_layout_versions,gold_refining_layout_versions_effective_from_key,CREATE UNIQUE INDEX gold_refining_layout_versions_effective_from_key ON public.gold_refining_layout_versions USING btree (effective_from)
+public,gold_refining_layout_versions,gold_refining_layout_versions_pkey,CREATE UNIQUE INDEX gold_refining_layout_versions_pkey ON public.gold_refining_layout_versions USING btree (id)
+public,gold_refining_session_events,gold_refining_events_session_time_idx,"CREATE INDEX gold_refining_events_session_time_idx ON public.gold_refining_session_events USING btree (session_id, created_at DESC)"
+public,gold_refining_session_events,gold_refining_session_events_pkey,CREATE UNIQUE INDEX gold_refining_session_events_pkey ON public.gold_refining_session_events USING btree (id)
+public,gold_refining_sessions,gold_refining_sessions_business_date_key,CREATE UNIQUE INDEX gold_refining_sessions_business_date_key ON public.gold_refining_sessions USING btree (business_date)
+public,gold_refining_sessions,gold_refining_sessions_date_desc_idx,CREATE INDEX gold_refining_sessions_date_desc_idx ON public.gold_refining_sessions USING btree (business_date DESC)
+public,gold_refining_sessions,gold_refining_sessions_pkey,CREATE UNIQUE INDEX gold_refining_sessions_pkey ON public.gold_refining_sessions USING btree (id)
+public,group_permissions,group_permissions_group_id_idx_704354b6,CREATE INDEX group_permissions_group_id_idx_704354b6 ON public.group_permissions USING btree (group_id)
+public,group_permissions,group_permissions_permission_id_idx_909cec36,CREATE INDEX group_permissions_permission_id_idx_909cec36 ON public.group_permissions USING btree (permission_id)
+public,group_permissions,group_permissions_pkey,"CREATE UNIQUE INDEX group_permissions_pkey ON public.group_permissions USING btree (group_id, permission_id)"
+public,groups,groups_code_key,CREATE UNIQUE INDEX groups_code_key ON public.groups USING btree (code)
+public,groups,groups_pkey,CREATE UNIQUE INDEX groups_pkey ON public.groups USING btree (id)
+public,ledger_customer_layout,ledger_customer_layout_pkey,CREATE UNIQUE INDEX ledger_customer_layout_pkey ON public.ledger_customer_layout USING btree (id)
+public,ledger_delivery_submissions,ledger_delivery_submissions_ledger_id_key,CREATE UNIQUE INDEX ledger_delivery_submissions_ledger_id_key ON public.ledger_delivery_submissions USING btree (ledger_id)
+public,ledger_delivery_submissions,ledger_delivery_submissions_order_unique,CREATE UNIQUE INDEX ledger_delivery_submissions_order_unique ON public.ledger_delivery_submissions USING btree (order_id)
+public,ledger_delivery_submissions,ledger_delivery_submissions_pkey,CREATE UNIQUE INDEX ledger_delivery_submissions_pkey ON public.ledger_delivery_submissions USING btree (ledger_id)
+public,ledger_entry_batches,ledger_entry_batches_pkey,CREATE UNIQUE INDEX ledger_entry_batches_pkey ON public.ledger_entry_batches USING btree (request_id)
+public,ledger_excel_import_batches,ledger_excel_import_batches_pkey,CREATE UNIQUE INDEX ledger_excel_import_batches_pkey ON public.ledger_excel_import_batches USING btree (request_id)
+public,ledger_excel_import_sources,ledger_excel_import_source_content,"CREATE INDEX ledger_excel_import_source_content ON public.ledger_excel_import_sources USING btree (customer_id, content_hash)"
+public,ledger_excel_import_sources,ledger_excel_import_source_file,"CREATE INDEX ledger_excel_import_source_file ON public.ledger_excel_import_sources USING btree (file_sha, sheet, customer_id, kind)"
+public,ledger_excel_import_sources,ledger_excel_import_sources_file_sha_sheet_source_rows_cust_key,"CREATE UNIQUE INDEX ledger_excel_import_sources_file_sha_sheet_source_rows_cust_key ON public.ledger_excel_import_sources USING btree (file_sha, sheet, source_rows, customer_id, kind)"
+public,ledger_excel_import_sources,ledger_excel_import_sources_pkey,CREATE UNIQUE INDEX ledger_excel_import_sources_pkey ON public.ledger_excel_import_sources USING btree (id)
+public,ledger_fx_revisions,ledger_fx_revisions_pkey,CREATE UNIQUE INDEX ledger_fx_revisions_pkey ON public.ledger_fx_revisions USING btree (id)
+public,ledger_goods_return_items,ledger_goods_return_items_pkey,"CREATE UNIQUE INDEX ledger_goods_return_items_pkey ON public.ledger_goods_return_items USING btree (return_id, order_item_id)"
+public,ledger_goods_returns,ledger_goods_returns_ledger_id_key,CREATE UNIQUE INDEX ledger_goods_returns_ledger_id_key ON public.ledger_goods_returns USING btree (ledger_id)
+public,ledger_goods_returns,ledger_goods_returns_pkey,CREATE UNIQUE INDEX ledger_goods_returns_pkey ON public.ledger_goods_returns USING btree (id)
+public,ledger_goods_returns,ledger_goods_returns_request_id_key,CREATE UNIQUE INDEX ledger_goods_returns_request_id_key ON public.ledger_goods_returns USING btree (request_id)
+public,ledger_payments,delivery_initial_payment_once,CREATE UNIQUE INDEX delivery_initial_payment_once ON public.ledger_payments USING btree (order_id) WHERE (((source)::text = 'DELIVERY'::text) AND ((status)::text <> 'VOID'::text))
+public,ledger_payments,ledger_payments_pkey,CREATE UNIQUE INDEX ledger_payments_pkey ON public.ledger_payments USING btree (id)
+public,ledger_payments,ledger_payments_request_id_key,CREATE UNIQUE INDEX ledger_payments_request_id_key ON public.ledger_payments USING btree (request_id)
+public,ledger_payments,manual_delivery_initial_payment_once,CREATE UNIQUE INDEX manual_delivery_initial_payment_once ON public.ledger_payments USING btree (ledger_id) WHERE (((source)::text = 'DELIVERY'::text) AND ((status)::text <> 'VOID'::text))
+public,ledger_refunds,ledger_refunds_pkey,CREATE UNIQUE INDEX ledger_refunds_pkey ON public.ledger_refunds USING btree (id)
+public,ledger_refunds,ledger_refunds_return_id_key,CREATE UNIQUE INDEX ledger_refunds_return_id_key ON public.ledger_refunds USING btree (return_id)
+public,order_items,order_items_active_ledger_idx,CREATE INDEX order_items_active_ledger_idx ON public.order_items USING btree (ledger_id) WHERE (superseded_at IS NULL)
+public,order_items,order_items_design_model_idx,CREATE INDEX order_items_design_model_idx ON public.order_items USING btree (design_model_id)
+public,order_items,order_items_ledger_idx,CREATE INDEX order_items_ledger_idx ON public.order_items USING btree (ledger_id)
+public,order_items,order_items_pkey,CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)
+public,order_split_links,order_split_links_new_order_id_key,CREATE UNIQUE INDEX order_split_links_new_order_id_key ON public.order_split_links USING btree (new_order_id)
+public,order_split_links,order_split_links_pkey,"CREATE UNIQUE INDEX order_split_links_pkey ON public.order_split_links USING btree (source_order_id, new_order_id)"
+public,orders,orders_order_code_key,CREATE UNIQUE INDEX orders_order_code_key ON public.orders USING btree (order_code)
+public,orders,orders_pkey,CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)
+public,permissions,permissions_code_key,CREATE UNIQUE INDEX permissions_code_key ON public.permissions USING btree (code)
+public,permissions,permissions_pkey,CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (id)
+public,production_batches,production_batches_code_key,CREATE UNIQUE INDEX production_batches_code_key ON public.production_batches USING btree (code)
+public,production_batches,production_batches_created_idx,"CREATE INDEX production_batches_created_idx ON public.production_batches USING btree (created_at DESC, id)"
+public,production_batches,production_batches_model_status_idx,"CREATE INDEX production_batches_model_status_idx ON public.production_batches USING btree (design_model_id, status)"
+public,production_batches,production_batches_pkey,CREATE UNIQUE INDEX production_batches_pkey ON public.production_batches USING btree (id)
+public,production_batches,production_batches_request_id_key,CREATE UNIQUE INDEX production_batches_request_id_key ON public.production_batches USING btree (request_id)
+public,production_workflow_revisions,production_workflow_revisions_group_id_revision_key,"CREATE UNIQUE INDEX production_workflow_revisions_group_id_revision_key ON public.production_workflow_revisions USING btree (group_id, revision)"
+public,production_workflow_revisions,production_workflow_revisions_model_id_revision_key,"CREATE UNIQUE INDEX production_workflow_revisions_model_id_revision_key ON public.production_workflow_revisions USING btree (model_id, revision)"
+public,production_workflow_revisions,production_workflow_revisions_pkey,CREATE UNIQUE INDEX production_workflow_revisions_pkey ON public.production_workflow_revisions USING btree (id)
+public,role_permissions,role_permissions_permission_id_idx_909cec36,CREATE INDEX role_permissions_permission_id_idx_909cec36 ON public.role_permissions USING btree (permission_id)
+public,role_permissions,role_permissions_pkey,"CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (role_id, permission_id)"
+public,role_permissions,role_permissions_role_id_idx_d9467c50,CREATE INDEX role_permissions_role_id_idx_d9467c50 ON public.role_permissions USING btree (role_id)
+public,roles,roles_code_key,CREATE UNIQUE INDEX roles_code_key ON public.roles USING btree (code)
+public,roles,roles_pkey,CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (id)
+public,security_audit,security_audit_pkey,CREATE UNIQUE INDEX security_audit_pkey ON public.security_audit USING btree (id)
+public,security_audit,security_audit_target_idx,"CREATE INDEX security_audit_target_idx ON public.security_audit USING btree (target_id, created_at)"
+public,user_groups,user_groups_group_id_idx_704354b6,CREATE INDEX user_groups_group_id_idx_704354b6 ON public.user_groups USING btree (group_id)
+public,user_groups,user_groups_pkey,"CREATE UNIQUE INDEX user_groups_pkey ON public.user_groups USING btree (user_id, group_id)"
+public,user_groups,user_groups_single_group,CREATE UNIQUE INDEX user_groups_single_group ON public.user_groups USING btree (user_id)
+public,user_groups,user_groups_user_id_key,CREATE UNIQUE INDEX user_groups_user_id_key ON public.user_groups USING btree (user_id)
+public,user_permissions,user_permissions_permission_id_idx_909cec36,CREATE INDEX user_permissions_permission_id_idx_909cec36 ON public.user_permissions USING btree (permission_id)
+public,user_permissions,user_permissions_pkey,"CREATE UNIQUE INDEX user_permissions_pkey ON public.user_permissions USING btree (user_id, permission_id)"
+public,user_permissions,user_permissions_user_id_idx_6c952402,CREATE INDEX user_permissions_user_id_idx_6c952402 ON public.user_permissions USING btree (user_id)
+public,user_roles,user_roles_pkey,"CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (user_id, role_id)"
+public,user_roles,user_roles_role_id_idx_d9467c50,CREATE INDEX user_roles_role_id_idx_d9467c50 ON public.user_roles USING btree (role_id)
+public,user_roles,user_roles_user_id_idx_6c952402,CREATE INDEX user_roles_user_id_idx_6c952402 ON public.user_roles USING btree (user_id)
+public,users,users_live_employee_unique,CREATE UNIQUE INDEX users_live_employee_unique ON public.users USING btree (employee_id) WHERE (deleted_at IS NULL)
+public,users,users_pkey,CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+public,users,users_username_key,CREATE UNIQUE INDEX users_username_key ON public.users USING btree (username)

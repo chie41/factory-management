@@ -1,0 +1,43 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Nhóm mẫu\ndesign_model_groups" as design_model_groups {
+ id : PK
+ name
+}
+entity "Mẫu sản phẩm\ndesign_models" as design_models {
+ id : PK
+ group_id : FK [NULL]
+ code : UQ
+ weight_g [NULL]
+}
+entity "Đầu định mức\nboms" as boms {
+ id : PK
+ design_model_id : FK
+}
+entity "Chi tiết định mức\nbom_items" as bom_items {
+ id : PK
+ bom_id : FK
+ item_type
+ component_id : FK [NULL]
+ quantity [NULL]
+}
+entity "Cấu kiện\ncomponents" as components {
+ id : PK
+ code : UQ
+ name
+}
+design_model_groups "0..1" -- "0..*" design_models
+design_models "1" -- "0..*" boms
+boms "1" -- "0..*" bom_items
+components "0..1" -- "0..*" bom_items
+@enduml

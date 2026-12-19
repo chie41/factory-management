@@ -1,0 +1,72 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Kế toán" as U
+participant "Màn hình thanh toán tiền công" as UI
+participant "API thanh toán tiền công" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Mở thanh toán tiền công của khách
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Đọc công nợ tiền công hiện hành
+activate DB
+DB --> S: Công nợ tiền công hiện hành
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị danh sách giao dịch
+deactivate UI
+
+loop Rà soát khoản thanh toán
+ U -> UI: Chọn giao dịch cùng khách; nhập\ntiền,\nngày và tỷ giá nếu cần
+ activate UI
+ U -> UI: Phân bổ tiền trả cho từng giao dịch
+ UI -> UI: Quy đổi và đối chiếu tổng phân bổ
+ UI --> U: Hiển thị tổng hợp để kiểm tra
+ alt Hủy trước khi lưu
+  U -> UI: Hủy ghi nhận
+  UI --> U: Không tạo khoản thanh toán
+ else Xác nhận lưu
+  U -> UI: Xác nhận ghi nhận thanh toán
+  UI -> S: Khoản thanh toán và phân bổ
+  activate S
+  S -> DB: Kiểm tra tiền, phân bổ và nợ mới;\nlưu\nkhoản thu, liên kết và trạng thái
+  activate DB
+  DB --> S: Kết quả và trạng thái khoản thanh\ntoán
+  deactivate DB
+  alt Ghi nhận chính thức
+   S --> UI: Tiền công đã thu / còn phải thu mới
+   UI --> U: Hiển thị kết quả và lịch sử
+  else Chờ duyệt (A5)
+   S --> UI: Khoản chờ duyệt; chưa giảm nợ
+   UI --> U: Hiển thị chờ đối soát / duyệt
+   ref over UI,S: Phê duyệt thuộc nghiệp vụ đối soát khoản\nthu.
+  else Bị từ chối hoặc lỗi lưu
+   S --> UI: Từ chối hoặc hoàn tác toàn bộ
+   UI --> U: Giữ dữ liệu để chỉnh và xác nhận lại
+  end
+  deactivate S
+ end
+ deactivate UI
+end
+note over UI,DB: Cùng yêu cầu đã xử lý: trả kết quả cũ,\nkhông thu trùng.\nThanh toán tiền công không thay đổi công nợ\nvàng.
+@enduml

@@ -1,0 +1,45 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage[utf8]{vietnam}
+\usepackage[vietnamese]{babel}
+\usepackage{mathptmx,amsmath,amssymb}
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=3cm]{geometry}
+\usepackage{graphicx,tikz,float,longtable,booktabs,array,multirow}
+\usepackage{scrfontsizes}
+\usepackage{titlesec,titletoc}
+\usepackage{caption}
+\usepackage[unicode=true,bookmarksnumbered=true,hidelinks]{hyperref}
+\usetikzlibrary{calc}
+\graphicspath{{images/}}
+\setlength{\parindent}{10mm}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.25}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\titleformat{\chapter}[display]{\normalfont\LARGE\bfseries}{Chương \thechapter}{12pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{8pt}{24pt}
+\titlecontents{chapter}[0pt]{\vspace{1ex}}{\bfseries Chương \thecontentslabel\quad}{\bfseries}{\bfseries\hfill\contentspage}
+\hypersetup{pdftitle={Báo cáo dự án: Số hóa quản lý xưởng trang sức},pdfauthor={Phạm Việt Hà}}
+\begin{document}
+\pagestyle{plain}
+\raggedbottom
+\frontmatter
+\input{cover_page}
+\input{frontmatter}
+\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Danh sách hình vẽ}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Danh sách bảng}\listoftables
+\input{glossary}
+\mainmatter
+\changefontsizes[16pt]{13pt}
+\input{chapters/chapter1}
+% \input{chapters/chapter2} % Tạm ẩn chương cơ sở lý thuyết.
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+% \input{chapters/conclusion} % Nội dung kết luận được trình bày trong chương kết luận.
+\end{document}

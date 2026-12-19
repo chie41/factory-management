@@ -1,0 +1,40 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Mở sổ khách; xem công nợ tiền\ncông;
+repeat
+ :Chọn một / nhiều giao dịch\ncủa cùng một khách hàng;
+ :Nhập số tiền thực nhận, ngày,\nloại tiền;\ntỷ giá nếu cần quy đổi;
+ :Xác định số tiền trả cho từng\ngiao dịch;\nđối chiếu tổng phân bổ và\ncông nợ dự kiến;
+ :Rà soát tổng hợp trước khi\nlưu;
+ if (Chọn thao tác?) then (Hủy)
+  :Không tạo khoản thanh toán\nmới;
+  stop
+ else (Xác nhận lưu)
+  :Kiểm tra quyền, tiền, tỷ giá,\ncùng khách,\ntổng phân bổ và công nợ hiện\nhành;\nkiểm soát yêu cầu trùng; lưu\nnếu hợp lệ;
+  if (Lưu thành công?) then (Có)
+   if (Cần phê duyệt?) then (Có)
+    :Hiển thị chờ duyệt; chuyển\nđối soát khoản thu;\nchưa ghi chính thức vào công\nnợ;
+   else (Không)
+    :Ghi nhận chính thức; cập nhật\ntiền công\nđã thu và còn phải thu;
+   endif
+   :Hiển thị khoản thanh toán và\nlịch sử;
+   stop
+  else (Không)
+   :Từ chối / hoàn tác toàn bộ;\nbáo lỗi hoặc công nợ đã thay\nđổi;
+  endif
+ endif
+ backward :Giữ dữ liệu để sửa số tiền,\ntỷ giá\nhoặc phân bổ rồi rà soát lại;
+repeat while (Chưa lưu thành công?) is (Có) not (Không)
+stop
+@enduml

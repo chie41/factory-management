@@ -1,0 +1,32 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Mở form tạo đơn hàng;
+repeat
+ :Nhập / chỉnh sửa khách\nvà các dòng sản phẩm;
+ :Nhấn Tạo đơn hàng;\nhiển thị xác nhận;
+ if (Lựa chọn?) then (Hủy)
+  :Đóng xác nhận; chưa tạo đơn;
+ else (Tạo đơn)
+  :Kiểm tra quyền và dữ liệu;\nsinh mã, lưu đơn và các dòng\ntrong giao dịch nếu hợp lệ;
+  if (Tạo đơn thành công?) then (Có)
+   :Thông báo thành công;
+  else (Không)
+   :Thông báo lỗi / từ chối;\nhoàn tác nếu có thay đổi;
+  endif
+ endif
+ backward :Giữ form và dữ liệu\nđể chỉnh sửa hoặc thử lại;
+repeat while (Chưa tạo được đơn?) is (Có) not (Không)
+:Hiển thị đơn vừa tạo\ntrên màn hình tổng hợp;
+stop
+@enduml

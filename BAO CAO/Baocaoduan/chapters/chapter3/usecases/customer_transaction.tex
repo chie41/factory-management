@@ -1,0 +1,362 @@
+% !TeX root = ../../../main.tex
+
+\subsection{Ca sử dụng - Ghi nhận giao dịch khách hàng}
+
+Ca sử dụng này mô tả quá trình kế toán ghi nhận các
+giao dịch phát sinh giữa khách hàng và xưởng, bao gồm
+giao sản phẩm, giao nhận vàng và các phát sinh liên
+quan đến tiền công.
+
+Đối với hàng giao không có đơn đặt trước, người giao
+hàng ghi nhận thông tin giao hàng thực tế trên phiếu
+giấy và chuyển cho kế toán. Kế toán căn cứ vào các
+phiếu này để nhập trực tiếp vào sổ giao dịch khách hàng.
+
+Đối với hàng giao theo đơn đặt trước, giao dịch được
+hệ thống tự động tạo sau khi kết quả giao hàng được
+xác nhận và khóa tại chức năng quản lý đơn hàng.
+Kế toán không phải nhập lại các giao dịch này.
+
+UC17 ghi nhận phát sinh vàng và tiền công phải thu. Khoản tiền khách thanh toán được xử lý theo UC19; giao dịch tự tạo từ kết quả giao hàng của UC16 không được nhập lại thành giao dịch mới.
+
+\clearpage
+
+{\small
+\begin{longtable}{|p{3.4cm}|p{10.1cm}|}
+    \caption{Đặc tả ca sử dụng UC17 - Ghi nhận giao dịch khách hàng}
+    \label{table:customer-transaction}\\
+    \hline
+    \textbf{ID} & UC17 \\ \hline
+    \endfirsthead
+
+    \caption[]{Đặc tả ca sử dụng UC17 - Ghi nhận giao dịch khách hàng (tiếp theo)}\\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \textbf{Ca sử dụng} &
+    Ghi nhận giao dịch khách hàng. \\ \hline
+
+    \textbf{Tác nhân} &
+    Kế toán hoặc người được cấp quyền ghi nhận
+    giao dịch khách hàng. \\ \hline
+
+    \textbf{Mục tiêu} &
+    Ghi nhận các giao dịch thực tế phát sinh giữa
+    khách hàng và xưởng, cập nhật số liệu vàng và
+    tiền công, làm cơ sở theo dõi công nợ của
+    từng khách hàng. \\ \hline
+
+    \textbf{Sự kiện kích hoạt} &
+    Kế toán tiếp nhận phiếu giao hàng không có
+    đơn đặt trước hoặc chứng từ giao dịch khác
+    cần ghi vào sổ giao dịch khách hàng.
+    \\ \hline
+
+    \textbf{Tiền điều kiện} &
+    Người dùng đã đăng nhập và có quyền ghi nhận
+    giao dịch khách hàng. Khách hàng và các danh
+    mục cần sử dụng đã tồn tại trên hệ thống.
+    Thông tin giao dịch thực tế đã được tiếp nhận.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng chính}}
+    \\ \hline
+
+    \textbf{Tác nhân} & \textbf{Hệ thống}
+    \\ \hline
+
+    1. Mở chức năng thêm giao dịch hoặc nhập
+    nhanh giao dịch khách hàng. &
+    Hiển thị form nhập giao dịch, danh sách
+    khách hàng và các loại giao dịch được
+    phép ghi nhận.
+    \\ \hline
+
+    2. Chọn khách hàng, loại giao dịch giao
+    sản phẩm, ngày giao dịch và người thực hiện
+    theo thông tin trên phiếu giao hàng. &
+    Ghi nhận thông tin chung của giao dịch.
+    Hiển thị các trường nhập liệu phù hợp,
+    danh mục sản phẩm và thông tin giá công
+    tương ứng với khách hàng.
+    \\ \hline
+
+    3. Nhập thông tin các sản phẩm đã giao,
+    số lượng, trọng lượng thực tế và các
+    thông tin liên quan theo phiếu giao hàng. &
+    Tiếp nhận thông tin các dòng sản phẩm.
+    Tải giá công tương ứng và tính toán
+    các số liệu vàng, tiền công phát sinh
+    theo quy tắc nghiệp vụ.
+    \\ \hline
+
+    4. Kiểm tra và điều chỉnh thông tin
+    giao dịch nếu cần. &
+    Hiển thị tổng hợp số liệu giao dịch.
+    Cho phép bổ sung, sửa hoặc loại bỏ
+    các dòng sản phẩm và tính toán lại
+    các số liệu liên quan. Chưa ghi nhận
+    phát sinh chính thức trong sổ.
+    \\ \hline
+
+    5. Nhấn \textit{Lưu giao dịch}. &
+    Kiểm tra quyền, thông tin khách hàng,
+    dữ liệu bắt buộc và các điều kiện
+    nghiệp vụ. Nếu hợp lệ, lưu phiếu
+    giao dịch cùng các thông tin chi tiết
+    trong một giao dịch cơ sở dữ liệu
+    nhất quán.
+    \\ \hline
+
+    6. Xem kết quả ghi nhận giao dịch. &
+    Thông báo lưu thành công và hiển thị
+    giao dịch vừa được ghi nhận trong
+    sổ khách hàng. Cập nhật số liệu
+    vàng, tiền công và công nợ theo
+    loại và trạng thái giao dịch.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng thay thế}}
+    \\ \hline
+
+    \textbf{A1. Ghi nhận giao dịch giao nhận vàng} &
+    Tại bước 2, người dùng lựa chọn loại
+    giao dịch tương ứng với nghiệp vụ
+    giao hoặc nhận vàng giữa khách hàng
+    và xưởng.
+
+    Hệ thống hiển thị các trường nhập
+    liệu phù hợp. Người dùng nhập trọng
+    lượng vàng và các thông tin liên
+    quan theo chứng từ thực tế, sau đó
+    tiếp tục kiểm tra và lưu giao dịch
+    tại bước 4 và bước 5.
+    \\ \hline
+
+    \textbf{A2. Ghi nhận vàng thu hồi} &
+    Tại bước 2, người dùng lựa chọn loại
+    giao dịch nhận vàng thu hồi.
+
+    Người dùng nhập trọng lượng thực tế
+    và hàm lượng vàng. Hệ thống lưu thông
+    tin gốc, tính lượng vàng quy đổi theo
+    quy tắc nghiệp vụ và hiển thị kết quả
+    để người dùng kiểm tra trước khi lưu.
+    \\ \hline
+
+    \textbf{A3. Nhập tại sổ riêng của khách hàng} &
+    Tại bước 1, nếu người dùng mở chức
+    năng thêm giao dịch từ sổ của một
+    khách hàng cụ thể, hệ thống tự động
+    lựa chọn khách hàng tương ứng.
+
+    Người dùng tiếp tục lựa chọn loại
+    giao dịch và nhập các thông tin
+    cần thiết tại bước 2.
+    \\ \hline
+
+    \textbf{A4. Nhập nhiều phiếu giao dịch} &
+    Khi sử dụng chức năng nhập nhanh,
+    người dùng có thể nhập nhiều phiếu
+    giao dịch trong cùng một lần thao
+    tác.
+
+    Hệ thống phân biệt dữ liệu theo
+    từng phiếu và khách hàng, tính toán
+    các số liệu tương ứng. Người dùng
+    rà soát toàn bộ thông tin trước
+    khi thực hiện lưu tại bước 5.
+    \\ \hline
+
+    \textbf{A5. Nhập dữ liệu từ Excel} &
+    Tại bước 1, người dùng lựa chọn
+    chức năng nhập dữ liệu từ tệp Excel.
+
+    Hệ thống đọc dữ liệu, hiển thị kết
+    quả xem trước để người dùng kiểm
+    tra và đối chiếu. Sau khi người
+    dùng lựa chọn nhóm dữ liệu cần
+    nhập và xác nhận, hệ thống kiểm
+    tra lại rồi ghi nhận các giao
+    dịch hợp lệ.
+
+    Chức năng nhập dữ liệu từ Excel
+    được giới thiệu tại phần cài đặt
+    của Chương \ref{chap:implementation}.
+    \\ \hline
+
+    \textbf{A6. Hủy nhập giao dịch} &
+    Trước khi thực hiện bước 5,
+    người dùng có thể hủy thao tác
+    nhập giao dịch.
+
+    Hệ thống không tạo giao dịch
+    mới và không làm thay đổi số
+    liệu công nợ từ dữ liệu chưa
+    được lưu.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng ngoại lệ}}
+    \\ \hline
+
+    \textbf{E1. Dữ liệu giao dịch không hợp lệ} &
+    Tại bước 5, nếu thiếu khách hàng,
+    ngày nghiệp vụ, thông tin sản phẩm
+    hoặc các dữ liệu bắt buộc theo
+    loại giao dịch, hệ thống thông báo
+    nội dung cần sửa và không lưu
+    giao dịch.
+
+    Dữ liệu trên form được giữ để
+    người dùng quay lại bước 2 hoặc
+    bước 3 và thực hiện điều chỉnh.
+    \\ \hline
+
+    \textbf{E2. Thông tin danh mục không hợp lệ} &
+    Nếu khách hàng, sản phẩm hoặc
+    danh mục được lựa chọn không
+    tồn tại hoặc không còn đủ điều
+    kiện sử dụng, hệ thống thông
+    báo và từ chối ghi nhận dữ liệu
+    không hợp lệ.
+
+    Người dùng kiểm tra và lựa chọn
+    lại thông tin tương ứng.
+    \\ \hline
+
+    \textbf{E3. Gửi lại yêu cầu đã xử lý} &
+    Tại bước 5, nếu cùng mã yêu cầu
+    đã được xử lý với cùng nội dung,
+    hệ thống trả kết quả tương ứng
+    mà không tạo phiếu giao dịch
+    trùng lặp.
+
+    Mã yêu cầu đã được sử dụng với
+    nội dung khác bị từ chối.
+    \\ \hline
+
+    \textbf{E4. Dữ liệu Excel không hợp lệ} &
+    Tại luồng A5, nếu tệp Excel không
+    đúng cấu trúc hoặc chứa dữ liệu
+    không hợp lệ, hệ thống thông báo
+    các nội dung cần kiểm tra.
+
+    Người dùng điều chỉnh dữ liệu
+    trước khi thực hiện nhập lại.
+    \\ \hline
+
+    \textbf{E5. Không đủ quyền} &
+    Khi truy cập hoặc lưu giao dịch,
+    nếu người dùng không có quyền
+    thực hiện thao tác, hệ thống
+    thông báo và từ chối yêu cầu.
+
+    Thao tác bị từ chối không tạo
+    giao dịch hoặc làm thay đổi
+    số liệu công nợ khách hàng.
+    \\ \hline
+
+    \textbf{E6. Lỗi ghi dữ liệu} &
+    Tại bước 5, nếu quá trình lưu
+    giao dịch thất bại, hệ thống
+    hoàn tác các thay đổi của lần
+    lưu, thông báo lỗi và giữ form
+    để người dùng xem xét hoặc
+    thực hiện lại.
+
+    Không lưu phiếu hoặc các thông
+    tin chi tiết dở dang.
+    \\ \hline
+
+    \textbf{Hậu điều kiện} &
+    Khi lưu thành công, phiếu giao
+    dịch và các thông tin chi tiết
+    được ghi nhận theo đúng khách
+    hàng, loại giao dịch, ngày
+    nghiệp vụ và người ghi nhận.
+
+    Sổ giao dịch và số liệu công
+    nợ khách hàng được cập nhật
+    theo loại và trạng thái của
+    giao dịch.
+
+    Khi hủy hoặc lưu thất bại,
+    không phát sinh thay đổi từ
+    lần thao tác đó.
+    \\ \hline
+
+    \textbf{Quy tắc nghiệp vụ} &
+    Mỗi phiếu giao dịch phải gắn
+    với một khách hàng và một
+    loại giao dịch xác định.
+
+    Các giao dịch giao sản phẩm
+    được nhập thủ công phải là
+    những giao dịch không xuất
+    phát từ đơn đặt trước.
+
+    Đối với đơn đặt trước, giao
+    dịch được hệ thống tự động
+    tạo sau khi kết quả giao hàng
+    được xác nhận và khóa. Kế toán
+    không nhập lại các giao dịch
+    này trong sổ khách hàng.
+
+    Trọng lượng vàng và tiền công
+    được ghi nhận theo độ chính
+    xác quy định.
+
+    Giá công trên giao dịch là
+    dữ liệu tại thời điểm ghi
+    nhận, không bị thay đổi theo
+    các cập nhật danh mục giá
+    về sau.
+
+    Số dư khách hàng phụ thuộc
+    vào loại và trạng thái của
+    giao dịch.
+
+    Việc ghi nhận tiền công phát
+    sinh không đồng nghĩa với
+    việc khách hàng đã thanh
+    toán tiền công.
+    \\ \hline
+
+\end{longtable}
+}
+
+Bảng \ref{table:customer-transaction} trình bày quá trình kế toán
+ghi nhận các giao dịch phát sinh giữa khách hàng
+và xưởng dựa trên chứng từ thực tế. Hệ thống hỗ
+trợ nhập từng phiếu, nhập nhanh nhiều phiếu và
+nhập dữ liệu từ Excel.
+
+Đối với hàng giao không có đơn đặt trước, kế toán
+nhập trực tiếp thông tin từ phiếu giao hàng ghi
+tay. Các giao dịch xuất phát từ đơn đặt trước
+được hệ thống tự động tạo sau khi xác nhận kết
+quả giao hàng, giúp hạn chế nhập liệu trùng lặp
+và bảo đảm tính nhất quán của số liệu công nợ.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-ledger.png}
+\caption{Biểu đồ hoạt động ca sử dụng Ghi nhận giao dịch khách hàng.}\label{fig:review-activity-ledger}
+\end{figure}
+
+Hình \ref{fig:review-activity-ledger} mô tả giao dịch thủ công được ghi từ chứng từ thực tế, có các cách nhập giao nhận vàng, vàng thu hồi, nhập nhanh và Excel. Hàng giao theo đơn đặt trước được ghi sổ từ ca xác nhận giao hàng, tránh nhập lại.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-ledger.png}
+\caption{Biểu đồ tuần tự ca sử dụng Ghi nhận giao dịch khách hàng.}\label{fig:review-sequence-ledger}
+\end{figure}
+
+Hình \ref{fig:review-sequence-ledger} thể hiện cách API kiểm tra dữ liệu, danh mục và mã yêu cầu trước khi ghi các phiếu. Cùng yêu cầu đã xử lý trả kết quả cũ; lỗi ghi được hoàn tác và form được giữ để sửa.
+
+\clearpage

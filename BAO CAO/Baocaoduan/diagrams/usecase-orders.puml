@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+actor "Quản lý sản xuất" as production
+actor "Kế toán" as accountant
+rectangle "Hệ thống quản lý xưởng - đơn hàng và giao hàng" {
+ usecase "UC09\nTiếp nhận đơn hàng" as UC09
+ usecase "UC10\nPhân bổ giữ hàng cho các đơn\nhàng" as UC10
+ usecase "UC16\nGhi nhận kết quả giao hàng" as UC16
+}
+production -- UC09
+production -- UC10
+production -- UC16
+accountant -- UC16
+@enduml

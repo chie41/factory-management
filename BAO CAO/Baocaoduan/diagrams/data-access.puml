@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+
+hide circle
+hide methods
+entity employees
+entity users
+entity roles
+entity permissions
+entity user_roles
+entity role_permissions
+entity groups
+entity user_groups
+entity group_permissions
+entity user_permissions
+employees |o--o{ users
+users ||--o{ user_roles
+roles ||--o{ user_roles
+roles ||--o{ role_permissions
+permissions ||--o{ role_permissions
+users ||--o{ user_groups
+groups ||--o{ user_groups
+groups ||--o{ group_permissions
+permissions ||--o{ group_permissions
+users ||--o{ user_permissions
+permissions ||--o{ user_permissions
+
+@enduml

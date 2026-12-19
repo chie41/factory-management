@@ -1,0 +1,51 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Mẫu sản phẩm\ndesign_models" as design_models {
+ id : PK
+ code : UQ
+}
+entity "Phiên bản quy trình nguồn\nproduction_workflow_revisions" as production_workflow_revisions {
+ id : PK
+ model_id : FK [NULL]
+ group_id : FK [NULL]
+ revision
+}
+entity "Lô sản xuất\nproduction_batches" as production_batches {
+ id : PK
+ design_model_id : FK
+ source_revision_id : FK
+ planned_quantity
+}
+entity "Quy trình riêng của lô\nbatch_workflow_snapshots" as batch_workflow_snapshots {
+ id : PK
+ batch_id : FK
+ revision
+}
+entity "Công đoạn trong lô\nbatch_steps" as batch_steps {
+ batch_id : PK, FK
+ step_id : PK
+ name
+}
+entity "Phụ thuộc công đoạn\nbatch_step_dependencies" as batch_step_dependencies {
+ batch_id : PK, FK
+ step_id : PK, FK
+ depends_on_id : PK, FK
+}
+design_models "0..1" -- "0..*" production_workflow_revisions
+design_models "1" -- "0..*" production_batches
+production_workflow_revisions "1" -- "0..*" production_batches
+production_batches "1" -- "0..*" batch_workflow_snapshots
+production_batches "1" -- "0..*" batch_steps
+batch_steps "1" -- "0..*" batch_step_dependencies : step_id
+batch_steps "1" -- "0..*" batch_step_dependencies : depends_on_id
+@enduml

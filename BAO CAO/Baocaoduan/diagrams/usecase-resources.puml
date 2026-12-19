@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+actor "Kế toán" as accountant
+actor "Quản lý hệ thống" as admin
+rectangle "Hệ thống quản lý xưởng - vật dụng và lương thợ" {
+ usecase "UC25\nGhi nhận nhập, xuất vật dụng" as UC25
+ usecase "UC26\nTính lương thợ theo phiên" as UC26
+ usecase "UC27\nChốt phiên tính lương thợ" as UC27
+ usecase "UC28\nMở lại phiên tính lương thợ" as UC28
+}
+accountant -- UC25
+accountant -- UC26
+accountant -- UC27
+admin -- UC28
+@enduml

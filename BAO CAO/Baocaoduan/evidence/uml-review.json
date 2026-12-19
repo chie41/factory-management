@@ -1,0 +1,158 @@
+{
+  "specifications": {
+    "order_intake": "f1ce15c920c03d3e7d42c492607d7e9e7c696821029a09b6f911a510b0a7ef97",
+    "order_reservation": "27196ce1af5fa60561fa608213a44226cd71ad03fea72d4edc91d28530f3356f",
+    "production_batch": "4095d2753685a381aa9eea800648a1d3d45da7a8da73bd0c552f221a69337468",
+    "production_result": "ed8b045b8ba794103899d1e91ed2413292c175e95fc1f3939dcc94578f3292a3",
+    "delivery_result": "e9cfb2a004cf8da94fec9ef4a01dd5a86a525381129e09d50938d517cfca2148",
+    "customer_transaction": "a45c1ea77e22aa535441ea286e0fca72151b448feeb254e90d54314a47b2a753",
+    "customer_payment": "0652a7809286c22550dc73930b33482d4ac9b0e63cdf6fabb971a52b8a86d46c",
+    "gold_balance": "b135a370d71ae01004e38dd720f121f69a79cde3f15d1c6e998553ee5abe52e5"
+  },
+  "diagrams": [
+    {
+      "case": "order_intake",
+      "kind": "activity",
+      "file": "activity-order-intake.puml"
+    },
+    {
+      "case": "order_intake",
+      "kind": "sequence",
+      "file": "sequence-order-intake.puml"
+    },
+    {
+      "case": "order_reservation",
+      "kind": "activity",
+      "file": "activity-manual-order-reservation.puml"
+    },
+    {
+      "case": "order_reservation",
+      "kind": "sequence",
+      "file": "sequence-manual-order-reservation.puml"
+    },
+    {
+      "case": "production_batch",
+      "kind": "activity",
+      "file": "activity-production.puml"
+    },
+    {
+      "case": "production_batch",
+      "kind": "sequence",
+      "file": "sequence-production.puml"
+    },
+    {
+      "case": "production_result",
+      "kind": "activity",
+      "file": "activity-production-result.puml"
+    },
+    {
+      "case": "production_result",
+      "kind": "sequence",
+      "file": "sequence-production-result.puml"
+    },
+    {
+      "case": "delivery_result",
+      "kind": "activity",
+      "file": "activity-delivery-result.puml"
+    },
+    {
+      "case": "delivery_result",
+      "kind": "sequence",
+      "file": "sequence-delivery-draft.puml"
+    },
+    {
+      "case": "delivery_result",
+      "kind": "sequence",
+      "file": "sequence-delivery-confirm.puml"
+    },
+    {
+      "case": "customer_transaction",
+      "kind": "activity",
+      "file": "activity-ledger.puml"
+    },
+    {
+      "case": "customer_transaction",
+      "kind": "sequence",
+      "file": "sequence-ledger.puml"
+    },
+    {
+      "case": "customer_payment",
+      "kind": "activity",
+      "file": "activity-customer-payment.puml"
+    },
+    {
+      "case": "customer_payment",
+      "kind": "sequence",
+      "file": "sequence-customer-payment.puml"
+    },
+    {
+      "case": "gold_balance",
+      "kind": "activity",
+      "file": "activity-gold-balance.puml"
+    },
+    {
+      "case": "gold_balance",
+      "kind": "sequence",
+      "file": "sequence-gold-balance.puml"
+    },
+    {
+      "case": "gold_balance",
+      "kind": "sequence",
+      "file": "sequence-gold-close-reopen.puml"
+    },
+    {
+      "case": "delivery_result",
+      "kind": "activity",
+      "file": "activity-delivery-confirm.puml"
+    },
+    {
+      "case": "gold_balance",
+      "kind": "activity",
+      "file": "activity-gold-close-reopen.puml"
+    },
+    {
+      "case": "gold_balance",
+      "kind": "activity",
+      "file": "activity-gold-reopen.puml"
+    }
+  ],
+  "verification": {
+    "tables_unchanged": true,
+    "all_images_exist": true,
+    "cases": {
+      "order_intake": {
+        "activities": 1,
+        "sequences": 1
+      },
+      "order_reservation": {
+        "activities": 1,
+        "sequences": 1
+      },
+      "production_batch": {
+        "activities": 1,
+        "sequences": 1
+      },
+      "production_result": {
+        "activities": 1,
+        "sequences": 1
+      },
+      "delivery_result": {
+        "activities": 2,
+        "sequences": 2
+      },
+      "customer_transaction": {
+        "activities": 1,
+        "sequences": 1
+      },
+      "customer_payment": {
+        "activities": 1,
+        "sequences": 1
+      },
+      "gold_balance": {
+        "activities": 3,
+        "sequences": 2
+      }
+    },
+    "diagram_count": 21
+  }
+}

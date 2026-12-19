@@ -1,0 +1,5 @@
+# Preserve report assets as binary files across platforms.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jar binary
