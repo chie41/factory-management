@@ -1,0 +1,34 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+
+start
+:Mở phiên chưa khóa\nvà kết quả đã lưu;
+repeat
+:Kiểm tra lần cuối;\nyêu cầu chốt phiên;
+:Hiển thị xác nhận khóa phiên;
+if (Đồng ý chốt?) then (Không)
+ :Giữ phiên chưa khóa\nvà số liệu đã lưu;\ncho tiếp tục kiểm tra / sửa;
+ stop
+else (Có)
+ :Kiểm tra quyền, số liệu,\ntrạng thái và phiên bản;\nlưu kết quả chính thức,\nkhóa phiên và lịch sử;
+ if (Chốt thành công?) then (Có)
+  :Hiển thị kết quả chính thức;\nbảo toàn dữ liệu phiên khóa;
+ else (Không)
+  :Từ chối / hoàn tác lần chốt;\ngiữ số liệu đã lưu trước đó;
+ endif
+endif
+backward :Đối chiếu số liệu hiện hành;\nđiều chỉnh và lưu lại nếu cần;
+repeat while (Chưa chốt thành công?) is (Có) not (Không)
+stop
+
+@enduml

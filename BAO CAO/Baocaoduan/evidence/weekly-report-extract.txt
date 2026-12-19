@@ -1,0 +1,213 @@
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 1
+Thời gian: 17/08/2026 - 23/08/2026
+Mục tiêu tuần:
+Khảo sát quy trình quản lý xưởng
+Phân tích yêu cầu (viết tài liệu): chưa làm
+Thực hiện:
+Khảo sát quy trình quản lý hiện tại của xưởng
+Thu thập thông tin về các bước nghiệp vụ và các đối tượng tham gia trong quy trình
+Phân tích quy trình hiện tại
+Xây dựng biểu đồ AS-IS mô tả quy trình quản lý xưởng hiện tại
+Tài liệu biểu đồ AS-IS: Tài liệu biểu đồ AS-IS
+Vấn đề tồn đọng:
+Một số yêu cầu nghiệp vụ chưa được tổng hợp thành tài liệu chính thức.
+Cần tiếp tục phân tích quy trình AS-IS để xác định các vấn đề của quy trình hiện tại và đề xuất quy trình TO-BE
+Kế hoạch tuần hai
+Đề xuất quy trình TO-BE
+Hoàn thiện tài liệu phân tích yêu cầu.
+Xây dựng Use Case tổng quan 
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 2
+Thời gian: 24/08/2026 - 30/08/2026
+Mục tiêu tuần:
+Vẽ các biểu đồ quy trình còn lại 
+Đề xuất quy trình TO-BE
+Viết tài liệu phân tích thiết kế
+Viết tài liệu phân tích chức năng và Use Case
+Thu thập các biểu mẫu 
+Vẽ prototype (Đang làm)
+Thực hiện:
+Bổ sung quy trình AS-IS tịnh vàng, đề xuất các quy trình TO-BE: Tài liệu biểu đồ AS-IS, TO-BE
+Viết tài liệu phân tích thiết kế: PTTK Phần mềm Quản lý xưởng
+Viết tài liệu phân tích chức năng và UseCase: Phần mềm quản lý nhân sự
+Thu thập biểu mẫu:
+Biểu mẫu phân công thợ + tính lương thợ: SỔ PHÂN CÔNG THỢ VIẾT TAY
+Biểu mẫu sổ giao dịch khách hàng hằng tháng:MẪU SỔ GIAO DỊCH
+Biểu mẫu tịnh vàng hằng ngày: MẪU TỊNH VÀNG
+Biểu mẫu chi phí hằng ngày: MẪU CHI PHÍ HẰNG NGÀY
+Biểu mẫu tổng kết tiền lãi: MẪU TỔNG KẾT THEO KỲ/THÁNG
+Biểu mẫu theo dõi dòng vốn: Mẫu SỔ THEO DÕI VỐN
+Vẽ chi tiết prototype: dựng khung menu, xây một số trang trong module “Đơn hàng” Link
+Vấn đề tồn đọng:
+Chưa quyết định nên cho nhân viên sản xuất tài khoản vào để xác nhận đơn hàng hay ko vì phần lớn nhân viên sản xuất là người Lào ko biết Tiếng Việt, cũng nghèo nên có một số người điện thoại đời cũ quá. Mà không cho nhân viên xác nhận mà dùng chụp ảnh thì khả năng tốn bộ nhớ để lưu ảnh xác nhận hằng ngày => chưa biết nên giải quyết như nào
+Kế hoạch tuần tiếp theo
+Vẽ mẫu prototype chi tiết bằng figma
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 3,4
+Thời gian: 07/09/2026 - 20/09/2026
+Mục tiêu tuần:
+Hoàn thiện prototype
+Đơn hàng
+Giao hàng
+Sổ giao dịch khách hàng
+Mẫu mã
+Mẫu sản phẩm
+Thành phần/ cấu kiện
+Kho vật dụng 
+Sổ lương thợ
+Sản xuất (Đang làm)
+Tịnh vàng
+Sổ chi phí 
+Thực hiện:
+Vẽ và hoàn thiện các luồng trong module Đơn hàng
+Tạo/ sửa/ xóa/xem chi tiết đơn hàng và danh sách các đơn hàng
+Giữ sản phẩm cho đơn hàng
+Tạo chuyến giao hàng từ select các đơn hàng
+Luồng AI gợi ý và xác nhận, sửa ý kiến từ AI, thực thi gợi ý từ AI
+Màn hình cảnh báo/ thông báo các trường hợp chưa đủ điều kiện khi nhấn giao
+Vẽ và hoàn thiện các luồng trong module Giao hàng
+Tạo/sửa/xóa xem chi tiết giao hàng và danh sách các chuyến giao hàng
+Luồng thêm/sửa/xóa đơn hàng vào chuyến giao hàng
+Luồng chi tiết từng trạng thái của chuyến giao hàng dự kiến trong quá trình giao hàng thực tế
+Vẽ và hoàn thiện các luồng trong module Sổ giao dịch khách hàng
+Thống nhất sự kết nối giữa Đơn hàng, Chuyến giao, Sổ giao dịch khách hàng
+Luồng chi tiết tạo/sửa/xóa đơn hàng trong trang Sổ giao dịch khách hàng
+Luồng chi tiết kế toán duyệt đơn giao hàng cuối ngày
+Vẽ và hoàn thiện các luồng trong module Mẫu mã 
+Luồng chi tiết thêm/sửa/xóa/xem cấu kiện
+Luồng chi tiết thêm/sửa/xóa/ xem sản phẩm
+Luồng chi tiết cấu hình quy trình sản xuất sản phẩm
+Luồng chi tiết cấu hình công thức sản phẩm (liên kết cấu kiện)
+Vẽ và hoàn thiện các luồng trong module Kho vẫn dụng
+Luồng thêm/sửa/ xóa vật dụng
+Luồng nhập hàng kho vật dụng
+Luồng bán vật dụng cho thợ
+Vẽ và hoàn thiện các luồng trong module Sổ lương thợ
+Thống nhất kết nối giữa Mua bán vật dụng trong module Kho vật dụng và lương thợ
+Xem danh sách thợ và danh sách tổng hợp tiền lương theo từng kỳ
+Luồng thêm/sửa/xóa chi tiết một thợ
+Màn hình thợ lương cứng
+Màn hình thợ lương tính theo sản lượng
+Luồng thêm/sửa/xóa/xuất chi tiết kỳ lương thợ
+Vẽ và hoàn thiện các luồng trong module Sản xuất
+Thống nhất liên kết Sổ lương thợ và lô sản xuất
+Luồng thêm mới/ sửa/ xóa lô sản xuất
+Luồng phân công nhân viên 
+Vấn đề tồn đọng:
+Chưa kịp hoàn thiện module sản xuất
+Chưa làm module tịnh vàng, sổ chi phí
+Kế hoạch tuần tiếp theo
+Hoàn thiện các module còn lại 
+Thiết kế database
+Làm tài liệu thống nhất lại business rule
+Thiết kế API
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 5,6
+Thời gian: 21/09/2026 - 04/10/2026
+Mục tiêu tuần:
+Hoàn thiện prototype
+Thiết kế database
+Làm tài liệu thống nhất lại business rule
+Thiết kế API
+Thực hiện:
+Vẽ và hoàn thiện các luồng trong module Sản xuất, Tịnh vàng, Sổ chi phí
+Làm tài liệu thiết kế database + business rule: TÀI LIỆU DATABASE
+Làm tài liệu thiết kế API: 
+Tài liệu tổng quátTÀI LIỆU THIẾT KẾ API
+Chi tiết Swagger 
+Vấn đề tồn đọng:
+Kế hoạch tuần tiếp theo
+Triển khai chức năng quản lý User.
+Triển khai chức năng quản lý Customer.
+Triển khai module Sổ giao dịch khách hàng.
+Kiểm thử luồng nghiệp vụ và hoàn thiện các chức năng đã triển khai.
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 7
+Thời gian: 05/10/2026 - 11/10/2026
+Mục tiêu tuần:
+Triển khai module Quản lý Nhân viên
+Triển khai module Quản lý Khách hàng
+Triển khai module Sổ giao dịch khách hàng
+Kiểm thử luồng nghiệp vụ và hoàn thiện các chức năng đã triển khai.
+Thực hiện:
+Triển khai module Quản lý Nhân viên
+Triển khai module Quản lý Khách hàng
+Triển khai module Sổ giao dịch khách hàng
+Vấn đề tồn đọng:
+Kế hoạch tuần tiếp theo
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 8
+Thời gian: 12/10/2026 - 18/10/2026
+Mục tiêu tuần:
+Triển khai phần quản lý tài khoản và phân quyền
+Triển khai mục Cấu kiện
+Triển khai mục Mẫu mã
+Thực hiện:
+Triển khai mục Cấu kiện
+Triển khai mục Mẫu mã
+Lắp phần sản phẩm vào phiếu giao hàng
+Thiết kế và triển khai form nhập nhanh các loại giao dịch các + các khách hàng trong Sổ giao dịch
+Triển khai quản lý tài khoản và quản lý phân quyền (theo nhóm/role/custome)
+Video các phần đã triển khai: Recording 2026-10-19 012204.mp4
+Vấn đề tồn đọng:
+Kế hoạch tuần tiếp theo
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 9
+Thời gian: 19/10/2026 - 25/10/2026
+Mục tiêu tuần:
+Triển khai dùng thử sổ giao dịch khách hàng 
+Thực hiện:
+Thêm chức năng tổng hợp sổ nợ vàng hằng ngày (để áp dụng vào quy trình hiện tại) (Xưởng mới yêu cầu)
+Triển khai dùng thử Sổ giao dịch khách hàng (Kế toán nhập dữ liệu các giao dịch hằng ngày lên hệ thống)
+Sửa các lỗi, giao diện trong Sổ giao dịch
+Bổ sung thêm giá công cho Nhóm mẫu mã (Xưởng mới yêu cầu)
+Bổ sung thêm set giá công riêng cho từng khách hàng (Xưởng mới yêu cầu)  
+Vấn đề tồn đọng:
+Ở chức năng Sổ tổng hợp công nợ vàng theo ngày, hệ thống cần tính toán số dư công nợ của toàn bộ khách hàng tại một ngày bất kỳ. Nếu phải cộng dồn toàn bộ lịch sử giao dịch mỗi lần truy vấn thì khi dữ liệu tích lũy qua nhiều năm, em lo ngại sẽ ảnh hưởng đến hiệu năng hệ thống.
+Hiện tại, em đang triển khai theo phương án Tổng hợp biến động công nợ theo kỳ.
+Cụ thể, hệ thống lưu tổng biến động công nợ theo từng tháng của mỗi khách hàng. Khi truy vấn công nợ tại một ngày bất kỳ:
+Cộng tổng biến động công nợ của các tháng trước đó.
+Cộng thêm các giao dịch phát sinh từ đầu tháng đến ngày cần xem.
+Tính ra số dư công nợ tại ngày được chọn.
+Phương án này giúp giảm số lượng bản ghi cần xử lý. Đồng thời, khi có giao dịch lùi ngày, hệ thống chỉ cần điều chỉnh tổng biến động của tháng liên quan thay vì cập nhật số dư của các tháng tiếp theo.
+ Theo thầy, phương án này đã phù hợp với đặc thù của hệ thống chưa ạ? Có vấn đề nào về hiệu năng hoặc tính nhất quán dữ liệu mà em cần lưu ý thêm không ạ?
+Kế hoạch tuần tiếp theo
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 10
+Thời gian: 26/10/2026 - 01/11/2026
+Mục tiêu tuần:
+Hoàn thiện module sản xuất
+Thu thập data cũ của xưởng
+Thực hiện:
+Tiếp tục sửa một số lỗi giao diện trong sổ giao dịch, mẫu mã theo yêu cầu
+Làm lô sản xuất
+Triển khai lô sản xuất
+Demo nhanh qua cho người quản lý + hướng dẫn => khách ko muốn thao tác trên máy
+Thu thập data cũ của xưởng
+4 năm các đơn giao dịch với từng khách hàng ( còn 3 năm trước đó ghi bằng giấy, chịu)
+4 năm các biểu mẫu tịnh vàng từng ngày ( 3 năm trước đó tịnh bằng giấy)
+2 năm sổ lương thợ ( mấy năm trước đó cũng tính nháp bằng giấy, ko nhập excel)
+=> Làm thêm chức năng import excel trong sổ giao dịch để import data (Hiện tại chỉ mới import được 2 tháng)
+Vấn đề tồn đọng
+Moudle Lô sản xuất: Sau khi hướng dẫn, người quản lý xưởng (cũng là chủ xưởng)  ko muốn dùng trên máy, chỉ muốn cuối ngày có người nhập dữ liệu lên hệ thống từ sổ giấy đã ghi. Sau đó xem thống kê trên máy móc thôi => data sẽ ko cập nhật real time được
+=> sau này phần Quản lý giao hàng người quản lý ko muốn nhập cũng ko thể nào triển khai được. 8
+Kế hoạch tuần tiếp theo
+Kế toán yêu cầu làm chức năng trả tiền gộp các đơn hàng trả một lần
+BÁO CÁO TIẾN ĐỘ DỰ ÁN - TUẦN 11,12
+Thời gian: 02/11/2026 - 15/11/2026
+Mục tiêu tuần:
+Nhập data phần giao dịch lên hệ thống (nhập một phần)
+Triển khai module Tịnh vàng (làm một phần)
+Làm chức năng trả tiền gộp cho đơn hàng (chưa làm)
+Thực hiện:
+Nhập được các một số tháng các đơn giao dịch lên hệ thống 
+Triển khai một phần module các Phiên tịnh vàng
+Vấn đề 
+Chủ xưởng muốn làm Sổ giao việc thợ thay cho Lô sản xuất. Muốn giữ nguyên, số hóa sổ giao việc cho thợ để cuối tháng tính lương thợ + quản lý hao heo => Em đang định thiết kế lại Lô sản xuất như cha của các phiếu giao thợ (mỗi công đoạn giao thợ = 1 phiếu giao thợ),  sổ giao việc chỉ là tập hợp các phiếu giao thợ. 
+Dữ liệu giao dịch chưa ghi rõ sản phẩm cụ thể:
+Hiện trạng:
+Dữ liệu giao dịch cũ và cách ghi chép hằng ngày của kế toán hiện chỉ ghi nhận theo nhóm sản phẩm, chưa xác định rõ từng mẫu sản phẩm cụ thể.
+Ví dụ: Nhóm Dây XO thực tế có nhiều mẫu khác nhau (Dây XO trơn, Dây XO rồng,...), nhưng sổ giao dịch chỉ ghi chung là Dây XO.
+Để nhập dữ liệu lên hệ thống, em đang tạm chia sản phẩm theo nhóm và trọng lượng, ví dụ: Dây XO 15g, Dây XO 30g, Dây XO 45g,...
+Vấn đề phát sinh:
+Không thể thống kê theo từng mẫu sản phẩm: Ví dụ, biết đã giao 10 chiếc Dây XO 15g nhưng không biết cụ thể là mẫu nào. Điều này cũng gây khó khăn cho việc quản lý cấu tạo, cấu kiện vì mỗi mẫu có thể có công thức sản xuất riêng.
+Ảnh hưởng đến dữ liệu phục vụ AI: Mục tiêu lâu dài là phân tích sản lượng, giao dịch theo từng mẫu sản phẩm (ví dụ: Dây XO rồng MS156 1B, Dây XO rồng MS123 1B,...). Tuy nhiên, dữ liệu hiện tại chỉ đủ để phân tích theo nhóm và trọng lượng. Nếu sau này chuyển sang quản lý chi tiết thì dữ liệu cũ không thể xác định lại chính xác theo từng mẫu.
+Hiện tại, em đang gặp khó khăn trong việc lựa chọn cách tổ chức dữ liệu sản phẩm:
+Tiếp tục quản lý theo nhóm và trọng lượng: giữ đúng quy trình hiện tại theo ý chủ xưởng (ưu tiên số hóa và thay thế dần các sổ sách Excel đang sử dụng, sau đó mới phát triển các chức năng quản lý chuyên sâu hơn) 
+Chuyển sang quản lý theo từng mẫu sản phẩm (mục tiêu cuối cùng của xưởng là cái này)
+Theo trao đổi, chủ xưởng mong muốn kết hợp được cả hai hướng: vừa giữ lại và tận dụng toàn bộ dữ liệu giao dịch cũ, vừa có thể từng bước chuyển sang quản lý chi tiết từng mẫu sản phẩm trong tương lai.
+Hiện tại, em đang nghiêng về phương án 1, tức là tiếp tục quản lý và nhập dữ liệu theo nhóm sản phẩm và trọng lượng như hiện nay. Sau đó một thời gian ổn định kế toán đã quen với hệ thống rồi, phần sản xuất (giao việc thợ) triển khai cho trơn tru cái đã thì mới làm theo cách hai. 
+Kế hoạch tuần tiếp theo

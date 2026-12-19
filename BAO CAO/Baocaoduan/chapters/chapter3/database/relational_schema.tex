@@ -1,0 +1,181 @@
+% !TeX root = ../../../main.tex
+\subsection{Lược đồ quan hệ}
+\subsubsection*{Cách đọc lược đồ}
+Mỗi khối biểu diễn một bảng. Dòng đầu là tên nghiệp vụ bằng tiếng Việt, dòng sau là tên bảng trong PostgreSQL. Bên trong khối chỉ liệt kê khóa và một số thuộc tính cần thiết để giải thích quan hệ; mục các bảng chi tiết trình bày đầy đủ cột của các bảng trọng tâm.
+
+PK là khóa chính, dùng để nhận diện duy nhất một bản ghi. FK là khóa ngoại, trỏ tới khóa của bảng liên quan. UQ là ràng buộc duy nhất. Khi nhiều trường cùng mang ký hiệu PK trong một bảng, các trường đó kết hợp thành một khóa ghép, không phải mỗi trường là một khóa chính độc lập. Ký hiệu \texttt{[NULL]} cho biết cột được phép để trống theo thiết kế.
+
+Các con số ở hai đầu đường nối cho biết số bản ghi có thể liên kết: \texttt{1} là đúng một; \texttt{0..1} là không có hoặc có một; \texttt{0..*} là không có hoặc có nhiều. Ví dụ, quan hệ khách hàng--đơn hàng với \texttt{1} ở phía khách và \texttt{0..*} ở phía đơn có nghĩa mỗi đơn thuộc đúng một khách, còn một khách có thể chưa có đơn hoặc có nhiều đơn.
+
+Số lượng trên hình thể hiện các ràng buộc giữa các bảng. Khóa ngoại bảo đảm dòng hàng tham chiếu đúng đơn, nhưng không tự bảo đảm một đơn luôn có ít nhất một dòng; yêu cầu này còn được kiểm tra trong quá trình tạo đơn. Vì vậy, cần đọc lược đồ cùng các quy tắc nghiệp vụ thay vì xem mọi đường nối là toàn bộ điều kiện xử lý.
+
+Đường liền biểu diễn liên kết khóa ngoại giữa các bảng. Đường nét đứt ở nhóm tịnh vàng chỉ biểu diễn việc sao chép dữ liệu biểu mẫu, không phải khóa ngoại. Các hình lược bỏ những liên kết lặp lại tới người tạo, người sửa hoặc lịch sử để tập trung vào nghiệp vụ đang giải thích.
+
+\subsubsection*{Nhóm 1: Hồ sơ nhân viên, tài khoản và vai trò}
+Bảng \path{employees} quản lý con người trong xưởng, còn \path{users} quản lý thông tin đăng nhập. Trường \path{users.employee_id} liên kết tài khoản với hồ sơ nhân viên. Việc tách hai bảng cho phép theo dõi thợ hoặc nhân viên chưa sử dụng phần mềm mà không cần tạo tài khoản cho họ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.67\textheight,keepaspectratio]{diagrams/data-live-roles.png}
+\caption{Quan hệ giữa nhân viên, tài khoản, vai trò và quyền.}\label{fig:data-live-roles}
+\end{figure}
+
+Trong Hình \ref{fig:data-live-roles}, tài khoản không chứa danh sách vai trò dưới dạng chuỗi. Mỗi dòng của \path{user_roles} gán một vai trò cho một tài khoản. Cặp \path{(user_id,role_id)} là khóa chính ghép, nên cùng một vai trò không được gán trùng cho cùng tài khoản. Tương tự, \path{role_permissions} xác định các quyền thuộc mỗi vai trò.
+
+Ví dụ minh họa, để kiểm tra một tài khoản có quyền ghi sổ hay không, hệ thống bắt đầu từ \path{users.id}, tìm các dòng \path{user_roles} của tài khoản đó, tiếp tục lấy quyền qua \path{role_permissions}, rồi đối chiếu mã quyền trong \path{permissions}. Tên chức danh lưu trong hồ sơ nhân viên không thay thế quá trình kiểm tra này.
+
+Một nhân viên có thể chưa có tài khoản. Với các tài khoản chưa xóa mềm, chỉ mục duy nhất trên \path{users.employee_id} giới hạn mỗi nhân viên có tối đa một tài khoản. Hình vẫn thể hiện nhiều bản ghi tài khoản có thể tham chiếu một nhân viên khi tính cả lịch sử xóa mềm. Trường hợp tài khoản được phép không liên kết nhân viên được kiểm soát bằng \path{employee_link_exempt}.
+
+\clearpage
+\subsubsection*{Nhóm 2: Nhóm tài khoản và quyền cấp riêng}
+Ngoài quyền qua vai trò, hệ thống còn cấp quyền thông qua nhóm tài khoản hoặc trực tiếp cho một tài khoản. Các bảng \path{groups}, \path{user_groups} và \path{group_permissions} phục vụ cách cấp quyền theo nhóm; \path{user_permissions} lưu những quyền được cấp riêng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.67\textheight,keepaspectratio]{diagrams/data-live-groups.png}
+\caption{Quan hệ cấp quyền qua nhóm và cấp trực tiếp cho tài khoản.}\label{fig:data-live-groups}
+\end{figure}
+
+Trong Hình \ref{fig:data-live-groups} có ràng buộc duy nhất trên \path{user_groups.user_id}. Vì vậy, một tài khoản chỉ thuộc tối đa một nhóm; một nhóm có thể có nhiều tài khoản. Quan hệ này khác với \path{user_roles}, nơi một tài khoản có thể được gán nhiều vai trò.
+
+Để tìm quyền qua nhóm, hệ thống đi từ tài khoản đến \path{user_groups}, tiếp theo là \path{group_permissions} và \path{permissions}. Với quyền riêng, đường đi ngắn hơn: tài khoản đến \path{user_permissions}, rồi đến \path{permissions}. Quyền hiệu lực được hợp từ các nguồn cấp; một quyền xuất hiện qua nhiều nguồn vẫn chỉ là một khả năng thao tác.
+
+Ví dụ minh họa, một tài khoản kế toán có thể được cấp quyền tra cứu sổ qua vai trò và quyền ghi nhận giao dịch qua nhóm làm việc. Khi quản trị viên thay đổi quyền của nhóm, các tài khoản thuộc nhóm sử dụng tập quyền mới mà không phải sửa từng liên kết vai trò của mỗi tài khoản.
+
+\clearpage
+\subsubsection*{Nhóm 3: Mẫu mã, cấu kiện và định mức}
+\path{design_model_groups} phân nhóm mẫu sản phẩm. \path{design_models} lưu từng mẫu cụ thể cùng mã, trọng lượng chuẩn và thông tin giá công. \path{components} là danh mục cấu kiện có thể dùng chung cho nhiều mẫu. Định mức được tách thành phần đầu \path{boms} và các dòng \path{bom_items}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.64\textheight,keepaspectratio]{diagrams/data-live-catalog.png}
+\caption{Quan hệ mẫu mã, cấu kiện và định mức sản phẩm.}\label{fig:data-live-catalog}
+\end{figure}
+
+Trong Hình \ref{fig:data-live-catalog}, một bản định mức thuộc đúng một mẫu thông qua \path{boms.design_model_id}; mỗi dòng định mức thuộc đúng một bản định mức thông qua \path{bom_items.bom_id}. Một mẫu có thể có nhiều bản định mức; mỗi bản định mức liên kết với một mẫu xác định.
+
+Một dòng có \path{item_type=COMPONENT} phải tham chiếu cấu kiện qua \path{component_id}. Nếu là vật liệu phụ \path{AUX_MATERIAL}, cột này phải để trống và thông tin mô tả được giữ ở \path{name_snapshot}. Ràng buộc này giải thích vì sao đường nối từ dòng định mức đến cấu kiện mang số \texttt{0..1}: không phải mọi dòng đều là cấu kiện trong danh mục.
+
+Ví dụ minh họa, một mẫu dây gồm một khóa và hai chốt sẽ có một bản định mức chứa các dòng số lượng tương ứng. Cùng một mã khóa có thể xuất hiện trong định mức của nhiều mẫu khác. Tên được chụp tại dòng và thông tin danh mục được lưu riêng để giữ căn cứ đối chiếu khi danh mục thay đổi.
+
+Giá riêng theo khách được lưu tại \path{customer_model_labor_prices} hoặc \path{customer_group_labor_prices}, liên kết một khách với một mẫu hoặc một nhóm mẫu. Các bảng này không thay thế giá được ghi trên chứng từ: giá đã sử dụng cho giao dịch vẫn cần được lưu tại thời điểm ghi nhận.
+
+\clearpage
+\subsubsection*{Nhóm 4: Đơn hàng và các dòng sản phẩm}
+\path{orders} lưu thông tin chung của đơn, gồm mã đơn, khách hàng, trạng thái và người tạo. \path{order_items} lưu các dòng sản phẩm để một đơn có thể chứa nhiều loại hàng hoặc nhiều dòng số lượng. \path{design_model_id} giúp liên hệ dòng hàng với danh mục mẫu khi xác định được mẫu cụ thể.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.57\textheight,keepaspectratio]{diagrams/data-live-orders.png}
+\caption{Quan hệ giữa khách hàng, đơn hàng và các dòng sản phẩm.}\label{fig:data-live-orders}
+\end{figure}
+
+Hình \ref{fig:data-live-orders} cho thấy một khách có thể có nhiều đơn, nhưng mỗi đơn phải thuộc một khách xác định. Khi tạo đơn, phần đầu được lưu ở \path{orders}, các sản phẩm được lưu thành nhiều dòng có \path{order_id} tương ứng. Số lượng, trọng lượng mỗi sản phẩm và giá công của dòng được dùng để xác định tiền công phát sinh.
+
+Cột \path{design_model_id} của dòng được phép để trống. Điều này phù hợp với dữ liệu chỉ biết tên hoặc nhóm hàng mà chưa xác định được mẫu cụ thể. Những thông tin như tên hàng, trọng lượng, giá công và các trường snapshot được giữ trên dòng để chứng từ cũ không bị tính lại theo mẫu đã sửa sau đó.
+
+Bảng \path{order_items} còn dùng cho hàng giao trực tiếp được nhập vào sổ khách hàng. Khi đó, dòng tham chiếu \path{ledger_id} thay vì \path{order_id}. Ràng buộc CHECK yêu cầu chính xác một trong hai cột có giá trị. Vì vậy, hình không biểu diễn mọi dòng sản phẩm đều bắt buộc có đơn đặt trước; liên kết qua \path{ledger_id} được giải thích ở nhóm tiếp theo.
+
+\clearpage
+\subsubsection*{Tồn kho thành phẩm và phân bổ giữ hàng}
+\path{finished_goods_inventory} lưu số lượng tồn thực tế của từng mẫu sản phẩm. \path{order_item_reservations} lưu lượng đang giữ cho từng dòng đơn; số lượng đặt trong \path{order_items} vẫn là nhu cầu của khách, không phải số lượng đã giữ. \path{inventory_movements} lưu các lần nhập, xuất và điều chỉnh tồn thực tế; \path{reservation_events} lưu lịch sử thay đổi lượng giữ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{diagrams/data-reservations.png}
+\caption{Quan hệ tồn kho thành phẩm và phân bổ giữ hàng cho đơn hàng.}\label{fig:data-reservations}
+\end{figure}
+
+Mỗi mẫu có tối đa một dòng tổng hợp tồn kho. Một dòng đơn có tối đa một bản ghi lượng giữ hiện hành, nhưng có thể có nhiều sự kiện điều chỉnh. Khóa ngoại ghép từ bản ghi giữ hàng tới dòng đơn bảo đảm mẫu được giữ chính là mẫu của dòng đơn. Chỉ dòng đơn đã xác định mẫu cụ thể mới được phân bổ thành phẩm.
+
+Tồn khả dụng được tính bằng tồn thực tế trừ tổng lượng đang giữ của tất cả các đơn liên quan. Ví dụ, mẫu A có 20 sản phẩm, hai đơn đang giữ lần lượt 6 và 4 sản phẩm thì tồn khả dụng là 10. Chuyển 2 sản phẩm đang giữ từ đơn thứ nhất sang đơn thứ hai chỉ thay đổi phân bổ thành 4 và 6; tồn thực tế và tồn khả dụng đều không đổi.
+
+Khi lưu phương án, hệ thống khóa các dòng tồn kho theo thứ tự mã mẫu, kiểm tra lại nhu cầu và toàn bộ lượng giữ, rồi cập nhật các phân bổ và lịch sử trong cùng một giao dịch. Lượng giữ không âm, không vượt nhu cầu chưa giao và tổng lượng giữ không vượt tồn thực tế. Khi xuất hàng, việc giảm tồn thực tế, giải phóng lượng giữ tương ứng và ghi lịch sử xuất được thực hiện nhất quán; giữ hàng đơn thuần không làm giảm tồn thực tế.
+
+\clearpage
+\subsubsection*{Nhóm 5: Sổ khách hàng, thanh toán và thu chi}
+\path{customers_ledger} lưu các phát sinh vàng và tiền công theo khách, loại và ngày nghiệp vụ. Dòng hàng giao trực tiếp liên kết với giao dịch qua \path{order_items.ledger_id}. Khoản thu được lưu trong \path{ledger_payments}; bảng \path{ledger_payment_allocations} xác định số tiền của khoản thu được phân bổ cho từng giao dịch. Cách tổ chức này hỗ trợ thanh toán một phần, nhiều lần và thanh toán gộp nhiều giao dịch của cùng khách hàng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.68\textheight,keepaspectratio]{diagrams/data-live-ledger.png}
+\caption{Quan hệ giữa sổ khách hàng, khoản thu, phân bổ thanh toán và bút toán thu chi.}\label{fig:data-live-ledger}
+\end{figure}
+
+Trong Hình \ref{fig:data-live-ledger}, một khoản thu có nhiều dòng phân bổ; mỗi dòng liên kết với đúng một giao dịch khách hàng. Một giao dịch có thể nhận tiền từ nhiều khoản thu khác nhau. Cặp \path{(payment_id,ledger_id)} là khóa chính ghép, tránh lặp một giao dịch trong cùng khoản thu.
+
+Ví dụ, khách còn nợ 1.000 baht ở giao dịch A và 600 baht ở giao dịch B, rồi thanh toán 1.200 baht. Hệ thống lưu một khoản thu 1.200 baht và hai dòng phân bổ: 1.000 baht cho A, 200 baht cho B. Sau khi khoản thu được duyệt, A hết nợ và B còn 400 baht. Số tiền thu chỉ được tính một lần từ phần đầu khoản thu, không cộng thêm các dòng phân bổ vào tổng tiền nhận.
+
+Các giao dịch được phân bổ phải thuộc khách hàng của khoản thu. Tổng phân bổ bằng số tiền quy đổi sang baht, mỗi dòng lớn hơn không và không vượt công nợ còn lại. Khi xác nhận hoặc duyệt, hệ thống kiểm tra lại công nợ, lưu khoản thu, các dòng phân bổ và bút toán thu trong cùng giao dịch. Chỉ khoản thu hợp lệ ở trạng thái APPROVED mới làm giảm công nợ chính thức; PENDING và VOID không được tính vào số tiền đã thanh toán.
+
+\path{cash_transactions.payment_id} là khóa ngoại đồng thời có ràng buộc duy nhất. Do đó, một khoản thanh toán được liên kết với tối đa một bút toán thu tương ứng, tránh tạo nhiều bút toán từ cùng một khoản. Số tiền, nguyên tệ, tỷ giá và trạng thái thanh toán cần được đọc cùng nhau; khoản chờ duyệt không được hiểu là tiền đã được ghi nhận chính thức.
+
+Các cột \path{reference_type} và \path{reference_id} trong sổ xác định loại nghiệp vụ và chứng từ nguồn. Chúng không thay thế các khóa ngoại trực tiếp được thiết kế cho từng nghiệp vụ.
+
+\path{customer_ledger_monthly_balances} lưu số dư vàng cuối tháng hỗ trợ truy vấn. Một khách có nhiều tháng, nhưng mỗi cặp khách--tháng là duy nhất. Cờ \path{is_dirty} đánh dấu bản tổng hợp cần tính lại khi giao dịch nguồn bị sửa; bảng này không thay thế các giao dịch gốc.
+
+\clearpage
+\subsubsection*{Kết quả giao hàng và ghi sổ khách hàng}
+\path{ledger_delivery_submissions} lưu kết quả giao hàng theo đơn; \path{delivery_submission_items} lưu số lượng giao thực tế của từng dòng sản phẩm. Phần đầu có khóa chính riêng \path{id}, nên kết quả chưa xác nhận được lưu độc lập với giao dịch khách hàng. \path{order_id} là duy nhất, thể hiện mỗi đơn có một phiếu kết quả được bổ sung trước khi xác nhận cuối cùng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.60\textheight,keepaspectratio]{diagrams/data-delivery-result.png}
+\caption{Quan hệ kết quả giao hàng, dòng sản phẩm và giao dịch khách hàng.}\label{fig:data-delivery-result}
+\end{figure}
+
+Ở trạng thái DRAFT, \path{ledger_id}, \path{confirmed_by} và \path{confirmed_at} để trống. Người có quyền có thể sửa số lượng giao theo dòng và tổng trọng lượng giao thực tế. Cặp \path{(submission_id,order_item_id)} là khóa chính ghép; dòng sản phẩm phải thuộc đúng đơn của phiếu, không được nhập trùng hoặc chuyển sang đơn khác.
+
+Khi người dùng xác nhận, hệ thống kiểm tra số liệu, tạo một giao dịch khách hàng, gán \path{ledger_id}, chuyển phiếu sang CONFIRMED và lưu người cùng thời điểm xác nhận. Phiếu được khóa, đơn chuyển sang trạng thái đã giao. Liên kết duy nhất trên \path{ledger_id} và mã yêu cầu xác nhận giúp tránh ghi sổ trùng khi gửi lại yêu cầu. Toàn bộ thay đổi được thực hiện trong cùng một giao dịch; nếu thất bại, kết quả vẫn ở trạng thái chưa xác nhận để người dùng kiểm tra lại.
+
+\clearpage
+\subsubsection*{Nhóm 6: Quy trình nguồn và kế hoạch lô sản xuất}
+\path{production_workflow_revisions} lưu các phiên bản quy trình của mẫu hoặc nhóm mẫu. Khi lập lô, \path{production_batches} liên kết đến mẫu và phiên bản nguồn, đồng thời giữ thông tin sản phẩm tại thời điểm tạo. Quy trình riêng của lô được lưu trong \path{batch_workflow_snapshots}; các công đoạn dùng để thực hiện nằm ở \path{batch_steps}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{diagrams/data-live-plan.png}
+\caption{Quan hệ giữa quy trình nguồn, lô sản xuất và các công đoạn.}\label{fig:data-live-plan}
+\end{figure}
+
+Hình \ref{fig:data-live-plan} phân biệt quy trình nguồn với dữ liệu của một lô cụ thể. Mỗi lô tham chiếu một mẫu và một phiên bản nguồn qua \path{source_revision_id}. Mỗi bản chụp quy trình thuộc một lô; cặp \path{(batch_id,revision)} là duy nhất. Vì vậy, điều chỉnh quy trình riêng có thể được theo dõi theo phiên bản thay vì ghi đè dữ liệu nguồn của mẫu.
+
+Công đoạn được nhận diện bằng cặp \path{(batch_id,step_id)}. Chỉ dùng \path{step_id} là chưa đủ, vì các lô khác nhau có thể sử dụng cùng mã công đoạn. Bảng \path{batch_step_dependencies} có hai khóa ngoại ghép: một trỏ đến công đoạn đang xét, một trỏ đến công đoạn phải thực hiện trước, đều nằm trong cùng lô.
+
+Ví dụ minh họa, công đoạn đánh bóng của lô A phụ thuộc công đoạn gia công của lô A. Một dòng phụ thuộc lưu mã lô A, mã đánh bóng và mã gia công. Quan hệ khóa ngoại bảo đảm hai công đoạn tồn tại; việc không cho phép chu trình còn cần được kiểm tra ở xử lý nghiệp vụ. Quy trình nguồn có hai cột sở hữu \path{group_id} và \path{model_id}, nhưng CHECK chỉ cho phép một trong hai có giá trị.
+
+\clearpage
+\subsubsection*{Nhóm 7: Phân công, sản lượng và giao nhận nguyên liệu}
+\path{batch_assignments} liên kết công đoạn với thợ được giao việc. \path{batch_outputs} lưu từng lần ghi nhận sản lượng của công đoạn. Nếu một lần nhận sản lượng có đóng góp của nhiều phân công, bảng \path{batch_output_contributions} xác định số lượng tương ứng của từng phân công.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{diagrams/data-live-execution.png}
+\caption{Quan hệ phân công thợ, sản lượng, giao nhận và đối soát.}\label{fig:data-live-execution}
+\end{figure}
+
+Hình \ref{fig:data-live-execution} cho thấy một thợ có thể được giao nhiều công việc và một công đoạn có nhiều phân công. Ràng buộc duy nhất trên \path{(batch_id,step_id,employee_id)} ngăn trùng dòng phân công cho cùng thợ trong cùng công đoạn. Một công đoạn có thể nhận sản lượng qua nhiều lần, mỗi lần được lưu bằng một bản ghi riêng.
+
+Ví dụ minh họa, một lần nhận 20 sản phẩm có 12 sản phẩm của thợ A và 8 sản phẩm của thợ B. \path{batch_outputs} lưu sản lượng 20, còn hai dòng \path{batch_output_contributions} phân bổ sản lượng đó cho hai phân công. Khi thống kê, không cộng cả 20 và hai số 12, 8 thành 40; các bảng biểu diễn tổng và phần đóng góp của cùng một kết quả.
+
+\path{batch_material_movements} lưu vàng hoặc nguyên liệu giao, nhận, hoàn trả và chuyển giao theo công đoạn, thợ. Các dòng giữ loại phát sinh, trọng lượng hoặc số lượng và đơn vị. Cột \path{group_id} trong bảng này là mã nhóm các dòng luân chuyển liên quan, không phải khóa ngoại tới nhóm tài khoản \path{groups}.
+
+\path{batch_worker_reconciliations} dùng \path{assignment_id} làm khóa chính và khóa ngoại. Mỗi phân công có tối đa một trạng thái đối soát hiện hành, gồm lượng giao, nhận và chênh lệch khi có đủ số liệu. Lịch sử đóng hoặc mở lại được lưu ở bảng sự kiện riêng. Việc ghi nhận vàng chưa trả không tự đồng nghĩa với hao hụt; cần xét cả phần nguyên liệu còn được thợ quản lý và trạng thái đối soát.
+
+\clearpage
+\subsubsection*{Nhóm 8: Phiên tịnh vàng, biểu mẫu và lịch sử}
+\path{gold_refining_sessions} là bảng trung tâm của nghiệp vụ tịnh vàng. Mỗi phiên có một ngày nghiệp vụ duy nhất, trạng thái, phiên bản và các dữ liệu chụp tại thời điểm xử lý. \path{gold_refining_layout_versions} lưu các phiên bản biểu mẫu theo ngày hiệu lực; \path{gold_refining_session_events} lưu các lần tạo, cập nhật, chốt, khóa hoặc mở lại.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.67\textheight,keepaspectratio]{diagrams/data-live-gold.png}
+\caption{Quan hệ dữ liệu phiên tịnh vàng, biểu mẫu và lịch sử thao tác.}\label{fig:data-live-gold}
+\end{figure}
+
+Trong Hình \ref{fig:data-live-gold}, \path{business_date} là duy nhất nên không có hai phiên cùng ngày. Một phiên có nhiều sự kiện lịch sử; mỗi sự kiện tham chiếu đúng một phiên và người thực hiện. Các cột người tạo, người cập nhật, người chốt và người mở lại đều tham chiếu \path{users}, nhưng hình chỉ thể hiện các liên kết tiêu biểu để tránh lặp đường nối.
+
+Các giá trị \path{source_snapshot}, \path{manual_entries}, \path{layout_snapshot} và \path{totals_snapshot} được lưu bằng JSONB. Chúng lần lượt giữ dữ liệu nguồn, thông tin nhập thực tế, biểu mẫu sử dụng và kết quả tổng hợp. Các chỉ tiêu của phiên được lưu trong bản chụp JSONB; không có khóa ngoại từ \path{layout_snapshot} tới bảng biểu mẫu.
+
+Đường nét đứt thể hiện biểu mẫu được sao chép vào phiên. Khi biểu mẫu dùng cho ngày sau thay đổi, phiên cũ vẫn giữ bản chụp biểu mẫu đã sử dụng. Tương tự, dữ liệu nguồn và kết quả trong phiên đã chốt được giữ làm căn cứ đối chiếu; việc mở lại phải được kiểm tra quyền và lưu lịch sử, không chỉ sửa một nhãn trạng thái trên giao diện.
+
+\clearpage

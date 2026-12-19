@@ -1,0 +1,44 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Tiếp nhận chứng từ thực tế;
+if (Giao sản phẩm theo đơn\nđặt trước?) then (Có)
+ :Thực hiện ca ghi nhận / xác\nnhận giao hàng;\nhệ thống tự tạo sổ; không\nnhập lại;
+ stop
+else (Không)
+ :Mở nhập giao dịch / nhập\nnhanh;\nchọn khách, loại, ngày và\nngười thực hiện;
+endif
+repeat
+ if (Cách nhập?) then (Excel)
+  :Xem trước, đối chiếu, chọn\nnhóm;\nkiểm tra lại trước khi nhập\n(Chương 4);
+ else (Nhập trực tiếp)
+  :Nhập sản phẩm và số giao thực\ntế\nhoặc dữ liệu giao / nhận vàng;
+ endif
+ :Tính giá công / quy đổi theo\nloại;\nkiểm tra và chỉnh dữ liệu;
+ if (Hủy trước khi lưu?) then (Có)
+  :Không ghi giao dịch mới;
+  stop
+ else (Không)
+  :Nhấn Lưu giao dịch;
+  :Kiểm tra quyền, danh mục, dữ\nliệu\nvà yêu cầu đã xử lý; lưu nhất\nquán;
+  if (Lưu thành công / cùng yêu\ncầu đã xử lý?) then (Có)
+   :Hiển thị giao dịch và công nợ\ntheo loại, trạng thái;
+   stop
+  else (Không)
+   :Từ chối / hoàn tác; thông báo\nlỗi;\nkhông lưu phiếu dở dang;
+  endif
+ endif
+ backward :Giữ form để sửa hoặc chọn lại\nthông tin;
+repeat while (Chưa ghi nhận thành công?) is (Có) not (Không)
+stop
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Tài khoản\nusers" as users {
+ id : PK
+ username : UQ
+}
+entity "Xếp nhóm tài khoản\nuser_groups" as user_groups {
+ user_id : PK, FK, UQ
+ group_id : PK, FK
+}
+entity "Nhóm tài khoản\ngroups" as groups {
+ id : PK
+ code : UQ
+ name
+}
+entity "Quyền của nhóm\ngroup_permissions" as group_permissions {
+ group_id : PK, FK
+ permission_id : PK, FK
+}
+entity "Quyền thao tác\npermissions" as permissions {
+ id : PK
+ code : UQ
+}
+entity "Quyền cấp trực tiếp\nuser_permissions" as user_permissions {
+ user_id : PK, FK
+ permission_id : PK, FK
+}
+users "1" -- "0..1" user_groups
+groups "1" -- "0..*" user_groups
+groups "1" -- "0..*" group_permissions
+permissions "1" -- "0..*" group_permissions
+users "1" -- "0..*" user_permissions
+permissions "1" -- "0..*" user_permissions
+@enduml

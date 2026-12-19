@@ -1,0 +1,18 @@
+% !TeX root = ../main.tex
+\chapter{Kết luận}
+\label{chap:conclusion}
+\section{Kết quả đạt được}
+Dự án đã thực hiện quá trình khảo sát, phân tích, thiết kế và xây dựng hệ thống quản lý xưởng trang sức trên nền web. Các thông tin về khách hàng, nhân viên, sản phẩm, giao dịch và hoạt động sản xuất được tổ chức trong một mô hình dữ liệu thống nhất, tạo cơ sở cho việc tra cứu và đối chiếu các nghiệp vụ của xưởng.
+
+Về chức năng, hệ thống đã xây dựng các phần quản lý hồ sơ nhân viên và khách hàng, tài khoản và phân quyền, cấu kiện, mẫu mã, giá công và sổ giao dịch khách hàng. Các chức năng nhập nhanh, tổng hợp công nợ vàng theo ngày và nhập dữ liệu Excel hỗ trợ kế toán ghi nhận phát sinh và chuyển dần dữ liệu sổ sách sang môi trường số. Sổ giao dịch đã được đưa vào dùng thử, qua đó bổ sung giá công theo nhóm mẫu và giá riêng theo từng khách hàng.
+
+Phần sản xuất được tổ chức theo lô, công đoạn, phân công và ghi nhận giao nhận. Phần tịnh vàng tập hợp dữ liệu theo ngày, kết hợp nguồn giao dịch với số liệu cân và thông tin nhập thêm. Quá trình phát triển các nhóm chức năng này giúp làm rõ mối liên hệ giữa công việc sản xuất, trách nhiệm của thợ và số liệu tổng hợp cuối ngày.
+
+Về kỹ thuật, ứng dụng tách tầng giao diện React, tầng máy chủ NestJS và cơ sở dữ liệu PostgreSQL. Các nhóm nghiệp vụ được tổ chức thành module, có cơ chế kiểm tra quyền, kiểm soát trạng thái và lưu lịch sử thao tác. Đây là nền tảng để tiếp tục hoàn thiện hệ thống theo nhu cầu sử dụng tại xưởng.
+
+\section{Hạn chế}
+Mức độ hoàn thiện và sử dụng của các phân hệ chưa đồng đều. Sổ khách hàng có điều kiện dùng thử trực tiếp với kế toán, trong khi hoạt động sản xuất vẫn phụ thuộc vào cách ghi nhận trên giấy và nhập lại vào cuối ngày. Vì vậy, mức độ cập nhật của báo cáo phụ thuộc vào thời điểm người dùng đưa dữ liệu lên hệ thống.
+
+Dữ liệu lịch sử chưa được chuyển đổi đầy đủ. Một số sổ cũ chỉ nhận diện hàng theo nhóm và trọng lượng, thiếu thông tin mẫu cụ thể hoặc có cách trình bày không thống nhất. Điều này hạn chế khả năng thống kê chi tiết theo sản phẩm và làm tăng công việc đối chiếu khi nhập dữ liệu.
+
+Các phần sản xuất và tịnh vàng cần tiếp tục được hoàn thiện theo quy trình vận hành thực tế. Bên cạnh đó, dự án chưa có số liệu định lượng đầy đủ về thời gian nhập liệu, mức giảm sai sót, hiệu năng với lịch sử dài hạn và khả năng phục vụ nhiều người dùng đồng thời. Việc đánh giá hiệu quả sử dụng còn dựa chủ yếu trên chức năng sản phẩm và phản hồi trong quá trình dùng thử.

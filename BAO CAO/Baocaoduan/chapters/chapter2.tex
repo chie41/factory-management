@@ -1,0 +1,44 @@
+\chapter{Kiến thức nền tảng và công nghệ sử dụng}
+\section{Số hóa sổ nghiệp vụ trong xưởng}
+Số hóa trong dự án được hiểu là chuyển thông tin từ giấy và Excel sang dữ liệu có cấu trúc, có thể tra cứu và đối chiếu. Việc chuyển đổi không chỉ là chụp lại biểu mẫu hoặc đưa tổng số lên màn hình. Hệ thống cần phân biệt khách hàng, giao dịch, ngày nghiệp vụ, trọng lượng, tiền công và người thực hiện để tổng hợp theo nhiều cách mà vẫn giữ được ý nghĩa của dữ liệu nguồn.
+
+Đối với sổ giao dịch, mỗi phát sinh làm thay đổi nghĩa vụ vàng hoặc tiền công của khách. Tổng hợp phải dựa trên cùng một quy ước dấu và cùng phạm vi thời gian. Các dòng tổng cộng trong Excel là kết quả tính, không phải giao dịch mới. Phân biệt dữ liệu gốc với dữ liệu tổng hợp giúp tránh đếm lặp trong quá trình nhập lịch sử.
+
+\section{Ứng dụng web và phân lớp trách nhiệm}
+Ứng dụng được tổ chức thành giao diện web, API nghiệp vụ và cơ sở dữ liệu. Giao diện hỗ trợ thao tác, hiển thị bản nháp và thông báo. API kiểm tra đầu vào, quyền và quy tắc nghiệp vụ trước khi ghi. Cơ sở dữ liệu lưu thông tin và áp dụng các ràng buộc để giữ quan hệ giữa các đối tượng.
+
+Frontend dùng React, TypeScript, Vite, Ant Design, React Router và TanStack Query. React tổ chức giao diện từ các thành phần có thể kết hợp; trong dự án, cách này được dùng cho bảng danh sách, form nhập, bộ chọn khách hàng và các trường số liệu dùng lại. TypeScript hỗ trợ kiểm tra cấu trúc dữ liệu khi phát triển, nhưng kiểm tra kiểu phía trình duyệt không thay thế kiểm tra yêu cầu ở máy chủ.
+
+Backend dùng NestJS. Cách tổ chức theo module, controller và service cho phép phân biệt điểm nhận yêu cầu với xử lý nghiệp vụ; các guard và pipe được sử dụng cho xác thực, quyền và kiểm tra dữ liệu đầu vào. Một giao dịch nghiệp vụ có thể đi qua nhiều bảng, nên không tổ chức thao tác ghi chỉ dựa trên việc thêm một dòng dữ liệu đơn lẻ.
+
+\section{Dữ liệu quan hệ và tính toàn vẹn}
+PostgreSQL lưu các đối tượng có quan hệ rõ ràng. Khách hàng có nhiều giao dịch; mẫu có nhiều dòng định mức; tài khoản có các liên kết vai trò, nhóm và quyền trực tiếp; lô sản xuất có quy trình và các công đoạn riêng. Khóa chính giúp nhận diện một bản ghi, khóa ngoại bảo vệ liên kết, còn ràng buộc duy nhất ngăn các trường hợp trùng có thể xác định được.
+
+Dự án sử dụng hợp đồng dữ liệu Prisma và các migration SQL tường minh. Một phần dữ liệu được truy cập qua lớp ORM; các nghiệp vụ cần truy vấn tổng hợp hoặc kiểm soát giao dịch cụ thể sử dụng thư viện \texttt{pg}. Vì vậy, hợp đồng ORM và SQL migration phải được xem cùng nhau để hiểu đầy đủ cấu trúc hệ thống.
+
+\section{Độ chính xác của trọng lượng và tiền}
+Trọng lượng vàng và tiền công không được cộng trừ bằng số thực nhị phân một cách tùy ý. Backend và frontend sử dụng chuỗi số thập phân, số nguyên cố định theo đơn vị nhỏ và kiểu \texttt{NUMERIC} ở cơ sở dữ liệu. Với dữ liệu bốn chữ số sau dấu thập phân, giá trị $x$ được biểu diễn ở lớp tính toán bởi $X=10^4x$. Các phép cộng và trừ thực hiện trên $X$, sau đó định dạng lại khi hiển thị.
+
+Ví dụ, $0{,}1234$ g tương ứng $1234$ đơn vị nội bộ. Khi giao nhiều dòng hàng, từng dòng được tính và làm tròn theo quy tắc xác định trước khi cộng. Không cộng số lượng cùng một sản phẩm ở nhiều công đoạn để suy ra thành phẩm; cũng không cộng trực tiếp số tiền THB, LAK và VND thành một tổng chung.
+
+Đối với vàng thu hồi, dữ liệu trọng lượng thực và hàm lượng được giữ cùng kết quả quy đổi. Việc hiển thị hai chữ số lẻ không làm mất độ chính xác của giá trị được lưu. Thông tin gốc này cần thiết khi người dùng đối chiếu hoặc phát hiện số liệu nhập sai.
+
+\section{Xác thực và phân quyền}
+Xác thực trả lời tài khoản nào đang gửi yêu cầu; phân quyền quyết định tài khoản đó được thực hiện công việc nào. Sau khi đăng nhập, frontend gửi JWT khi gọi API. Backend kiểm tra trạng thái tài khoản và quyền hiện hành, không coi việc ẩn nút trên giao diện là đủ để bảo vệ nghiệp vụ.
+
+Quyền hiệu lực trong dự án là hợp các quyền qua vai trò, nhóm và quyền cấp trực tiếp. Nếu một quyền đến từ nhiều nguồn thì chỉ tính một lần về khả năng thao tác, nhưng có thể hiển thị các nguồn để người quản trị kiểm tra. Hồ sơ nhân viên và tài khoản được quản lý riêng: có hồ sơ không đồng nghĩa được truy cập ứng dụng.
+
+\section{Giao dịch nhất quán và chống ghi lặp}
+Một thao tác nhập phiếu có thể ghi phần đầu phiếu, các dòng sản phẩm, khoản tiền kèm theo và lịch sử. Các thay đổi liên quan cần cùng thành công hoặc cùng được hoàn tác. PostgreSQL cung cấp giao dịch và các mức cô lập để kiểm soát cách các thao tác đồng thời nhìn thấy dữ liệu. Trong dự án, việc đọc tổng hợp và ghi nghiệp vụ được lựa chọn cách kiểm soát theo từng trường hợp, không giả định một mức cô lập tự giải quyết mọi xung đột.
+
+Kiểm tra phiên bản giúp phát hiện dữ liệu đã thay đổi từ lúc form được mở. Mã yêu cầu giúp nhận diện việc gửi lại cùng thao tác sau lỗi mạng; cùng mã và cùng nội dung không được làm phát sinh giao dịch lần hai. Hai cơ chế này có mục đích khác nhau: một cơ chế tránh ghi đè dữ liệu mới, cơ chế còn lại tránh xử lý lặp một yêu cầu.
+
+Khóa và ràng buộc cơ sở dữ liệu được áp dụng ở backend. Không giữ một giao dịch đang mở trong lúc chờ người sử dụng đọc hoặc xác nhận trên màn hình. Dữ liệu được kiểm tra lại khi thao tác ghi thực sự được xử lý.
+
+\section{API và đặc tả OpenAPI}
+API dùng tiền tố \texttt{/api/v1}; các nhóm URL phản ánh tài nguyên và nghiệp vụ chính. OpenAPI cung cấp cách mô tả cấu trúc yêu cầu, phản hồi và lỗi để các bên phát triển có thể thống nhất giao tiếp. Tuy nhiên, một file mô tả API không phải bằng chứng rằng tất cả endpoint đã được cài đặt. Báo cáo chỉ dùng các endpoint có xử lý tương ứng để giải thích phần kỹ thuật đã làm.
+
+\section{Nhập dữ liệu lịch sử và tổng hợp công nợ}
+Nhập Excel là quá trình diễn giải dữ liệu nghiệp vụ, không chỉ đọc ô. Hệ thống phải xác định dòng cha và dòng chi tiết, ngày của giao dịch và ngày thu tiền, khách hàng, loại phát sinh và các tổng được ghi sẵn. Những trường hợp thiếu thông tin hoặc có khả năng trùng cần được người nhập xem xét trước khi xác nhận.
+
+Để hỗ trợ xem nợ tại một ngày, dự án lưu dữ liệu tổng hợp theo tháng và có cơ chế đánh dấu cần tính lại khi dữ liệu nguồn thay đổi. Đây là dữ liệu hỗ trợ truy vấn; giao dịch gốc vẫn là cơ sở đối chiếu. Phần cài đặt hiện hành và giới hạn đánh giá hiệu năng được trình bày ở các chương sau.

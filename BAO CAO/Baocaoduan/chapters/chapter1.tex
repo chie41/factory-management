@@ -1,0 +1,43 @@
+\chapter{Đặt vấn đề}
+\section{Bối cảnh dự án}
+Trong hoạt động gia công trang sức, giá trị nguyên liệu lớn và số lượng giao dịch thường xuyên làm cho công tác ghi chép có vai trò đặc biệt quan trọng. Xưởng phải theo dõi vàng giao và nhận, sản phẩm giao khách, tiền công gia công, công nợ và các công việc giao cho thợ. Một sai lệch về ngày, trọng lượng hoặc khách hàng có thể ảnh hưởng đến kết quả đối chiếu của nhiều kỳ.
+
+Trước khi triển khai phần mềm, dữ liệu được ghi bằng sổ giấy và các tệp Excel. Mỗi biểu mẫu đáp ứng một công việc riêng, nhưng việc tổng hợp thông tin giữa các sổ phụ thuộc nhiều vào thao tác thủ công. Thông tin đơn hàng, giao việc, giao nhận vàng và giao dịch khách hàng được lưu riêng, nên người quản lý phải tra cứu và đối chiếu nhiều nguồn để nắm tình hình của xưởng.
+
+Dự án không bắt đầu bằng việc thay toàn bộ quy trình của xưởng. Trong giai đoạn dùng thử, kế toán tiếp tục là người nhập các giao dịch lên hệ thống, còn người quản lý ưu tiên xem tổng hợp và giữ cách ghi công việc trên giấy. Vì vậy, hiệu quả của giải pháp cần được đánh giá theo khả năng tiếp nhận dữ liệu và hỗ trợ đối chiếu, thay vì giả định mọi sự kiện tại xưởng được ghi ngay khi xảy ra.
+
+\section{Bài toán cần giải quyết}
+Quy trình quản lý tại xưởng còn phụ thuộc vào sổ ghi chép, các tệp Excel và kinh nghiệm của người quản lý. Thông tin được chuyển qua nhiều người và thường được tổng hợp sau khi công việc đã phát sinh. Bài toán đặt ra là xây dựng một hệ thống web hỗ trợ liên kết dữ liệu và xử lý các công việc quản lý chính, tập trung vào những vấn đề sau:
+
+\begin{itemize}
+\item Khi tiếp nhận đơn hàng, việc kiểm tra hàng có sẵn chủ yếu dựa vào trí nhớ hoặc đếm trực tiếp. Thông tin đặt hàng có thể được chuyển về sau khi người giao hàng kết thúc công việc trong ngày. Hệ thống cần tập trung nhu cầu đặt hàng, thể hiện lượng hàng có thể đáp ứng và hỗ trợ phân bổ giữ hàng để làm căn cứ xử lý đơn.
+\item Việc lập kế hoạch và phân công sản xuất phụ thuộc vào kinh nghiệm và tra cứu sổ của từng thợ. Người quản lý khó nắm đầy đủ công việc đang thực hiện, thời điểm giao việc và tình trạng của các công đoạn. Hệ thống cần tổ chức công việc theo lô, công đoạn và phân công, hỗ trợ theo dõi tiến độ từ kết quả đã ghi nhận.
+\item Số liệu nguyên liệu giao, sản phẩm nhận và vàng hoàn trả được ghi riêng theo từng công việc, gây khó khăn khi tổng hợp lượng vàng thợ còn giữ và chênh lệch phát sinh. Hệ thống cần liên kết các lần giao nhận với công đoạn và thợ, hỗ trợ đối soát nguyên liệu và theo dõi hao hụt.
+\item Kết quả giao hàng được ghi trên sổ rồi nhập lại vào Excel; tiền công được tính thủ công và phải kiểm tra lại sau đó. Hệ thống cần ghi nhận kết quả giao thực tế, tính tiền công theo dữ liệu sản phẩm và liên kết với sổ khách hàng, hạn chế nhập lặp và thuận tiện đối chiếu thanh toán, công nợ.
+\item Khi tịnh vàng, kế toán và người quản lý phải tập hợp số liệu công nợ, giao nhận của thợ, lượng vàng thực tế và kết quả ngày trước từ nhiều nguồn. Hệ thống cần hỗ trợ tổng hợp dữ liệu theo ngày, kết hợp số cân nhập thêm, xác định chênh lệch và lưu kết quả phiên để tra cứu, đối chiếu.
+\end{itemize}
+
+Các yêu cầu trên hướng tới một nguồn dữ liệu thống nhất cho đơn hàng, sản xuất và sổ khách hàng, giúp người sử dụng theo dõi và kiểm tra số liệu trên cơ sở các phát sinh đã được ghi nhận.
+
+\section{Mục tiêu thực hiện}
+Mục tiêu chung của dự án là xây dựng ứng dụng web hỗ trợ số hóa các công việc quản lý đã được khảo sát, trước hết phục vụ sổ khách hàng và đối chiếu công nợ vàng. Các mục tiêu cụ thể gồm:
+\begin{itemize}
+\item Thiết lập nền dữ liệu nhân viên, khách hàng, mẫu mã và cấu kiện, có mã định danh và khả năng tra cứu.
+\item Xây dựng tài khoản, xác thực và phân quyền phù hợp với từng nhóm công việc.
+\item Số hóa giao dịch khách hàng, hỗ trợ nhập nhanh nhiều phiếu và tổng hợp số dư theo khách, theo ngày.
+\item Tiếp nhận dữ liệu Excel có bước kiểm tra, đối chiếu và xác nhận trước khi ghi nhận.
+\item Phát triển nền tảng quản lý lô sản xuất và một phần phiên tịnh vàng; thu thập phản hồi để xác định cách sử dụng phù hợp.
+\end{itemize}
+
+\section{Phạm vi báo cáo}
+Trong phạm vi dự án, báo cáo tập trung vào các nghiệp vụ quản lý của một xưởng sản xuất và gia công trang sức vàng. Các nhóm chức năng chính gồm tài khoản và phân quyền, nhân viên, khách hàng, mẫu mã và cấu kiện, đơn hàng và giữ hàng, sản xuất, giao dịch khách hàng, công nợ và tịnh vàng.
+
+Hệ thống được xây dựng dưới dạng ứng dụng web phục vụ các vai trò quản lý và kế toán của xưởng. Báo cáo trình bày phân tích nghiệp vụ, thiết kế dữ liệu, kiến trúc và các chức năng tiêu biểu; không đi sâu vào ứng dụng di động hoặc đánh giá vận hành trên quy mô nhiều cơ sở sản xuất.
+
+\section{Phương pháp thực hiện}
+Dự án được thực hiện theo hướng phát triển phần mềm ứng dụng, bắt đầu từ khảo sát quy trình làm việc và các biểu mẫu đang sử dụng tại xưởng. Trên cơ sở đó, xác định tác nhân, yêu cầu nghiệp vụ và các ca sử dụng, sau đó thiết kế cơ sở dữ liệu, kiến trúc, giao diện và API của hệ thống.
+
+Ứng dụng được phát triển theo từng nhóm chức năng, ưu tiên các công việc nhập liệu, tra cứu và đối chiếu số liệu. Trong quá trình thực hiện, các luồng xử lý được rà soát cùng biểu mẫu nghiệp vụ và điều chỉnh theo phản hồi của người sử dụng để phù hợp hơn với cách làm việc tại xưởng.
+
+\section{Bố cục báo cáo}
+Chương 1 trình bày bối cảnh và phạm vi dự án. Chương \ref{chap:analysis} trình bày phân tích yêu cầu, các ca sử dụng tiêu biểu, thiết kế dữ liệu và kiến trúc hệ thống. Chương \ref{chap:implementation} giới thiệu cài đặt, triển khai, các màn hình sản phẩm. Chương \ref{chap:conclusion} tổng kết kết quả đạt được và những hạn chế của dự án.

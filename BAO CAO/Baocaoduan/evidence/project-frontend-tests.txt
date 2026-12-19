@@ -1,0 +1,56 @@
+✔ ledger note-only edits preserve nullable fields, currency, numeric precision and business date (103.4592ms)
+✔ ledger tabs deduplicate, prepend new/reopened customers and preserve independent filters across refresh (41.49ms)
+✔ ledger warns before cancelling browser back with a dirty draft (7.4526ms)
+✖ all relative imports resolve and source graph has no circular dependencies (540.3693ms)
+✔ list responses preserve array, items/data envelopes, totals and fallback (4.645ms)
+✔ auth accepts every existing token spelling and wrapped/unwrapped responses (37.3405ms)
+✔ services use page_size, real employee endpoint and never fall back on API failures (19.3942ms)
+✔ ledger preserves nested entries, balances and pagination, including empty books (6.9559ms)
+✔ contract selection maps mutations explicitly without retrying another endpoint (27.3598ms)
+✔ numeric validation and display preserve precision and negative fractional balances (71.1171ms)
+✔ customer updates omit nullable optional fields incompatible with current backend (6.4334ms)
+✔ employee creates and edits never forward client codes (5.5067ms)
+✔ quick entry draft inherits only common fields and keeps independent IDs (21.2218ms)
+✔ quick entry totals and payload preserve precision, dates and per-voucher types (21.7159ms)
+✔ quick entry requires actual employee, rejects fractional quantities and overpayment (37.2558ms)
+✔ ledger dates use application timezone at UTC day boundaries (16.5591ms)
+✔ quick delivery ignores a fresh Enter placeholder but rejects partially entered rows (25.0756ms)
+✔ focus manager opens at type and skips disabled/hidden/calculated fields (47.104ms)
+✔ focus requests wait for row registration, preserve UUIDs through deletion and survive rerenders (36.9259ms)
+✔ 20 sequential delivery rows navigate without DOM positions or timers (86.7013ms)
+✔ navigation mode, edit mode, IME and remembered transaction focus stay independent (48.7959ms)
+✔ arrow keys distinguish navigation/edit mode and defer to autocomplete and Vietnamese IME (63.3824ms)
+✔ blocked date commit retains focus on Tab instead of falling through to native navigation (80.9886ms)
+✔ autocomplete focus waits for the committed dynamic field layout (56.8543ms)
+✔ undoing a new row restores focus to a remaining cell in the same column (28.0211ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2051.124
+
+✖ failing tests:
+
+test at architecture.test.mjs:66:1
+✖ all relative imports resolve and source graph has no circular dependencies (540.3693ms)
+  AssertionError [ERR_ASSERTION]: Circular dependency: C:\Users\QuangPham\Desktop\factory-management\frontend\src\main.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\app\App.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\app\router\PageRouter.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\pages\CatalogPage.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\features\catalog\CatalogForm.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\features\catalog\DesignGroups.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\features\catalog\DesignGroupDetail.tsx -> C:\Users\QuangPham\Desktop\factory-management\frontend\src\features\catalog\DesignGroups.tsx
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:86:12)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at visit (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:88:47)
+      at TestContext.<anonymous> (file:///C:/Users/QuangPham/Desktop/factory-management/frontend/architecture.test.mjs:91:29)
+      at Test.runInAsyncScope (node:async_hooks:214:14) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,106 @@
+% !TeX root = ../main.tex
+\chapter{Cài đặt và triển khai hệ thống}
+\label{chap:implementation}
+\section{Cài đặt}
+\subsection{Môi trường cài đặt và triển khai}
+Hệ thống quản lý xưởng được xây dựng dưới dạng ứng dụng web với phần giao diện và phần máy chủ tách biệt. Giao diện sử dụng React, TypeScript, Vite và Ant Design. Máy chủ sử dụng Node.js và NestJS; PostgreSQL lưu trữ dữ liệu quan hệ. Mã nguồn được tổ chức trong hai thư mục \path{frontend} và \path{backend}, sử dụng các lệnh npm để khởi động, biên dịch và kiểm thử.
+
+Trong môi trường phát triển, Vite phục vụ giao diện và chuyển tiếp yêu cầu có tiền tố \path{/api} tới máy chủ backend. NestJS cung cấp API với tiền tố \path{/api/v1}; tài liệu Swagger được mở trong chế độ phát triển để kiểm tra cấu trúc yêu cầu và phản hồi. Các thông số kết nối cơ sở dữ liệu và xác thực được cấu hình bằng biến môi trường.
+
+\subsection{Kiến trúc triển khai hệ thống}
+Các thành phần chạy của hệ thống gồm ứng dụng giao diện trên trình duyệt, máy chủ API và PostgreSQL. Giao diện trao đổi với API bằng HTTP và dữ liệu JSON; máy chủ thực hiện truy vấn, kiểm tra ràng buộc và ghi dữ liệu vào cơ sở dữ liệu. Tác vụ duy trì số dư tháng chạy trong tiến trình backend và dùng chung nguồn giao dịch với các chức năng tra cứu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.47\textheight,keepaspectratio]{diagrams/deployment-web.png}
+\caption{Các thành phần triển khai của ứng dụng web.}\label{fig:deployment-web}
+\end{figure}
+
+Hình \ref{fig:deployment-web} mô tả luồng kết nối giữa các thành phần. Trình duyệt tải giao diện rồi gửi yêu cầu nghiệp vụ tới API; toàn bộ việc đọc và ghi dữ liệu được thực hiện qua máy chủ. Các khối biểu diễn trách nhiệm triển khai và có thể chạy trên cùng máy trong môi trường phát triển.
+
+\subsection{Tầng giao diện}
+Giao diện được tổ chức thành ứng dụng web một trang. React Router quản lý điều hướng; các màn hình sử dụng chung bố cục làm việc, danh sách, bộ lọc và form. TanStack Query hỗ trợ lấy và đồng bộ dữ liệu; lớp dịch vụ API quản lý yêu cầu tới backend. Cấu trúc theo \path{pages}, \path{features}, \path{components} và \path{services} giúp tách màn hình nghiệp vụ khỏi các thành phần dùng chung.
+
+Các thao tác được hiển thị theo quyền của người dùng. Khi nhập sổ, hệ thống giữ phần thông tin đang chỉnh sửa và cảnh báo trước khi rời màn hình có dữ liệu chưa lưu. Trường số hiển thị theo định dạng dễ đọc, còn dữ liệu gửi tới máy chủ giữ giá trị thập phân thống nhất để hạn chế sai lệch do định dạng.
+
+\subsection{Tầng máy chủ}
+Máy chủ được chia thành các module nghiệp vụ. Controller tiếp nhận yêu cầu và sử dụng DTO để kiểm tra dữ liệu; service xử lý điều kiện nghiệp vụ, truy cập dữ liệu và trả kết quả. Các guard xác thực và phân quyền kiểm soát truy cập tại API, đồng thời các thao tác ghi kiểm tra quyền và trạng thái liên quan trong quá trình xử lý.
+
+Module tài khoản quản lý đăng nhập, trạng thái tài khoản, vai trò, nhóm và quyền cấp riêng. Module hồ sơ quản lý nhân viên và khách hàng. Module danh mục cung cấp cấu kiện, mẫu mã, định mức và giá công; các module sổ khách hàng, sản xuất và tịnh vàng sử dụng các dữ liệu này để thực hiện công việc tương ứng.
+
+Kết nối PostgreSQL được thực hiện qua các thành phần truy cập dữ liệu của backend. Những xử lý liên quan nhiều bảng sử dụng giao dịch để thống nhất kết quả ghi. Thông báo lỗi được trả về cho giao diện theo điều kiện gặp phải, giúp người dùng biết thông tin cần sửa hoặc dữ liệu cần tải lại.
+
+\subsection{Sổ giao dịch, công nợ và nhập dữ liệu}
+Sổ giao dịch được tổ chức theo khách hàng và ngày nghiệp vụ. Form nhập nhanh hỗ trợ nhiều phiếu, mỗi phiếu có thông tin khách hàng, người thực hiện và các dòng sản phẩm. Tiền công được tính từ số lượng, trọng lượng và giá công của từng dòng; thông tin giá trên chứng từ được giữ độc lập với những thay đổi danh mục sau đó.
+
+Chức năng tổng hợp công nợ theo ngày sử dụng số dư tại mốc tháng còn hợp lệ kết hợp với các giao dịch phát sinh tiếp theo. Khi giao dịch cũ thay đổi, các mốc liên quan được đánh dấu để tính lại. Cách đọc này giữ sự thống nhất giữa sổ chi tiết và báo cáo tổng hợp.
+
+Chức năng nhập Excel tách bước đọc và xem trước khỏi bước xác nhận ghi. Người dùng đối chiếu khách hàng, người thực hiện và sản phẩm trước khi nhập; các dòng chưa đủ thông tin được sửa hoặc bỏ chọn. Thông tin sheet và dòng nguồn hỗ trợ kiểm tra lại và nhận diện dữ liệu đã nhập.
+
+\subsection{Sản xuất và phiên tịnh vàng}
+Phân hệ sản xuất tổ chức công việc theo lô và công đoạn. Khi tạo lô, quy trình của mẫu được sao chép vào lô để việc thay đổi danh mục không làm thay đổi dữ liệu đã thực hiện. Các chức năng phân công, nhận sản lượng và giao nhận nguyên liệu được theo dõi riêng, giúp đối chiếu trách nhiệm của thợ theo từng công đoạn.
+
+Phiên tịnh vàng tập hợp dữ liệu theo ngày, kết hợp nguồn giao nhận, công nợ khách hàng và số cân nhập thêm. Hệ thống lưu bản chụp dữ liệu nguồn, biểu mẫu và kết quả tổng hợp của phiên. Việc chốt, khóa hoặc mở lại được kiểm tra theo trạng thái, quyền hạn và lịch sử thao tác.
+
+\section{Sản phẩm}
+\subsection{Các ứng dụng triển khai}
+Sản phẩm gồm ứng dụng giao diện web và máy chủ API kết nối PostgreSQL. Người dùng làm việc trong một không gian thống nhất, với các màn hình và thao tác phù hợp quyền được cấp. Những nhóm chức năng tiêu biểu gồm hồ sơ nhân viên và khách hàng, tài khoản và phân quyền, danh mục mẫu mã, sổ giao dịch khách hàng, công nợ, lô sản xuất và phiên tịnh vàng.
+
+Sổ khách hàng là phần được đưa vào dùng thử với công việc nhập giao dịch hằng ngày của kế toán. Quá trình sử dụng là cơ sở bổ sung tổng hợp nợ vàng theo ngày, giá công theo nhóm mẫu và giá riêng theo khách hàng. Tiến độ và phản hồi của xưởng được trình bày tại Chương \ref{chap:conclusion}.
+
+\subsection{Một số màn hình tiêu biểu}
+Các hình dưới đây minh họa một số màn hình của ứng dụng: quản lý khách hàng, tổng hợp sổ, sổ chi tiết, nhập nhanh giao dịch và danh mục sản phẩm. Mỗi màn hình được trình bày cùng chức năng chính để làm rõ cách người dùng thực hiện công việc trên hệ thống.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{screens/customers.jpg}
+\caption{Màn hình quản lý khách hàng.}\label{fig:screen-customers}
+\end{figure}
+
+Hình \ref{fig:screen-customers} minh họa giao diện của chức năng. Màn hình quản lý khách hàng cho phép tìm kiếm, tra cứu trạng thái và mở thông tin của từng khách. Danh sách là điểm bắt đầu để người dùng kiểm tra hồ sơ hoặc chuyển sang công việc liên quan đến sổ giao dịch.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{screens/ledger-summary.png}
+\caption{Màn hình tổng hợp sổ giao dịch khách hàng.}\label{fig:screen-ledger-summary}
+\end{figure}
+
+Hình \ref{fig:screen-ledger-summary} minh họa giao diện của chức năng. Màn hình tổng hợp sổ thể hiện danh sách khách cùng số liệu vàng và tiền công. Các bộ lọc hỗ trợ lựa chọn phạm vi tra cứu; từ một khách trong danh sách, người dùng có thể mở sổ chi tiết để đối chiếu các phát sinh.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{screens/ledger-detail.png}
+\caption{Màn hình sổ giao dịch chi tiết của khách hàng.}\label{fig:screen-ledger-detail}
+\end{figure}
+
+Hình \ref{fig:screen-ledger-detail} minh họa giao diện của chức năng. Sổ chi tiết trình bày giao dịch theo ngày, thông tin số dư và các khoản phát sinh của khách hàng. Người dùng có thể xem nội dung từng phiếu, thay đổi khoảng thời gian tra cứu và đối chiếu dữ liệu chi tiết với số liệu tổng hợp.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{screens/quick-entry.jpg}
+\caption{Màn hình nhập nhanh giao dịch khách hàng.}\label{fig:screen-quick-entry}
+\end{figure}
+
+Hình \ref{fig:screen-quick-entry} minh họa giao diện của chức năng. Form nhập nhanh tập hợp thông tin khách hàng, ngày nghiệp vụ và các dòng sản phẩm trong cùng một nơi. Phần tổng hợp số lượng, trọng lượng và tiền công giúp người nhập kiểm tra phiếu trước khi lưu.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{screens/design-model.jpg}
+\caption{Màn hình khai báo mẫu sản phẩm.}\label{fig:screen-design-model}
+\end{figure}
+
+Hình \ref{fig:screen-design-model} minh họa giao diện của chức năng. Màn hình khai báo mẫu sản phẩm tổ chức thông tin nhận diện, hình ảnh, trọng lượng và giá công. Phần cấu thành sản phẩm liên kết với danh mục cấu kiện để làm căn cứ quản lý định mức và tổ chức sản xuất.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{screens/component.jpg}
+\caption{Màn hình khai báo cấu kiện.}\label{fig:screen-component}
+\end{figure}
+
+Hình \ref{fig:screen-component} minh họa giao diện của chức năng. Màn hình khai báo cấu kiện lưu các thông tin chung, thuộc tính kỹ thuật và hình ảnh. Các cấu kiện được dùng lại khi thiết lập định mức cho nhiều mẫu sản phẩm, giúp thống nhất thông tin danh mục.

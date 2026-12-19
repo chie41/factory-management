@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+skinparam componentStyle rectangle
+package "Tầng giao diện · React" {
+ [Trang và biểu mẫu nghiệp vụ] as ui
+ [Dịch vụ API và quản lý dữ liệu] as apiClient
+ ui --> apiClient
+}
+package "Tầng máy chủ · NestJS" {
+ [Controller và kiểm tra dữ liệu] as controller
+ [Xác thực và\nphân quyền] as auth
+ [Hồ sơ và\ndanh mục] as catalog
+ [Đơn hàng và\ngiữ hàng] as orders
+ [Sổ khách hàng và\nthanh toán] as ledger
+ [Sản xuất và\ngiao nhận] as production
+ [Tịnh vàng] as gold
+ [Truy cập dữ liệu và giao dịch] as access
+ controller --> auth
+ controller --> catalog
+ controller --> orders
+ controller --> ledger
+ controller --> production
+ controller --> gold
+ auth -[hidden]down-> ledger
+ catalog -[hidden]down-> production
+ orders -[hidden]down-> gold
+ auth --> access
+catalog --> access
+ orders --> access
+ ledger --> access
+ production --> access
+ gold --> access
+}
+database "PostgreSQL" as db
+apiClient --> controller : HTTP / JSON
+access --> db : SQL / transaction
+@enduml

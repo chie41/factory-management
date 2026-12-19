@@ -1,0 +1,419 @@
+% !TeX root = ../../../main.tex
+
+\subsection{Ca sử dụng - Ghi nhận thanh toán tiền công}
+
+Ca sử dụng này mô tả quá trình kế toán ghi nhận các
+khoản tiền công mà khách hàng thực tế thanh toán cho
+xưởng. Khách hàng có thể thanh toán toàn bộ, thanh toán
+một phần hoặc thanh toán gộp tiền công của nhiều giao
+dịch trong cùng một lần.
+
+Hệ thống hỗ trợ đối chiếu số tiền công phải thu,
+số tiền đã thanh toán và số tiền còn phải thu.
+Thông tin thanh toán được lưu làm cơ sở cập nhật
+công nợ và theo dõi lịch sử thanh toán của từng
+khách hàng.
+
+UC19 xử lý tiền công khách thanh toán và phân bổ cho các giao dịch. Việc duyệt khoản thu khi cần được thực hiện theo UC21; bút toán thu tương ứng được liên kết với khoản thanh toán, không nhập lặp qua UC20.
+
+\clearpage
+
+{\small
+\begin{longtable}{|p{3.4cm}|p{10.1cm}|}
+    \caption{Đặc tả ca sử dụng UC19 - Ghi nhận thanh toán tiền công}
+    \label{table:customer-payment}\\
+    \hline
+    \textbf{ID} & UC19 \\ \hline
+    \endfirsthead
+
+    \caption[]{Đặc tả ca sử dụng UC19 - Ghi nhận thanh toán tiền công (tiếp theo)}\\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \textbf{Ca sử dụng} &
+    Ghi nhận thanh toán tiền công \\ \hline
+
+    \textbf{Tác nhân} &
+    Kế toán hoặc người được cấp quyền ghi nhận
+    thanh toán tiền công của khách hàng.
+    \\ \hline
+
+    \textbf{Mục tiêu} &
+    Ghi nhận số tiền công khách hàng thực tế
+    thanh toán, xác định các khoản tiền công
+    được thanh toán và cập nhật công nợ tiền
+    công còn lại của khách hàng.
+    \\ \hline
+
+    \textbf{Sự kiện kích hoạt} &
+    Khách hàng thực hiện thanh toán tiền công
+    cho một hoặc nhiều giao dịch đã phát sinh
+    với xưởng. Kế toán tiếp nhận thông tin
+    hoặc chứng từ thanh toán cần ghi nhận.
+    \\ \hline
+
+    \textbf{Tiền điều kiện} &
+    Người dùng đã đăng nhập và có quyền ghi
+    nhận thanh toán. Khách hàng đã tồn tại
+    trên hệ thống và có khoản tiền công
+    cần thanh toán. Thông tin thanh toán
+    thực tế đã được người dùng tiếp nhận.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng chính}}
+    \\ \hline
+
+    \textbf{Tác nhân} & \textbf{Hệ thống}
+    \\ \hline
+
+    1. Mở sổ giao dịch của khách hàng và
+    chọn chức năng ghi nhận thanh toán
+    tiền công. &
+    Hiển thị thông tin khách hàng, tổng
+    tiền công phải thu, số tiền đã thanh
+    toán, số tiền còn phải thu và danh
+    sách các giao dịch còn công nợ.
+    \\ \hline
+
+    2. Lựa chọn giao dịch cần thanh toán. &
+    Hiển thị thông tin giao dịch được
+    chọn, tiền công phát sinh, số tiền
+    đã thanh toán và số tiền còn phải
+    thu của giao dịch.
+    \\ \hline
+
+    3. Nhập số tiền khách hàng thực tế
+    thanh toán, ngày thanh toán, loại
+    tiền và các thông tin liên quan. &
+    Tiếp nhận thông tin thanh toán.
+    Thực hiện quy đổi số tiền theo tỷ
+    giá được áp dụng nếu cần. Hiển thị
+    số tiền thanh toán và công nợ dự
+    kiến còn lại sau thanh toán.
+    \\ \hline
+
+    4. Rà soát thông tin và xác nhận
+    ghi nhận thanh toán. &
+    Hiển thị tổng hợp số tiền thực
+    thu, các giao dịch được thanh
+    toán và số tiền công còn lại
+    để người dùng kiểm tra trước
+    khi lưu.
+    \\ \hline
+
+    5. Xác nhận lưu khoản thanh toán. &
+    Kiểm tra quyền, thông tin khách
+    hàng, số tiền thanh toán, tỷ giá
+    và công nợ hiện hành của các
+    giao dịch liên quan.
+
+    Nếu hợp lệ, hệ thống lưu thông
+    tin khoản thanh toán và dữ liệu
+    liên kết với các giao dịch được
+    thanh toán một cách nhất quán.
+    \\ \hline
+
+    6. Xem kết quả ghi nhận thanh toán. &
+    Thông báo lưu thành công, cập
+    nhật lịch sử thanh toán và số
+    liệu tiền công đã thu, còn phải
+    thu theo trạng thái của khoản
+    thanh toán.
+
+    Hiển thị tình trạng thanh toán
+    của các giao dịch liên quan.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng thay thế}}
+    \\ \hline
+
+    \textbf{A1. Thanh toán một phần tiền công} &
+    Tại bước 3, nếu khách hàng chỉ
+    thanh toán một phần tiền công
+    còn phải thu, người dùng nhập
+    số tiền thực tế nhận được.
+
+    Hệ thống ghi nhận khoản thanh
+    toán và xác định số tiền công
+    còn lại của giao dịch. Khách
+    hàng có thể tiếp tục thanh
+    toán phần còn thiếu trong các
+    lần tiếp theo.
+    \\ \hline
+
+    \textbf{A2. Thanh toán gộp nhiều giao dịch} &
+    Tại bước 2, người dùng lựa chọn
+    nhiều giao dịch còn công nợ
+    của cùng một khách hàng.
+
+    Hệ thống tổng hợp số tiền công
+    còn phải thu của các giao dịch
+    được chọn. Người dùng nhập tổng
+    số tiền khách hàng thực tế thanh
+    toán và xác định số tiền được
+    thanh toán cho từng giao dịch.
+
+    Hệ thống kiểm tra và hiển thị
+    kết quả phân bổ khoản thanh toán.
+    Người dùng tiếp tục rà soát và
+    xác nhận tại bước 4 và bước 5.
+    \\ \hline
+
+    \textbf{A3. Thanh toán bằng loại tiền khác} &
+    Tại bước 3, nếu khách hàng thanh
+    toán bằng loại tiền khác với
+    đơn vị tiền dùng để theo dõi
+    công nợ, người dùng nhập số tiền
+    thực nhận và tỷ giá áp dụng.
+
+    Hệ thống tính số tiền quy đổi,
+    hiển thị kết quả thanh toán và
+    lưu thông tin số tiền gốc, loại
+    tiền, tỷ giá và giá trị quy đổi
+    khi khoản thanh toán được ghi
+    nhận.
+    \\ \hline
+
+    \textbf{A4. Thanh toán ngay khi giao hàng} &
+    Nếu khách hàng thanh toán tiền
+    công ngay tại thời điểm giao
+    hàng, người dùng ghi nhận thông
+    tin thanh toán thực tế cùng với
+    nghiệp vụ giao dịch tương ứng.
+
+    Hệ thống xác định số tiền công
+    đã thanh toán và phần còn phải
+    thu. Khoản tiền đã được ghi
+    nhận không được nhập lại thành
+    một khoản thanh toán bổ sung.
+    \\ \hline
+
+    \textbf{A5. Khoản thanh toán cần phê duyệt} &
+    Tại bước 5, nếu khoản thanh toán
+    thuộc trường hợp cần phê duyệt,
+    hệ thống lưu khoản thanh toán
+    ở trạng thái chờ duyệt.
+
+    Khoản thanh toán được chuyển
+    sang nghiệp vụ đối soát và duyệt
+    khoản thu. Số tiền được ghi nhận
+    chính thức vào công nợ sau khi
+    đáp ứng điều kiện phê duyệt
+    tương ứng.
+    \\ \hline
+
+    \textbf{A6. Hủy ghi nhận thanh toán} &
+    Trước khi xác nhận lưu, người
+    dùng có thể hủy thao tác ghi
+    nhận thanh toán.
+
+    Hệ thống không tạo khoản thanh
+    toán mới và không làm thay đổi
+    số liệu công nợ từ thông tin
+    chưa được lưu.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng ngoại lệ}}
+    \\ \hline
+
+    \textbf{E1. Thông tin thanh toán không hợp lệ} &
+    Tại bước 5, nếu số tiền thanh
+    toán không lớn hơn không, thiếu
+    ngày thanh toán hoặc thiếu các
+    thông tin bắt buộc, hệ thống
+    thông báo nội dung cần sửa và
+    không lưu khoản thanh toán.
+
+    Người dùng quay lại bước 3 để
+    điều chỉnh thông tin.
+    \\ \hline
+
+    \textbf{E2. Số tiền thanh toán vượt công nợ} &
+    Tại bước 5, nếu số tiền được
+    phân bổ vượt số tiền công còn
+    phải thu của giao dịch, hệ
+    thống thông báo số liệu không
+    phù hợp và không ghi nhận
+    phần phân bổ vượt công nợ.
+
+    Người dùng kiểm tra lại số
+    tiền hoặc các giao dịch được
+    lựa chọn trước khi lưu.
+    \\ \hline
+
+    \textbf{E3. Thông tin tỷ giá không hợp lệ} &
+    Tại luồng A3, nếu thiếu tỷ giá
+    cần thiết hoặc tỷ giá nhập
+    không hợp lệ, hệ thống thông
+    báo và không xác nhận kết quả
+    quy đổi.
+
+    Người dùng kiểm tra và bổ sung
+    thông tin tỷ giá trước khi tiếp
+    tục lưu khoản thanh toán.
+    \\ \hline
+
+    \textbf{E4. Phân bổ khoản thanh toán không hợp lệ} &
+    Tại luồng A2, nếu các giao dịch
+    được lựa chọn không thuộc cùng
+    một khách hàng hoặc tổng số
+    tiền phân bổ không phù hợp với
+    khoản tiền dùng để thanh toán,
+    hệ thống từ chối lưu và thông
+    báo nội dung cần điều chỉnh.
+
+    Người dùng quay lại kiểm tra
+    phương án phân bổ.
+    \\ \hline
+
+    \textbf{E5. Dữ liệu công nợ đã thay đổi} &
+    Tại bước 5, nếu công nợ của
+    khách hàng hoặc các giao dịch
+    liên quan đã thay đổi sau khi
+    người dùng mở form thanh toán,
+    hệ thống kiểm tra lại số liệu
+    hiện hành.
+
+    Nếu phương án thanh toán không
+    còn hợp lệ, hệ thống thông báo
+    và yêu cầu người dùng rà soát
+    lại trước khi lưu.
+    \\ \hline
+
+    \textbf{E6. Gửi lại yêu cầu đã xử lý} &
+    Nếu yêu cầu ghi nhận thanh toán
+    đã được xử lý trước đó, hệ thống
+    kiểm tra dữ liệu hiện có và
+    không tạo khoản thanh toán
+    trùng lặp.
+
+    Công nợ khách hàng không bị
+    giảm nhiều lần từ cùng một
+    khoản thanh toán.
+    \\ \hline
+
+    \textbf{E7. Không đủ quyền} &
+    Nếu người dùng không có quyền
+    ghi nhận hoặc xác nhận khoản
+    thanh toán, hệ thống thông
+    báo và từ chối thao tác.
+
+    Không phát sinh thay đổi dữ
+    liệu từ yêu cầu bị từ chối.
+    \\ \hline
+
+    \textbf{E8. Lỗi lưu khoản thanh toán} &
+    Tại bước 5, nếu quá trình lưu
+    khoản thanh toán hoặc thông
+    tin phân bổ thất bại, hệ thống
+    hoàn tác toàn bộ thay đổi của
+    lần lưu.
+
+    Hệ thống thông báo lỗi và giữ
+    thông tin đang nhập để người
+    dùng kiểm tra hoặc thực hiện
+    lại. Không ghi nhận khoản
+    thanh toán dở dang.
+    \\ \hline
+
+    \textbf{Hậu điều kiện} &
+    Khi lưu thành công, khoản thanh
+    toán được ghi nhận theo đúng
+    khách hàng, ngày thanh toán,
+    số tiền thực nhận và các giao
+    dịch liên quan.
+
+    Số tiền công đã thanh toán và
+    còn phải thu được cập nhật theo
+    trạng thái của khoản thanh toán.
+
+    Lịch sử thanh toán được lưu
+    để phục vụ tra cứu, đối chiếu
+    công nợ và tổng hợp số liệu
+    thu tiền công.
+
+    Khi hủy hoặc lưu thất bại,
+    không phát sinh thay đổi từ
+    lần thao tác đó.
+    \\ \hline
+
+    \textbf{Quy tắc nghiệp vụ} &
+    Mỗi khoản thanh toán phải gắn
+    với một khách hàng xác định.
+
+    Khách hàng có thể thanh toán
+    toàn bộ hoặc từng phần tiền
+    công của một giao dịch trong
+    nhiều lần khác nhau.
+
+    Một khoản thanh toán có thể
+    được phân bổ cho nhiều giao
+    dịch của cùng một khách hàng.
+
+    Số tiền phân bổ cho mỗi giao
+    dịch không được vượt công nợ
+    tiền công còn phải thu của
+    giao dịch đó.
+
+    Tổng số tiền phân bổ phải
+    bằng số tiền dùng để thanh
+    toán sau khi quy đổi nếu có.
+
+    Số tiền gốc, loại tiền và tỷ
+    giá tại thời điểm ghi nhận
+    phải được lưu để phục vụ
+    đối chiếu về sau.
+
+    Việc ghi nhận thanh toán
+    tiền công không làm thay
+    đổi số liệu công nợ vàng
+    của khách hàng.
+
+    Khoản thanh toán chỉ được
+    tính vào số tiền đã thu khi
+    đáp ứng điều kiện ghi nhận
+    chính thức theo quy định
+    nghiệp vụ.
+
+    Không ghi nhận trùng khoản
+    thanh toán đã được lưu
+    trong hệ thống.
+    \\ \hline
+
+\end{longtable}
+}
+
+Bảng \ref{table:customer-payment} trình bày quá
+trình ghi nhận các khoản thanh toán tiền công
+của khách hàng. Hệ thống hỗ trợ thanh toán
+toàn bộ, thanh toán từng phần và thanh toán
+gộp nhiều giao dịch trong cùng một lần.
+
+Thông tin thanh toán được liên kết với các
+giao dịch tương ứng, giúp theo dõi chính xác
+số tiền công đã thu và còn phải thu, đồng thời
+cung cấp dữ liệu phục vụ đối chiếu công nợ và
+tổng hợp tình hình thu tiền công của xưởng.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-customer-payment.png}
+\caption{Biểu đồ hoạt động ca sử dụng Ghi nhận thanh toán tiền công.}\label{fig:review-activity-customer-payment}
+\end{figure}
+
+Hình \ref{fig:review-activity-customer-payment} mô tả người dùng chọn một hoặc nhiều giao dịch cùng khách, nhập tiền thực nhận, tỷ giá và phân bổ. Khoản chờ duyệt được phân biệt với khoản ghi nhận chính thức vào công nợ.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-customer-payment.png}
+\caption{Biểu đồ tuần tự ca sử dụng Ghi nhận thanh toán tiền công.}\label{fig:review-sequence-customer-payment}
+\end{figure}
+
+Hình \ref{fig:review-sequence-customer-payment} thể hiện cách API đối chiếu tổng phân bổ với số tiền quy đổi và công nợ hiện hành, kiểm soát yêu cầu trùng. Tiền công đã thu chỉ cập nhật theo trạng thái hợp lệ; nghiệp vụ này không làm thay đổi công nợ vàng.
+
+\clearpage

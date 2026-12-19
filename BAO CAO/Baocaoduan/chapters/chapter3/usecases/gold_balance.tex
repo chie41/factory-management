@@ -1,0 +1,479 @@
+% !TeX root = ../../../main.tex
+
+\subsection{Ca sử dụng - Thực hiện tịnh vàng hằng ngày}
+
+Ca sử dụng này mô tả quá trình Tổng quản lý thực hiện
+tịnh vàng nhằm kiểm soát lượng vàng trong hoạt động
+của xưởng. Người dùng nhập số liệu vàng thực tế,
+kết hợp với các dữ liệu nghiệp vụ được ghi nhận trên
+hệ thống để xác định kết quả tịnh vàng và chênh lệch
+phát sinh.
+
+Kết quả tịnh vàng được so sánh với phiên trước,
+làm cơ sở kiểm tra biến động vàng, xác định các
+nguyên nhân chênh lệch và theo dõi tình hình quản
+lý vàng của xưởng. Sau khi hoàn tất kiểm tra,
+phiên tịnh vàng được chốt và khóa để bảo đảm
+tính nhất quán của dữ liệu.
+
+UC29 trình bày quá trình lập, nhập và lưu kết quả tịnh vàng trong ngày. Bước chốt phiên tương ứng UC30; trường hợp mở lại phiên đã khóa tương ứng UC31 và chỉ do Quản lý hệ thống thực hiện. Các bước liên quan được trình bày trong cùng quy trình để người đọc theo dõi đầy đủ việc xử lý phiên.
+
+\clearpage
+
+{\small
+\begin{longtable}{|p{3.4cm}|p{10.1cm}|}
+    \caption{Đặc tả ca sử dụng UC29 - Thực hiện tịnh vàng hằng ngày}
+    \label{table:gold-balance}\\
+    \hline
+    \textbf{ID} & UC29 \\ \hline
+    \endfirsthead
+
+    \caption[]{Đặc tả ca sử dụng UC29 - Thực hiện tịnh vàng hằng ngày (tiếp theo)}\\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \textbf{Ca sử dụng} &
+    Thực hiện tịnh vàng hằng ngày
+    \\ \hline
+
+    \textbf{Tác nhân} &
+    Tổng quản lý thực hiện và chốt phiên;
+    Quản lý hệ thống chỉ tham gia trường
+    hợp mở lại phiên đã khóa (UC31).
+    \\ \hline
+
+    \textbf{Mục tiêu} &
+    Xác định kết quả tịnh vàng của xưởng theo
+    từng ngày, đối chiếu số liệu vàng thực tế
+    với dữ liệu nghiệp vụ, xác định chênh lệch
+    và theo dõi biến động vàng giữa các phiên
+    tịnh vàng.
+    \\ \hline
+
+    \textbf{Sự kiện kích hoạt} &
+    Đến thời điểm thực hiện tịnh vàng trong ngày,
+    người dùng tiến hành kiểm kê, tổng hợp số liệu
+    vàng thực tế và mở chức năng tịnh vàng để ghi
+    nhận kết quả.
+    \\ \hline
+
+    \textbf{Tiền điều kiện} &
+    Người dùng đã đăng nhập và có quyền thực hiện
+    tịnh vàng. Biểu mẫu và các chỉ tiêu tịnh vàng
+    đã được thiết lập. Các số liệu nghiệp vụ có
+    liên quan và số liệu kiểm kê thực tế đã được
+    chuẩn bị để thực hiện đối chiếu.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng chính}}
+    \\ \hline
+
+    \textbf{Tác nhân} & \textbf{Hệ thống}
+    \\ \hline
+
+    1. Mở chức năng tịnh vàng và lựa chọn
+    ngày thực hiện. &
+    Hiển thị danh sách các phiên tịnh vàng,
+    trạng thái của từng phiên và thông tin
+    kết quả tịnh vàng trước đó.
+    \\ \hline
+
+    2. Tạo phiên tịnh vàng mới hoặc mở
+    phiên tịnh vàng của ngày cần thực hiện. &
+    Kiểm tra thông tin phiên và quyền thực
+    hiện. Hiển thị biểu mẫu tịnh vàng cùng
+    các chỉ tiêu cần nhập và dữ liệu nghiệp
+    vụ tương ứng với thời điểm tịnh vàng.
+    \\ \hline
+
+    3. Kiểm tra các số liệu vàng được
+    tổng hợp từ hệ thống. &
+    Tổng hợp và hiển thị các số liệu vàng
+    liên quan từ sổ giao dịch khách hàng,
+    sổ dòng vàng vốn, dữ liệu sản xuất và
+    các nguồn dữ liệu được sử dụng trong
+    biểu mẫu tịnh vàng.
+    \\ \hline
+
+    4. Nhập số liệu vàng thực tế theo
+    các chỉ tiêu của biểu mẫu tịnh vàng. &
+    Tiếp nhận số liệu do người dùng nhập,
+    thực hiện các phép tính và cập nhật
+    kết quả tịnh vàng dựa trên số liệu
+    thực tế và dữ liệu hệ thống.
+    \\ \hline
+
+    5. Kiểm tra kết quả tịnh vàng và
+    đối chiếu với phiên trước. &
+    Hiển thị kết quả tổng hợp, số liệu
+    tồn vàng, chênh lệch vàng và mức
+    biến động so với phiên tịnh vàng
+    trước đó nếu có dữ liệu.
+    \\ \hline
+
+    6. Rà soát số liệu, điều chỉnh thông
+    tin chưa chính xác và bổ sung nguyên
+    nhân chênh lệch hoặc ghi chú nếu có. &
+    Cập nhật các số liệu được điều chỉnh
+    và tính toán lại kết quả tịnh vàng.
+    Tiếp nhận thông tin giải trình và
+    ghi chú của người dùng.
+    \\ \hline
+
+    7. Lưu kết quả tịnh vàng. &
+    Kiểm tra quyền, trạng thái phiên và
+    tính hợp lệ của các số liệu. Lưu
+    thông tin phiên, dữ liệu tịnh vàng,
+    kết quả tính toán và ghi chú.
+
+    Phiên chưa chốt vẫn được phép
+    tiếp tục điều chỉnh theo quyền.
+    \\ \hline
+
+    8. Kiểm tra lần cuối và xác nhận
+    chốt phiên tịnh vàng. &
+    Kiểm tra quyền chốt phiên, trạng
+    thái và tính hợp lệ của dữ liệu.
+
+    Nếu hợp lệ, lưu kết quả tịnh vàng
+    chính thức, khóa phiên và ghi nhận
+    thông tin người thực hiện cùng
+    thời điểm chốt phiên.
+    \\ \hline
+
+    9. Xem kết quả tịnh vàng đã chốt. &
+    Thông báo chốt phiên thành công.
+    Hiển thị kết quả tịnh vàng và
+    trạng thái phiên đã khóa.
+
+    Không cho phép chỉnh sửa trực tiếp
+    dữ liệu của phiên đã khóa khi
+    chưa thực hiện mở lại phiên.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng thay thế}}
+    \\ \hline
+
+    \textbf{A1. Sử dụng phiên tịnh vàng được tạo tự động} &
+    Tại bước 2, nếu hệ thống đã tự động
+    tạo phiên tịnh vàng theo thời gian
+    được cấu hình, người dùng mở phiên
+    đã có thay vì tạo phiên mới.
+
+    Người dùng tiếp tục kiểm tra và
+    nhập số liệu tại bước 3 và bước 4.
+    \\ \hline
+
+    \textbf{A2. Tiếp tục phiên tịnh vàng chưa hoàn tất} &
+    Tại bước 2, nếu phiên tịnh vàng đã
+    được tạo và lưu trước đó nhưng chưa
+    được chốt, hệ thống hiển thị lại
+    các số liệu đã ghi nhận.
+
+    Người dùng có thể tiếp tục bổ sung,
+    điều chỉnh và hoàn thiện kết quả
+    tịnh vàng.
+    \\ \hline
+
+    \textbf{A3. Bổ sung các phát sinh liên quan đến vàng} &
+    Tại bước 3 hoặc bước 6, nếu phát
+    hiện còn thiếu dữ liệu vàng vốn
+    vào, vàng vốn ra, vàng pha vẩy
+    hoặc vàng hao, người dùng ghi
+    nhận bổ sung tại nghiệp vụ
+    tương ứng theo quyền được cấp.
+
+    Hệ thống cập nhật các số liệu
+    liên quan vào kết quả tịnh vàng
+    của phiên chưa khóa.
+    \\ \hline
+
+    \textbf{A4. Phát sinh chênh lệch vàng} &
+    Tại bước 5, nếu phát hiện chênh
+    lệch vàng, người dùng kiểm tra
+    lại số liệu thực tế và các dữ
+    liệu nghiệp vụ liên quan.
+
+    Người dùng bổ sung nguyên nhân
+    chênh lệch hoặc ghi chú giải trình.
+    Hệ thống lưu các thông tin này
+    cùng kết quả tịnh vàng để phục
+    vụ tra cứu và đối chiếu về sau.
+    \\ \hline
+
+    \textbf{A5. Lưu phiên nhưng chưa chốt} &
+    Sau bước 7, nếu chưa hoàn tất
+    việc kiểm tra số liệu, người
+    dùng có thể kết thúc thao tác
+    mà chưa chốt phiên.
+
+    Hệ thống giữ nguyên dữ liệu
+    đã lưu và cho phép người có
+    quyền tiếp tục hoàn thiện
+    phiên vào thời điểm khác.
+    \\ \hline
+
+    \textbf{A6. Khóa phiên khi tạo phiên mới} &
+    Khi áp dụng cơ chế tạo phiên
+    tịnh vàng mới theo cấu hình,
+    hệ thống thực hiện khóa phiên
+    cũ theo quy tắc nghiệp vụ.
+
+    Trạng thái và thời điểm khóa
+    phiên được lưu lại. Phiên đã
+    khóa không được phép chỉnh
+    sửa trực tiếp.
+    \\ \hline
+
+    \textbf{A7. Mở lại phiên tịnh vàng đã khóa} &
+    Khi phát hiện số liệu cần điều
+    chỉnh trong phiên đã khóa,
+    Quản lý hệ thống lựa chọn
+    chức năng mở lại phiên.
+
+    Hệ thống kiểm tra quyền, yêu
+    cầu xác nhận và ghi nhận lịch
+    sử mở lại phiên. Nếu hợp lệ,
+    hệ thống cho phép điều chỉnh
+    dữ liệu của phiên.
+
+    Sau khi hoàn tất điều chỉnh,
+    người dùng tiếp tục kiểm tra,
+    lưu và chốt lại phiên tịnh vàng.
+    \\ \hline
+
+    \textbf{A8. Hủy xác nhận chốt phiên} &
+    Tại bước 8, nếu người dùng hủy
+    xác nhận, hệ thống không thực
+    hiện khóa phiên.
+
+    Các số liệu đã lưu được giữ
+    nguyên và người dùng có thể
+    tiếp tục kiểm tra hoặc điều
+    chỉnh kết quả tịnh vàng.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng ngoại lệ}}
+    \\ \hline
+
+    \textbf{E1. Thông tin phiên không hợp lệ} &
+    Tại bước 2, nếu thông tin ngày
+    tịnh vàng hoặc dữ liệu phiên
+    không hợp lệ, hệ thống thông
+    báo và từ chối tạo phiên.
+
+    Nếu phiên tương ứng đã tồn tại,
+    hệ thống không tạo phiên trùng
+    và hiển thị phiên hiện có để
+    người dùng tiếp tục thao tác.
+    \\ \hline
+
+    \textbf{E2. Số liệu tịnh vàng không hợp lệ} &
+    Tại bước 7 hoặc bước 8, nếu
+    số liệu không đúng định dạng,
+    thiếu thông tin bắt buộc hoặc
+    không đáp ứng các ràng buộc
+    nghiệp vụ, hệ thống thông báo
+    nội dung cần sửa.
+
+    Người dùng quay lại bước 4
+    hoặc bước 6 để điều chỉnh.
+    \\ \hline
+
+    \textbf{E3. Dữ liệu nghiệp vụ chưa đầy đủ} &
+    Tại bước 3 hoặc bước 5, nếu
+    chưa có đủ dữ liệu cần thiết
+    để tính toán hoặc đối chiếu
+    kết quả tịnh vàng, hệ thống
+    thông báo các thông tin còn
+    thiếu.
+
+    Người dùng kiểm tra và bổ sung
+    dữ liệu trước khi xác nhận
+    kết quả chính thức.
+    \\ \hline
+
+    \textbf{E4. Phiên tịnh vàng đã bị khóa} &
+    Nếu người dùng yêu cầu cập
+    nhật dữ liệu của phiên đã
+    khóa, hệ thống từ chối thao
+    tác và thông báo trạng thái
+    hiện tại của phiên.
+
+    Dữ liệu tịnh vàng đã lưu
+    được giữ nguyên. Việc điều
+    chỉnh chỉ được thực hiện
+    sau khi phiên được mở lại
+    bởi Quản lý hệ thống.
+    \\ \hline
+
+    \textbf{E5. Dữ liệu phiên đã thay đổi} &
+    Tại bước 7 hoặc bước 8, nếu
+    số liệu hoặc trạng thái phiên
+    đã thay đổi trong quá trình
+    thao tác, hệ thống thông báo
+    để người dùng kiểm tra lại
+    dữ liệu hiện hành.
+
+    Không ghi đè dữ liệu theo
+    phiên bản không còn phù hợp.
+    \\ \hline
+
+    \textbf{E6. Không đủ quyền} &
+    Nếu người dùng không có quyền
+    tạo, điều chỉnh, chốt hoặc
+    mở lại phiên tịnh vàng, hệ
+    thống thông báo và từ chối
+    thao tác tương ứng.
+
+    Không phát sinh thay đổi dữ
+    liệu từ yêu cầu bị từ chối.
+    \\ \hline
+
+    \textbf{E7. Lỗi lưu hoặc chốt phiên} &
+    Tại bước 7 hoặc bước 8, nếu
+    quá trình lưu dữ liệu hoặc
+    chốt phiên xảy ra lỗi, hệ
+    thống hoàn tác các thay đổi
+    thuộc lần thao tác thất bại.
+
+    Hệ thống thông báo lỗi và
+    giữ nguyên dữ liệu đã lưu
+    trước đó để người dùng kiểm
+    tra hoặc thực hiện lại.
+    \\ \hline
+
+    \textbf{Hậu điều kiện} &
+    Khi lưu thành công, thông tin
+    phiên tịnh vàng, số liệu thực
+    tế, dữ liệu tổng hợp, kết quả
+    tính toán và ghi chú được
+    ghi nhận trên hệ thống.
+
+    Khi chốt thành công, phiên
+    tịnh vàng được khóa và kết
+    quả được lưu làm cơ sở tra
+    cứu, đối chiếu và so sánh
+    với các phiên tiếp theo.
+
+    Các thao tác chỉnh sửa, chốt
+    và mở lại phiên được lưu
+    lịch sử.
+
+    Khi hủy hoặc lưu thất bại,
+    không phát sinh thay đổi từ
+    lần thao tác đó và không
+    làm mất dữ liệu đã lưu
+    trước đó.
+    \\ \hline
+
+    \textbf{Quy tắc nghiệp vụ} &
+    Phiên tịnh vàng phải gắn với
+    ngày thực hiện xác định.
+
+    Kết quả tịnh vàng được xác
+    định dựa trên số liệu thực
+    tế, dữ liệu nghiệp vụ và
+    công thức của các chỉ tiêu
+    trong biểu mẫu tịnh vàng.
+
+    Các số liệu vàng sử dụng
+    trong cùng một phép tính
+    phải có cơ sở quy đổi
+    phù hợp.
+
+    Chênh lệch vàng giữa các
+    phiên được lưu để phục vụ
+    kiểm tra và đối chiếu,
+    không mặc nhiên được xem
+    là lượng vàng hao hụt
+    trong sản xuất.
+
+    Phiên chưa khóa được phép
+    bổ sung và điều chỉnh dữ
+    liệu theo quyền của người
+    dùng.
+
+    Phiên đã khóa không được
+    phép chỉnh sửa trực tiếp.
+    Chỉ Quản lý hệ thống có
+    quyền mở lại phiên đã khóa.
+
+    Các thao tác mở lại, điều
+    chỉnh và chốt phiên phải
+    được lưu lịch sử để phục
+    vụ kiểm tra và truy vết.
+
+    Dữ liệu của phiên đã chốt
+    phải được bảo toàn, không
+    tự động thay đổi theo các
+    cập nhật nghiệp vụ phát
+    sinh về sau.
+    \\ \hline
+
+\end{longtable}
+}
+
+Bảng \ref{table:gold-balance} trình bày quá trình
+thực hiện tịnh vàng hằng ngày, từ việc tạo phiên,
+tổng hợp dữ liệu nghiệp vụ, nhập số liệu thực tế
+đến tính toán, đối chiếu và chốt kết quả tịnh vàng.
+
+Hệ thống hỗ trợ theo dõi sự biến động vàng giữa
+các phiên, lưu thông tin giải trình chênh lệch
+và kiểm soát việc điều chỉnh dữ liệu sau khi
+chốt phiên. Kết quả tịnh vàng là cơ sở để Tổng
+quản lý theo dõi tình hình quản lý vàng và kiểm
+soát hoạt động của xưởng.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-gold-balance.png}
+\caption{Biểu đồ hoạt động ca sử dụng Thực hiện tịnh vàng hằng ngày -- Nhập và lưu số liệu.}\label{fig:review-activity-gold-balance}
+\end{figure}
+
+Hình \ref{fig:review-activity-gold-balance} mô tả việc tổng hợp nguồn, nhập số thực tế, giải trình chênh lệch và lưu phiên chưa chốt. Người dùng có thể kết thúc tạm hoặc chuyển sang bước chốt; phiên đã khóa chỉ cho xem khi chưa được mở lại hợp lệ.
+
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-gold-close-reopen.png}
+\caption{Biểu đồ hoạt động ca sử dụng Thực hiện tịnh vàng hằng ngày -- Chốt phiên.}\label{fig:review-activity-gold-close-reopen}
+\end{figure}
+
+Hình \ref{fig:review-activity-gold-close-reopen} mô tả bước chốt phiên sau khi rà soát số liệu đã lưu. Hủy chốt giữ phiên chưa khóa; lỗi chốt không làm mất kết quả đã lưu trước đó.
+
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-gold-reopen.png}
+\caption{Biểu đồ hoạt động ca sử dụng Thực hiện tịnh vàng hằng ngày -- Mở lại phiên đã khóa.}\label{fig:review-activity-gold-reopen}
+\end{figure}
+
+Hình \ref{fig:review-activity-gold-reopen} thể hiện luồng A7: Quản lý hệ thống xác nhận mở lại phiên, hệ thống kiểm tra quyền và ghi lịch sử. Sau khi mở lại thành công, số liệu được điều chỉnh, lưu và chốt lại theo quy trình tương ứng.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-gold-balance.png}
+\caption{Biểu đồ tuần tự ca sử dụng Thực hiện tịnh vàng hằng ngày -- Nhập, đối chiếu và lưu số liệu.}\label{fig:review-sequence-gold-balance}
+\end{figure}
+
+Hình \ref{fig:review-sequence-gold-balance} mô tả bước tạo hoặc mở phiên, tính toán, đối chiếu và lưu số liệu chưa chốt. API kiểm tra trạng thái và phiên bản để bảo vệ dữ liệu đã ghi nhận.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-gold-close-reopen.png}
+\caption{Biểu đồ tuần tự ca sử dụng Thực hiện tịnh vàng hằng ngày -- Chốt và mở lại phiên.}\label{fig:review-sequence-gold-close-reopen}
+\end{figure}
+
+Hình \ref{fig:review-sequence-gold-close-reopen} mô tả bước chốt, khóa và mở lại phiên. Chỉ Quản lý hệ thống được xác nhận mở lại, mọi thay đổi đều lưu lịch sử; sau điều chỉnh phải lưu và chốt lại.
+
+\clearpage

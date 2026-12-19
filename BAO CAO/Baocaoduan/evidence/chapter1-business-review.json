@@ -1,0 +1,24 @@
+{
+  "source": "Đặc tả Tài liệu/Tài liệu biểu đồ AS-IS, TO-BE.docx",
+  "reviewed": [
+    "AS-IS descriptions: order intake, production, delivery",
+    "AS-IS gold reconciliation diagram",
+    "TO-BE order, production, delivery and gold reconciliation diagrams"
+  ],
+  "rewritten_sections": [
+    "1.2 Bài toán cần giải quyết",
+    "1.4 Phạm vi báo cáo",
+    "1.5 Phương pháp thực hiện"
+  ],
+  "removed": [
+    "historical product-model identification as a problem to solve",
+    "weekly-report framing in chapter 1",
+    "implementation progress table in section 1.4"
+  ],
+  "current_scope_respected": [
+    "manual reservation, no AI allocation",
+    "delivery by order, no delivery trips",
+    "no claim of reconstructing missing product identities",
+    "no claim of live visibility before data entry"
+  ]
+}

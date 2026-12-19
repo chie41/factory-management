@@ -1,0 +1,33 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Mở kết quả giao hàng đã lưu;
+repeat
+ :Rà soát số giao thực tế;\nchọn xác nhận cuối cùng;
+ :Hiển thị xác nhận khóa phiếu;
+ if (Đồng ý xác nhận?) then (Không)
+  :Giữ phiếu chưa xác nhận;\nquay về màn hình để rà soát /\nsửa;
+  stop
+ else (Có)
+  :Trong một giao dịch: kiểm tra\nquyền, phiên bản, dữ liệu và\nchống trùng;\nkhóa phiếu, đánh dấu đã giao,\ntạo sổ;
+  if (Xác nhận thành công?) then (Có)
+   :Hiển thị đơn đã giao, phiếu\nkhóa\nvà giao dịch khách hàng liên\nkết;
+  else (Không)
+   :Từ chối / hoàn tác lần xác\nnhận;\ngiữ kết quả đã lưu chưa xác\nnhận;
+  endif
+ endif
+ backward :Rà soát dữ liệu hiện hành\ntrước khi xác nhận lại;
+repeat while (Chưa xác nhận thành công?) is (Có) not (Không)
+:Không cho sửa phiếu trực\ntiếp;\nkhông tạo sổ trùng khi gửi\nlại;
+stop
+@enduml

@@ -1,0 +1,435 @@
+{
+  "database": {
+    "database": "factory_management",
+    "schema": "public",
+    "server_version": "18.6",
+    "read_only": "on",
+    "inspected_at": "2026-12-19T15:31:03.086Z"
+  },
+  "public_tables": 64,
+  "selected_tables": [
+    "employees",
+    "users",
+    "customers",
+    "design_model_groups",
+    "design_models",
+    "components",
+    "boms",
+    "bom_items",
+    "orders",
+    "order_items",
+    "customers_ledger",
+    "ledger_delivery_submissions",
+    "ledger_payments",
+    "cash_transactions",
+    "production_workflow_revisions",
+    "production_batches",
+    "batch_workflow_snapshots",
+    "batch_steps",
+    "batch_step_dependencies",
+    "batch_assignments",
+    "batch_outputs",
+    "batch_output_contributions",
+    "batch_material_movements",
+    "batch_worker_reconciliations",
+    "gold_refining_sessions",
+    "gold_refining_layout_versions",
+    "gold_refining_session_events"
+  ],
+  "selected_columns": 314,
+  "diagrams": [
+    {
+      "file": "data-live-roles",
+      "entities": [
+        "employees",
+        "users",
+        "user_roles",
+        "roles",
+        "role_permissions",
+        "permissions"
+      ],
+      "foreign_keys": [
+        {
+          "table": "users",
+          "columns": [
+            "employee_id"
+          ],
+          "target": "employees"
+        },
+        {
+          "table": "user_roles",
+          "columns": [
+            "user_id"
+          ],
+          "target": "users"
+        },
+        {
+          "table": "user_roles",
+          "columns": [
+            "role_id"
+          ],
+          "target": "roles"
+        },
+        {
+          "table": "role_permissions",
+          "columns": [
+            "role_id"
+          ],
+          "target": "roles"
+        },
+        {
+          "table": "role_permissions",
+          "columns": [
+            "permission_id"
+          ],
+          "target": "permissions"
+        }
+      ]
+    },
+    {
+      "file": "data-live-groups",
+      "entities": [
+        "users",
+        "user_groups",
+        "groups",
+        "group_permissions",
+        "permissions",
+        "user_permissions"
+      ],
+      "foreign_keys": [
+        {
+          "table": "user_groups",
+          "columns": [
+            "user_id"
+          ],
+          "target": "users"
+        },
+        {
+          "table": "user_groups",
+          "columns": [
+            "group_id"
+          ],
+          "target": "groups"
+        },
+        {
+          "table": "group_permissions",
+          "columns": [
+            "group_id"
+          ],
+          "target": "groups"
+        },
+        {
+          "table": "group_permissions",
+          "columns": [
+            "permission_id"
+          ],
+          "target": "permissions"
+        },
+        {
+          "table": "user_permissions",
+          "columns": [
+            "user_id"
+          ],
+          "target": "users"
+        },
+        {
+          "table": "user_permissions",
+          "columns": [
+            "permission_id"
+          ],
+          "target": "permissions"
+        }
+      ]
+    },
+    {
+      "file": "data-live-catalog",
+      "entities": [
+        "design_model_groups",
+        "design_models",
+        "boms",
+        "bom_items",
+        "components"
+      ],
+      "foreign_keys": [
+        {
+          "table": "design_models",
+          "columns": [
+            "group_id"
+          ],
+          "target": "design_model_groups"
+        },
+        {
+          "table": "boms",
+          "columns": [
+            "design_model_id"
+          ],
+          "target": "design_models"
+        },
+        {
+          "table": "bom_items",
+          "columns": [
+            "bom_id"
+          ],
+          "target": "boms"
+        },
+        {
+          "table": "bom_items",
+          "columns": [
+            "component_id"
+          ],
+          "target": "components"
+        }
+      ]
+    },
+    {
+      "file": "data-live-orders",
+      "entities": [
+        "customers",
+        "orders",
+        "order_items",
+        "design_models"
+      ],
+      "foreign_keys": [
+        {
+          "table": "orders",
+          "columns": [
+            "customer_id"
+          ],
+          "target": "customers"
+        },
+        {
+          "table": "order_items",
+          "columns": [
+            "order_id"
+          ],
+          "target": "orders"
+        },
+        {
+          "table": "order_items",
+          "columns": [
+            "design_model_id"
+          ],
+          "target": "design_models"
+        }
+      ]
+    },
+    {
+      "file": "data-live-ledger",
+      "entities": [
+        "customers",
+        "customers_ledger",
+        "order_items",
+        "ledger_payments",
+        "cash_transactions"
+      ],
+      "foreign_keys": [
+        {
+          "table": "customers_ledger",
+          "columns": [
+            "customer_id"
+          ],
+          "target": "customers"
+        },
+        {
+          "table": "order_items",
+          "columns": [
+            "ledger_id"
+          ],
+          "target": "customers_ledger"
+        },
+        {
+          "table": "ledger_payments",
+          "columns": [
+            "ledger_id"
+          ],
+          "target": "customers_ledger"
+        },
+        {
+          "table": "cash_transactions",
+          "columns": [
+            "payment_id"
+          ],
+          "target": "ledger_payments"
+        }
+      ]
+    },
+    {
+      "file": "data-live-plan",
+      "entities": [
+        "design_models",
+        "production_workflow_revisions",
+        "production_batches",
+        "batch_workflow_snapshots",
+        "batch_steps",
+        "batch_step_dependencies"
+      ],
+      "foreign_keys": [
+        {
+          "table": "production_workflow_revisions",
+          "columns": [
+            "model_id"
+          ],
+          "target": "design_models"
+        },
+        {
+          "table": "production_batches",
+          "columns": [
+            "design_model_id"
+          ],
+          "target": "design_models"
+        },
+        {
+          "table": "production_batches",
+          "columns": [
+            "source_revision_id"
+          ],
+          "target": "production_workflow_revisions"
+        },
+        {
+          "table": "batch_workflow_snapshots",
+          "columns": [
+            "batch_id"
+          ],
+          "target": "production_batches"
+        },
+        {
+          "table": "batch_steps",
+          "columns": [
+            "batch_id"
+          ],
+          "target": "production_batches"
+        },
+        {
+          "table": "batch_step_dependencies",
+          "columns": [
+            "batch_id",
+            "step_id"
+          ],
+          "target": "batch_steps"
+        },
+        {
+          "table": "batch_step_dependencies",
+          "columns": [
+            "batch_id",
+            "depends_on_id"
+          ],
+          "target": "batch_steps"
+        }
+      ]
+    },
+    {
+      "file": "data-live-execution",
+      "entities": [
+        "employees",
+        "batch_steps",
+        "batch_assignments",
+        "batch_outputs",
+        "batch_output_contributions",
+        "batch_material_movements",
+        "batch_worker_reconciliations"
+      ],
+      "foreign_keys": [
+        {
+          "table": "batch_assignments",
+          "columns": [
+            "batch_id",
+            "step_id"
+          ],
+          "target": "batch_steps"
+        },
+        {
+          "table": "batch_assignments",
+          "columns": [
+            "employee_id"
+          ],
+          "target": "employees"
+        },
+        {
+          "table": "batch_outputs",
+          "columns": [
+            "batch_id",
+            "step_id"
+          ],
+          "target": "batch_steps"
+        },
+        {
+          "table": "batch_output_contributions",
+          "columns": [
+            "output_id"
+          ],
+          "target": "batch_outputs"
+        },
+        {
+          "table": "batch_output_contributions",
+          "columns": [
+            "assignment_id"
+          ],
+          "target": "batch_assignments"
+        },
+        {
+          "table": "batch_material_movements",
+          "columns": [
+            "batch_id",
+            "step_id"
+          ],
+          "target": "batch_steps"
+        },
+        {
+          "table": "batch_material_movements",
+          "columns": [
+            "employee_id"
+          ],
+          "target": "employees"
+        },
+        {
+          "table": "batch_worker_reconciliations",
+          "columns": [
+            "assignment_id"
+          ],
+          "target": "batch_assignments"
+        }
+      ]
+    },
+    {
+      "file": "data-live-gold",
+      "entities": [
+        "users",
+        "gold_refining_sessions",
+        "gold_refining_session_events",
+        "gold_refining_layout_versions"
+      ],
+      "foreign_keys": [
+        {
+          "table": "gold_refining_sessions",
+          "columns": [
+            "created_by"
+          ],
+          "target": "users"
+        },
+        {
+          "table": "gold_refining_session_events",
+          "columns": [
+            "session_id"
+          ],
+          "target": "gold_refining_sessions"
+        },
+        {
+          "table": "gold_refining_session_events",
+          "columns": [
+            "actor_id"
+          ],
+          "target": "users"
+        },
+        {
+          "table": "gold_refining_layout_versions",
+          "columns": [
+            "changed_by"
+          ],
+          "target": "users"
+        }
+      ]
+    }
+  ],
+  "data_rows_queried": false,
+  "database_modified": false
+}

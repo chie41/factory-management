@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+actor "Quản lý sản xuất" as production
+rectangle "Hệ thống quản lý xưởng - sản xuất" {
+ usecase "UC11\nLập kế hoạch lô sản xuất" as UC11
+ usecase "UC12\nPhân công sản xuất cho thợ" as UC12
+ usecase "UC13\nGhi nhận kết quả sản xuất" as UC13
+ usecase "UC14\nGiao nhận và luân chuyển\nnguyên liệu sản xuất" as UC14
+ usecase "UC15\nĐối soát nguyên liệu và hao\nhụt sản xuất" as UC15
+}
+production -- UC11
+production -- UC12
+production -- UC13
+production -- UC14
+production -- UC15
+@enduml

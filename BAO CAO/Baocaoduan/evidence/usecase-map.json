@@ -1,0 +1,229 @@
+{
+  "usecases": [
+    {
+      "id": "UC01",
+      "name": "Đăng nhập hệ thống"
+    },
+    {
+      "id": "UC02",
+      "name": "Quản lý tài khoản truy cập"
+    },
+    {
+      "id": "UC03",
+      "name": "Quản lý phân quyền người dùng"
+    },
+    {
+      "id": "UC04",
+      "name": "Quản lý hồ sơ nhân viên"
+    },
+    {
+      "id": "UC05",
+      "name": "Quản lý thông tin khách hàng"
+    },
+    {
+      "id": "UC06",
+      "name": "Quản lý danh mục cấu kiện"
+    },
+    {
+      "id": "UC07",
+      "name": "Quản lý mẫu mã và định mức sản phẩm"
+    },
+    {
+      "id": "UC08",
+      "name": "Thiết lập quy trình sản xuất mẫu"
+    },
+    {
+      "id": "UC09",
+      "name": "Tiếp nhận đơn hàng"
+    },
+    {
+      "id": "UC10",
+      "name": "Phân bổ giữ hàng cho các đơn hàng"
+    },
+    {
+      "id": "UC11",
+      "name": "Lập kế hoạch lô sản xuất"
+    },
+    {
+      "id": "UC12",
+      "name": "Phân công sản xuất cho thợ"
+    },
+    {
+      "id": "UC13",
+      "name": "Ghi nhận kết quả sản xuất"
+    },
+    {
+      "id": "UC14",
+      "name": "Giao nhận và luân chuyển nguyên liệu sản xuất"
+    },
+    {
+      "id": "UC15",
+      "name": "Đối soát nguyên liệu và hao hụt sản xuất"
+    },
+    {
+      "id": "UC16",
+      "name": "Ghi nhận kết quả giao hàng"
+    },
+    {
+      "id": "UC17",
+      "name": "Ghi nhận giao dịch khách hàng"
+    },
+    {
+      "id": "UC18",
+      "name": "Theo dõi và đối chiếu công nợ khách hàng"
+    },
+    {
+      "id": "UC19",
+      "name": "Ghi nhận thanh toán tiền công"
+    },
+    {
+      "id": "UC20",
+      "name": "Ghi nhận khoản thu, chi"
+    },
+    {
+      "id": "UC21",
+      "name": "Đối soát và duyệt khoản thu, chi"
+    },
+    {
+      "id": "UC22",
+      "name": "Tổng hợp và chốt kỳ thu chi"
+    },
+    {
+      "id": "UC23",
+      "name": "Tiếp nhận hàng khách trả"
+    },
+    {
+      "id": "UC24",
+      "name": "Duyệt xử lý hàng trả và hoàn tiền"
+    },
+    {
+      "id": "UC25",
+      "name": "Ghi nhận nhập, xuất vật dụng"
+    },
+    {
+      "id": "UC26",
+      "name": "Tính lương thợ theo phiên"
+    },
+    {
+      "id": "UC27",
+      "name": "Chốt phiên tính lương thợ"
+    },
+    {
+      "id": "UC28",
+      "name": "Mở lại phiên tính lương thợ"
+    },
+    {
+      "id": "UC29",
+      "name": "Thực hiện tịnh vàng hằng ngày"
+    },
+    {
+      "id": "UC30",
+      "name": "Chốt phiên tịnh vàng"
+    },
+    {
+      "id": "UC31",
+      "name": "Mở lại phiên tịnh vàng"
+    },
+    {
+      "id": "UC32",
+      "name": "Xem bảng tổng quan và báo cáo số liệu"
+    }
+  ],
+  "groups": {
+    "access": [
+      "UC01",
+      "UC02",
+      "UC03",
+      "UC04",
+      "UC05",
+      "UC06",
+      "UC07",
+      "UC08"
+    ],
+    "orders": [
+      "UC09",
+      "UC10",
+      "UC16"
+    ],
+    "production": [
+      "UC11",
+      "UC12",
+      "UC13",
+      "UC14",
+      "UC15"
+    ],
+    "ledger": [
+      "UC17",
+      "UC18",
+      "UC19",
+      "UC20",
+      "UC21",
+      "UC22",
+      "UC23",
+      "UC24",
+      "UC32"
+    ],
+    "resources": [
+      "UC25",
+      "UC26",
+      "UC27",
+      "UC28"
+    ],
+    "gold": [
+      "UC29",
+      "UC30",
+      "UC31"
+    ]
+  },
+  "specifications": [
+    {
+      "file": "chapters\\chapter3\\usecases\\order_intake.tex",
+      "previous_id": "UC05",
+      "id": "UC09",
+      "name": "Tiếp nhận đơn hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\order_reservation.tex",
+      "previous_id": "UC06",
+      "id": "UC10",
+      "name": "Phân bổ giữ hàng cho các đơn hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\production_batch.tex",
+      "previous_id": "UC11",
+      "id": "UC11",
+      "name": "Lập kế hoạch lô sản xuất"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\production_result.tex",
+      "previous_id": "UC12",
+      "id": "UC13",
+      "name": "Ghi nhận kết quả sản xuất"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\delivery_result.tex",
+      "previous_id": "UC13",
+      "id": "UC16",
+      "name": "Ghi nhận kết quả giao hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\customer_transaction.tex",
+      "previous_id": "UC14",
+      "id": "UC17",
+      "name": "Ghi nhận giao dịch khách hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\customer_payment.tex",
+      "previous_id": "UC15",
+      "id": "UC19",
+      "name": "Ghi nhận thanh toán tiền công"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\gold_balance.tex",
+      "previous_id": "UC17",
+      "id": "UC29",
+      "name": "Thực hiện tịnh vàng hằng ngày"
+    }
+  ],
+  "scope": "Khung nghiệp vụ của báo cáo dự án; giao hàng theo đơn, không có quản lý chuyến giao hàng."
+}

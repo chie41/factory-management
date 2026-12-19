@@ -1,0 +1,72 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Kế toán" as U
+participant "Màn hình sổ khách hàng" as UI
+participant "API giao dịch khách hàng" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Mở thêm giao dịch / nhập nhanh
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Đọc khách, danh mục và giá công
+activate DB
+DB --> S: Danh mục và giá tham chiếu
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị form phù hợp loại giao dịch
+deactivate UI
+
+note over U,UI: Giao theo đơn đặt trước: dùng ca xác nhận\ngiao hàng,\ngiao dịch tự tạo; kế toán không nhập lại.
+note over U,UI
+ Nếu chọn nhập Excel (A5), dùng luồng ở\nChương 4
+ thay cho luồng nhập trực tiếp dưới đây.
+end note
+loop Nhập và rà soát giao dịch
+ U -> UI: Nhập giao dịch thực tế theo chứng từ
+ activate UI
+ UI -> UI: Tính giá công / vàng quy đổi
+ UI --> U: Cho sửa / bỏ dòng trước khi ghi sổ
+ alt Hủy nhập
+  U -> UI: Hủy trước khi lưu
+  UI --> U: Không tạo giao dịch, không đổi công\nnợ
+ else Lưu giao dịch
+  U -> UI: Nhấn Lưu giao dịch
+  UI -> S: Các phiếu và mã yêu cầu
+  activate S
+  S -> DB: Kiểm tra dữ liệu và mã yêu cầu; lưu\nphiếu, chi tiết trong giao dịch
+  activate DB
+  DB --> S: Phiếu đã lưu / kết quả cũ / lỗi
+  deactivate DB
+  alt Thành công / đã xử lý
+   S --> UI: Giao dịch và công nợ theo trạng thái
+   UI --> U: Hiển thị trong sổ khách hàng
+  else Bị từ chối hoặc lỗi ghi
+   S --> UI: Từ chối hoặc hoàn tác; lý do
+   UI --> U: Giữ form để sửa hoặc thử lại
+  end
+  deactivate S
+ end
+ deactivate UI
+end
+note over UI,DB: Ghi tiền công phát sinh chưa đồng nghĩa đã\nthu tiền công.
+@enduml

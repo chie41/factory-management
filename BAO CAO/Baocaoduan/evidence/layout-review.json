@@ -1,0 +1,57 @@
+{
+  "sample": "BAO CAO/Báo cáo mẫu.pdf",
+  "sample_architecture_physical_pages": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+  ],
+  "sample_chapter4_physical_pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102
+  ],
+  "architecture_sections": [
+    "component/package organization",
+    "business class diagrams",
+    "component interactions"
+  ],
+  "class_diagrams": 5,
+  "chapter4_sections": [
+    "installation",
+    "product and representative screens",
+    "functional testing",
+    "observed technical issues"
+  ],
+  "screenshots": 6,
+  "screenshots_source": "frontend/docs",
+  "test_results_preserved": {
+    "backend": {
+      "total": 39,
+      "passed": 27,
+      "failed": 12
+    },
+    "frontend": {
+      "total": 25,
+      "passed": 24,
+      "failed": 1
+    }
+  },
+  "functional_examples": 9,
+  "application_modified": false,
+  "database_modified": false,
+  "labels_unique": true,
+  "references_resolved": true,
+  "pdf_pages": 181
+}

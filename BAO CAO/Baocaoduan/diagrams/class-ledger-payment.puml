@@ -1,0 +1,53 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+class Customer {
+ +id: UUID
+ +customerCode: String
+ +name: String
+}
+class LedgerEntry {
+ +id: UUID
+ +businessDate: Date
+ +goldWeightG: Decimal
+ +laborAmountDue: Decimal
+}
+class LedgerPayment {
+ +id: UUID
+ +amount: Decimal
+ +currency: String
+ +paidBaht: Decimal
+ +status: PaymentStatus
+}
+class PaymentAllocation {
+ +allocatedBaht: Decimal
+}
+class CashTransaction {
+ +id: UUID
+ +direction: String
+ +amount: Decimal
+}
+class LedgerWorkflowService <<service>> {
+ +collect(payment, allocations)
+ +approvePayment(id)
+ +voidPayment(id)
+}
+Customer "1" -- "0..*" LedgerEntry : phát sinh
+Customer "1" -- "0..*" LedgerPayment : thanh toán
+LedgerPayment "1" *-- "1..*" PaymentAllocation : phân bổ
+LedgerEntry "1" -- "0..*" PaymentAllocation : được thanh toán
+LedgerPayment "0..1" -- "0..1" CashTransaction : bút toán thu
+LedgerWorkflowService ..> LedgerPayment : ghi nhận / duyệt
+LedgerWorkflowService ..> LedgerEntry : đối chiếu công nợ
+
+@enduml

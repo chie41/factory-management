@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+
+start
+:Quản lý hệ thống chọn\nphiên đã khóa cần điều chỉnh;
+:Yêu cầu mở lại phiên;\nhiển thị xác nhận;
+if (Đồng ý mở lại?) then (Không)
+ :Giữ phiên khóa; chỉ cho xem;
+else (Có)
+ :Kiểm tra quyền mở lại\nvà trạng thái hiện hành;\nmở phiên, ghi lịch sử\ntrong một giao dịch nếu hợp lệ;
+ if (Mở lại thành công?) then (Có)
+  :Cho phép điều chỉnh số liệu;\nkiểm tra, lưu và chốt lại\ntheo quy trình tịnh vàng;
+ else (Không)
+  :Từ chối / hoàn tác;\ngiữ trạng thái trước thao tác;\nthông báo lý do để kiểm tra;
+ endif
+endif
+stop
+
+@enduml

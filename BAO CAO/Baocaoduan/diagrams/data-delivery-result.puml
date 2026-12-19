@@ -1,0 +1,44 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Đơn hàng\norders" as orders {
+ id : PK
+ customer_id : FK
+ status
+}
+entity "Dòng sản phẩm\norder_items" as order_items {
+ id : PK
+ order_id : FK [NULL]
+ quantity
+}
+entity "Kết quả giao hàng\nledger_delivery_submissions" as ledger_delivery_submissions {
+ id : PK
+ order_id : FK, UQ
+ ledger_id : FK, UQ [NULL]
+ status / total_weight_g
+}
+entity "Dòng kết quả giao\ndelivery_submission_items" as delivery_submission_items {
+ submission_id : PK, FK
+ order_item_id : PK, FK, UQ
+ delivered_quantity
+}
+entity "Giao dịch khách hàng\ncustomers_ledger" as customers_ledger {
+ id : PK
+ customer_id : FK
+ gold_weight_g / labor_amount_due
+}
+orders "0..1" -- "0..*" order_items
+orders "1" -- "0..1" ledger_delivery_submissions
+ledger_delivery_submissions "1" -- "0..*" delivery_submission_items
+order_items "1" -- "0..1" delivery_submission_items
+customers_ledger "0..1" -- "0..1" ledger_delivery_submissions
+@enduml

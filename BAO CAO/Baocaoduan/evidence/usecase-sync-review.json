@@ -1,0 +1,92 @@
+{
+  "previous_list_count": 28,
+  "current_list_count": 32,
+  "missing_goals_added": [
+    "Tiếp nhận đơn hàng",
+    "Phân bổ giữ hàng cho các đơn hàng",
+    "Ghi nhận kết quả giao hàng",
+    "Ghi nhận thanh toán tiền công"
+  ],
+  "specification_mapping": [
+    {
+      "file": "chapters\\chapter3\\usecases\\order_intake.tex",
+      "previous_id": "UC05",
+      "id": "UC09",
+      "name": "Tiếp nhận đơn hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\order_reservation.tex",
+      "previous_id": "UC06",
+      "id": "UC10",
+      "name": "Phân bổ giữ hàng cho các đơn hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\production_batch.tex",
+      "previous_id": "UC11",
+      "id": "UC11",
+      "name": "Lập kế hoạch lô sản xuất"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\production_result.tex",
+      "previous_id": "UC12",
+      "id": "UC13",
+      "name": "Ghi nhận kết quả sản xuất"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\delivery_result.tex",
+      "previous_id": "UC13",
+      "id": "UC16",
+      "name": "Ghi nhận kết quả giao hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\customer_transaction.tex",
+      "previous_id": "UC14",
+      "id": "UC17",
+      "name": "Ghi nhận giao dịch khách hàng"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\customer_payment.tex",
+      "previous_id": "UC15",
+      "id": "UC19",
+      "name": "Ghi nhận thanh toán tiền công"
+    },
+    {
+      "file": "chapters\\chapter3\\usecases\\gold_balance.tex",
+      "previous_id": "UC17",
+      "id": "UC29",
+      "name": "Thực hiện tịnh vàng hằng ngày"
+    }
+  ],
+  "related_goals": {
+    "UC11": [
+      "UC12"
+    ],
+    "UC13": [
+      "UC14",
+      "UC15"
+    ],
+    "UC16": [
+      "UC17"
+    ],
+    "UC19": [
+      "UC21"
+    ],
+    "UC29": [
+      "UC30",
+      "UC31"
+    ]
+  },
+  "flows_preserved": true,
+  "actor_scope_corrected": [
+    "Quản lý sản xuất: đơn hàng, giữ hàng, giao hàng",
+    "Kế toán: thanh toán và ghi nhận kết quả giao hàng theo quyền",
+    "Quản lý hệ thống: mở lại phiên tịnh vàng; Tổng quản lý: thực hiện và chốt"
+  ],
+  "application_modified": false,
+  "validation": {
+    "all_8_specification_flows_preserved_except_excel_chapter_reference_wording": true,
+    "32_ids_names_match_diagrams_and_list": true,
+    "temporary_ids_removed": true,
+    "usecase_labels_unique_and_references_resolved": true
+  }
+}

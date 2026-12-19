@@ -1,0 +1,26 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+skinparam roundcorner 8
+
+top to bottom direction
+rectangle "Trình duyệt" {
+ component "Giao diện React / TypeScript\nDanh sách · Biểu mẫu · Báo cáo" as UI
+}
+rectangle "Ứng dụng NestJS" {
+ component "JWT / Guard / Kiểm tra dữ liệu" as G
+ component "Controller API" as C
+ component "Service nghiệp vụ\nSổ khách · Danh mục · Sản xuất · Tịnh vàng" as S
+ component "Tác vụ cập nhật\nsố dư tháng" as B
+}
+database "PostgreSQL\nGiao dịch · Chi tiết · Danh mục\nQuyền · Snapshot" as D
+UI --> G: HTTPS / JSON
+G --> C
+C --> S
+S --> D: Đọc / giao dịch ghi
+B --> D: Tổng hợp dữ liệu
+
+@enduml

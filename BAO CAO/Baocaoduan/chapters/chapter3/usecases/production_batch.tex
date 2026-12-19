@@ -1,0 +1,257 @@
+% !TeX root = ../../../main.tex
+
+\subsection{Ca sử dụng - Lập kế hoạch lô sản xuất}
+Ca sử dụng này mô tả quá trình người quản lý xác định
+sản phẩm, số lượng và quy trình thực hiện cho một lô
+sản xuất. Trong quá trình lập kế hoạch, người quản lý
+có thể phân công thợ thực hiện các công đoạn hoặc thực
+hiện phân công sau khi lô được tạo. Kế hoạch được lưu
+là cơ sở để tổ chức sản xuất và theo dõi kết quả trong
+quá trình gia công.
+
+Phân công ban đầu có thể được thực hiện ngay khi lập lô; việc bổ sung hoặc thay đổi phân công sau đó thuộc ca sử dụng UC12 -- Phân công sản xuất cho thợ.
+
+\clearpage
+{\small
+\begin{longtable}{|p{3.4cm}|p{10.1cm}|}
+    \caption{Đặc tả ca sử dụng UC11 - Lập kế hoạch lô sản xuất}
+    \label{table:uc11}\\
+    \hline
+    \textbf{ID} & UC11 \\ \hline
+    \endfirsthead
+
+    \caption[]{Đặc tả ca sử dụng UC11 - Lập kế hoạch lô sản xuất (tiếp theo)}\\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \textbf{Ca sử dụng} &
+    Lập kế hoạch lô sản xuất \\ \hline
+
+    \textbf{Tác nhân} &
+    Quản lý sản xuất hoặc người được cấp quyền lập và
+    điều chỉnh kế hoạch lô sản xuất. \\ \hline
+
+    \textbf{Mục tiêu} &
+    Xác lập kế hoạch, quy trình công đoạn và thông tin
+    phân công thợ nếu có, làm căn cứ tổ chức và theo dõi
+    quá trình sản xuất của lô. \\ \hline
+
+    \textbf{Sự kiện kích hoạt} &
+    Người dùng có nhu cầu tổ chức sản xuất một mẫu
+    sản phẩm và chọn tạo lô sản xuất mới. \\ \hline
+
+    \textbf{Tiền điều kiện} &
+    Người dùng đã đăng nhập, có quyền tạo lô và tra cứu
+    mẫu mã; mẫu sản phẩm đang hoạt động và có quy trình
+    sản xuất hiệu lực. \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng chính}} \\ \hline
+
+    \textbf{Tác nhân} & \textbf{Hệ thống} \\ \hline
+
+    1. Mở chức năng tạo lô sản xuất. &
+    Hiển thị form lập kế hoạch và danh sách mẫu sản
+    phẩm đang hoạt động. \\ \hline
+
+    2. Chọn mẫu sản phẩm cần sản xuất. &
+    Tải thông tin mẫu và quy trình đang có hiệu lực;
+    đưa danh sách công đoạn, quan hệ phụ thuộc, thời
+    lượng và đơn giá tham chiếu vào bản nháp của lô.
+    \\ \hline
+
+    3. Nhập số lượng sản phẩm, thời điểm bắt đầu,
+    hoàn thành dự kiến và ghi chú nếu có. &
+    Ghi nhận dữ liệu trên form; hiển thị trọng lượng
+    dự kiến theo trọng lượng chuẩn của mẫu và số lượng
+    sản phẩm nếu có đủ dữ liệu quy đổi. \\ \hline
+
+    4. Rà soát quy trình và điều chỉnh công đoạn cho
+    phù hợp với lô nếu cần. &
+    Hiển thị bản nháp quy trình; cho phép chỉnh thông
+    tin công đoạn, thời lượng, đơn giá và quan hệ phụ
+    thuộc. Các thay đổi chỉ áp dụng cho lô đang lập.
+    \\ \hline
+
+    5. Phân công thợ thực hiện các công đoạn nếu cần. &
+    Hiển thị danh sách thợ có thể lựa chọn và cho phép
+    người dùng phân công thợ cho các công đoạn tương ứng.
+    Ghi nhận thông tin phân công trên bản nháp của lô.
+    Người dùng có thể để trống thông tin phân công của
+    một phần hoặc toàn bộ công đoạn. \\ \hline
+
+    6. Nhấn \textit{Tạo lô sản xuất}. &
+    Kiểm tra quyền, thông tin kế hoạch, quy trình,
+    phiên bản dữ liệu nguồn và thông tin phân công
+    nếu có; sinh mã lô, lưu kế hoạch, bản sao quy trình,
+    các công đoạn, quan hệ phụ thuộc, thông tin phân
+    công và lịch sử tạo trong một giao dịch nhất quán.
+    \\ \hline
+
+    7. Xem kết quả lập kế hoạch. &
+    Thông báo tạo thành công và mở chi tiết lô ở trạng
+    thái nháp; hiển thị thông tin kế hoạch, quy trình
+    và tình trạng phân công thợ của các công đoạn.
+    Các công đoạn chưa được phân công có thể tiếp tục
+    được phân công sau. \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng thay thế}} \\ \hline
+
+    \textbf{A1. Giữ nguyên quy trình mẫu} &
+    Tại bước 4, nếu quy trình đã phù hợp, người dùng
+    không chỉnh sửa và tiếp tục bước 5. Hệ thống lưu
+    bản sao quy trình hiệu lực đã được tải, không yêu
+    cầu thiết lập lại các công đoạn. \\ \hline
+
+    \textbf{A2. Đổi mẫu sản phẩm} &
+    Khi chọn mẫu khác, nếu đã chỉnh quy trình, hệ thống
+    hỏi xác nhận bỏ chỉnh sửa. Đồng ý thì tải quy trình
+    mẫu mới và tiếp tục bước 3; không đồng ý thì giữ
+    mẫu và bản nháp hiện tại. Thông tin phân công phải
+    phù hợp với các công đoạn của quy trình được chọn.
+    \\ \hline
+
+    \textbf{A3. Khôi phục quy trình nguồn} &
+    Tại bước 4, người dùng chọn khôi phục từ mẫu.
+    Nếu đã chỉnh riêng, hệ thống hỏi xác nhận bỏ
+    chỉnh sửa. Đồng ý thì tải quy trình nguồn mới nhất;
+    hủy thì giữ bản nháp. Quy trình mẫu không bị
+    thay đổi. \\ \hline
+
+    \textbf{A4. Hủy lập kế hoạch} &
+    Trước khi lưu, người dùng chọn \textit{Hủy}.
+    Nếu có dữ liệu chưa lưu, hệ thống hỏi xác nhận
+    bỏ thay đổi. Đồng ý thì quay về danh sách lô
+    và không tạo lô mới; chọn tiếp tục nhập thì giữ
+    form cùng bản nháp để chỉnh sửa. \\ \hline
+
+    \textbf{A5. Điều chỉnh kế hoạch đã lưu} &
+    Người có quyền mở lô để sửa kế hoạch hoặc quy
+    trình riêng, bổ sung hoặc điều chỉnh thông tin
+    phân công thợ. Hệ thống kiểm tra phiên bản,
+    điều kiện sửa và lưu lịch sử. Sửa quy trình
+    tạo phiên bản mới của lô, không ghi đè quy
+    trình mẫu. Trường hợp không được sửa xử lý
+    theo E6. \\ \hline
+
+    \textbf{A6. Chưa phân công hoặc phân công một phần} &
+    Tại bước 5, người dùng có thể không phân công
+    thợ hoặc chỉ phân công cho một số công đoạn.
+    Hệ thống cho phép tiếp tục tạo lô tại bước 6
+    nếu các thông tin bắt buộc khác hợp lệ.
+    Các công đoạn chưa được phân công có thể được
+    bổ sung sau khi lô được tạo. \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng ngoại lệ}} \\ \hline
+
+    \textbf{E1. Mẫu hoặc quy trình không sử dụng được} &
+    Tại bước 2 hoặc 6, nếu mẫu ngừng hoạt động hoặc
+    chưa có quy trình hiệu lực, hệ thống thông báo
+    và không tạo lô. Người dùng chọn mẫu khác hoặc
+    hoàn thiện quy trình nguồn để tiếp tục. \\ \hline
+
+    \textbf{E2. Dữ liệu kế hoạch không hợp lệ} &
+    Khi tạo hoặc điều chỉnh, nếu số lượng không phải
+    số nguyên dương, thời gian không hợp lệ hoặc thời
+    điểm hoàn thành không sau thời điểm bắt đầu khi
+    nhập đủ hai mốc, hệ thống thông báo nội dung
+    cần sửa. Form và bản nháp được giữ để người
+    dùng chỉnh sửa, chưa lưu thay đổi. \\ \hline
+
+    \textbf{E3. Quy trình công đoạn không hợp lệ} &
+    Nếu công đoạn thiếu thông tin bắt buộc, trùng
+    định danh, tham chiếu công đoạn không tồn tại,
+    tự phụ thuộc hoặc tạo chu trình phụ thuộc,
+    hệ thống từ chối lưu và chỉ rõ lỗi. Người dùng
+    trở lại bước 4 để điều chỉnh; không lưu một
+    phần quy trình. \\ \hline
+
+    \textbf{E4. Dữ liệu đã thay đổi} &
+    Nếu dữ liệu nguồn hoặc lô đã thay đổi sau khi
+    tải, hệ thống thông báo xung đột, không ghi đè
+    theo phiên bản cũ và giữ bản nháp. Người dùng
+    đối chiếu, tải lại dữ liệu và thực hiện lưu lại.
+    \\ \hline
+
+    \textbf{E5. Lỗi lưu hoặc không đủ quyền} &
+    Hệ thống thông báo lỗi và không ghi nhận thay
+    đổi từ thao tác bị từ chối. Nếu lỗi xảy ra
+    trong quá trình lưu, toàn bộ thay đổi của lần
+    lưu được hoàn tác; form và bản nháp được giữ
+    để người dùng xem xét hoặc thử lại. \\ \hline
+
+    \textbf{E6. Điều chỉnh ảnh hưởng dữ liệu thực hiện} &
+    Tại A5, không đổi số lượng lô đã có thực thi;
+    không sửa/xóa cấu hình hoặc quan hệ phụ thuộc
+    của công đoạn đã có nghiệp vụ. Bước chưa phát
+    sinh được sửa theo quyền; sắp xếp hiển thị
+    không đổi phụ thuộc. Thời gian và ghi chú được
+    sửa theo điều kiện tương ứng. Việc điều chỉnh
+    phân công không được làm sai lệch dữ liệu
+    thực hiện đã ghi nhận. \\ \hline
+
+    \textbf{E7. Thông tin phân công không hợp lệ} &
+    Tại bước 6, nếu thợ được lựa chọn không còn
+    đủ điều kiện phân công hoặc thông tin phân công
+    không tương ứng với công đoạn của lô, hệ thống
+    thông báo nội dung cần sửa. Người dùng trở
+    lại bước 5 để điều chỉnh hoặc bỏ thông tin
+    phân công không hợp lệ trước khi tạo lô.
+    \\ \hline
+
+    \textbf{Hậu điều kiện} &
+    Tạo thành công thì lô có mã duy nhất, kế hoạch,
+    bản sao quy trình và thông tin phân công nếu có
+    được lưu nhất quán. Các công đoạn chưa được
+    phân công có thể tiếp tục được phân công sau.
+    Điều chỉnh thành công thì dữ liệu và lịch sử
+    của lô được cập nhật. Hủy hoặc lưu thất bại
+    không tạo lô dở dang, không thay đổi quy trình
+    mẫu và không làm mất dữ liệu đã lưu trước đó.
+    \\ \hline
+
+    \textbf{Quy tắc nghiệp vụ} &
+    Mỗi lô có một mẫu và số lượng nguyên dương.
+    Bản sao quy trình độc lập với các cập nhật
+    mẫu về sau, không có chu trình phụ thuộc.
+    Phân công thợ khi tạo lô là tùy chọn, không
+    phải điều kiện bắt buộc để lưu kế hoạch.
+    Thông tin phân công phải gắn với công đoạn
+    tương ứng thuộc lô sản xuất. Việc tạo lô và
+    phân công thợ chưa đồng nghĩa với việc giao
+    nguyên liệu hoặc ghi nhận sản lượng thực tế.
+    Gửi lại cùng yêu cầu không tạo lô trùng.
+    \\ \hline
+
+\end{longtable}
+}
+
+Bảng \ref{table:uc11} trình bày việc xác lập kế hoạch
+sản xuất và quy trình riêng của từng lô. Trong quá
+trình lập kế hoạch, người quản lý có thể phân công
+thợ thực hiện các công đoạn hoặc bổ sung phân công
+sau khi lô được tạo. Kế hoạch được lưu là căn cứ
+để tổ chức sản xuất và theo dõi quá trình thực hiện
+theo các công đoạn đã xác định.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-production.png}
+\caption{Biểu đồ hoạt động ca sử dụng Lập kế hoạch lô sản xuất.}\label{fig:review-activity-production}
+\end{figure}
+
+Hình \ref{fig:review-activity-production} mô tả người dùng rà soát quy trình riêng và có thể phân công thợ ngay hoặc để trống. Khi hủy, hệ thống hỏi bỏ thay đổi; khi lưu lỗi hoặc nguồn thay đổi, bản nháp được giữ để đối chiếu.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-production.png}
+\caption{Biểu đồ tuần tự ca sử dụng Lập kế hoạch lô sản xuất.}\label{fig:review-sequence-production}
+\end{figure}
+
+Hình \ref{fig:review-sequence-production} mô tả kế hoạch, quy trình, phiên bản và phân công tùy chọn được kiểm tra và lưu nhất quán. Khi điều chỉnh lô cũ, hệ thống kiểm tra giới hạn sửa theo dữ liệu thực hiện đã phát sinh.
+
+\clearpage

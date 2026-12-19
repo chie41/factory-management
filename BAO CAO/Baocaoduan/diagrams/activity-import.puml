@@ -1,0 +1,34 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+
+start
+:Chọn tệp Excel và phạm vi nhập;
+:Đọc tệp và phân tích dữ liệu;
+if (Đọc được tệp?) then (Có)
+ repeat
+  :Hiển thị kết quả xem trước\nvà các cảnh báo;
+  :Đối chiếu khách, dòng hàng\nvà các nhóm giao dịch;
+  :Chỉnh dữ liệu hoặc bỏ chọn\nnhóm chưa đủ căn cứ;
+ repeat while (Cần phân tích lại?) is (Có) not (Không)
+ :Chọn nhóm và xác nhận nhập;
+ :Kiểm tra lại dữ liệu và nguồn đã nhập;
+ if (Đủ điều kiện?) then (Có)
+  :Ghi giao dịch và dấu vết nguồn\ntrong giao dịch cơ sở dữ liệu;
+  if (Lưu thành công?) then (Có)
+   :Thông báo kết quả và cập nhật sổ;
+  else (Không)
+   :Hoàn tác; thông báo lỗi;\ngiữ kết quả xem trước để xử lý lại;
+  endif
+ else (Không)
+  :Thông báo nhóm cần xử lý;\ngiữ kết quả xem trước;
+ endif
+else (Không)
+ :Thông báo lỗi để kiểm tra\nvà chọn lại tệp;
+endif
+stop
+
+@enduml

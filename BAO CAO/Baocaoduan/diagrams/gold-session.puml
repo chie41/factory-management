@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+skinparam roundcorner 8
+
+rectangle "Dữ liệu giao việc\nvà kết quả sản xuất" as Production
+rectangle "Giao dịch khách hàng\nliên quan đến vàng" as Ledger
+rectangle "Lựa chọn nguồn\nvà lưu bản chụp" as Snapshot
+rectangle "Phiên tịnh vàng\nThông tin cân · Bao / nhãn\nGiá trị nhập bổ sung" as Session
+rectangle "Tổng hợp và đối chiếu\ntrong phạm vi phiên" as Totals
+Production --> Snapshot
+Ledger --> Snapshot
+Snapshot --> Session
+Session --> Totals
+note bottom of Totals
+ Phần đã xây dựng cần tiếp tục
+ đối soát với số liệu thực tế.
+end note
+
+@enduml
