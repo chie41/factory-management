@@ -1,0 +1,1032 @@
+% !TeX root = ../../../main.tex
+\subsection{Các bảng chi tiết}
+Các bảng dưới đây mô tả cấu trúc dữ liệu của các nghiệp vụ trọng tâm. Mỗi bảng trình bày thuộc tính, kiểu dữ liệu, khả năng để trống, khóa và ý nghĩa sử dụng. Các ràng buộc liên quan nhiều dòng hoặc nhiều bảng được giải thích bên dưới để làm rõ điều kiện cập nhật dữ liệu.
+
+Cột \textit{NULL} cho biết có được phép để trống hay không. Cột \textit{Khóa} chỉ ghi những ràng buộc chứa thuộc tính đó; PK ghép hoặc FK ghép có nghĩa phải đọc cùng các trường được liệt kê trong phần liên kết dưới bảng. Các chỉ mục duy nhất có điều kiện được giải thích riêng, không bị quy thành ràng buộc duy nhất vô điều kiện trên mọi bản ghi.
+
+\clearpage
+\subsubsection*{Hồ sơ nhân viên -- \path{employees}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{employees}}\label{tab:live-employees}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{employees} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{deleted_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm xóa mềm; để trống khi chưa xóa. \\ \hline
+\path{employee_code} & \path{VARCHAR(50)} & Không & UQ & Mã nhân viên duy nhất. \\ \hline
+\path{full_name} & \path{VARCHAR(180)} & Không & -- & Họ và tên nhân viên. \\ \hline
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{role_label} & \path{VARCHAR(120)} & Có & -- & Nhãn chức danh trong hồ sơ; không tự cấp quyền. \\ \hline
+\path{status} & \path{VARCHAR(30)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{phone} & \path{VARCHAR(30)} & Có & -- & Điện thoại liên hệ. \\ \hline
+\path{start_date} & \path{DATE} & Có & -- & Ngày bắt đầu làm việc. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(id)};\ UQ \path{(employee_code)}.\par}
+
+\clearpage
+\subsubsection*{Tài khoản truy cập -- \path{users}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{users}}\label{tab:live-users}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{users} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{deleted_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm xóa mềm; để trống khi chưa xóa. \\ \hline
+\path{employee_id} & \path{UUID} & Có & FK & Hồ sơ nhân viên hoặc thợ liên quan. \\ \hline
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{password_hash} & \path{TEXT} & Không & -- & Giá trị băm mật khẩu, không lưu mật khẩu rõ. \\ \hline
+\path{status} & \path{VARCHAR(30)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{username} & \path{VARCHAR(100)} & Không & UQ & Tên đăng nhập duy nhất. \\ \hline
+\path{employee_link_exempt} & \path{BOOLEAN} & Không & -- & Cho phép trường hợp không liên kết hồ sơ nhân viên. \\ \hline
+\path{failed_login_attempts} & \path{INTEGER} & Không & -- & Số lần đăng nhập thất bại được theo dõi. \\ \hline
+\path{password_changed_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm đổi mật khẩu gần nhất. \\ \hline
+\path{login_blocked_until} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm kết thúc tạm khóa đăng nhập. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(employee_id)} $\rightarrow$ \path{employees(id)};\ PK \path{(id)};\ UQ \path{(username)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Trạng thái chỉ nhận ACTIVE hoặc LOCKED. Khi employee\_id để trống phải có employee\_link\_exempt. Chỉ mục duy nhất có điều kiện giới hạn một tài khoản chưa xóa mềm cho mỗi nhân viên.
+
+\clearpage
+\subsubsection*{Khách hàng -- \path{customers}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{customers}}\label{tab:live-customers}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{customers} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{address} & \path{TEXT} & Có & -- & Địa chỉ liên hệ của khách. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{customer_code} & \path{VARCHAR(50)} & Không & UQ & Mã khách hàng duy nhất. \\ \hline
+\path{deleted_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm xóa mềm; để trống khi chưa xóa. \\ \hline
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{name} & \path{VARCHAR(180)} & Không & -- & Tên hiển thị của đối tượng. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{phone} & \path{VARCHAR(30)} & Có & -- & Điện thoại liên hệ. \\ \hline
+\path{status} & \path{VARCHAR(30)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(id)};\ UQ \path{(customer_code)}.\par}
+
+\clearpage
+\subsubsection*{Nhóm mẫu -- \path{design_model_groups}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{design\_model\_groups}}\label{tab:live-design-model-groups}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{design\_model\_groups} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{name} & \path{VARCHAR(180)} & Không & -- & Tên hiển thị của đối tượng. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{created_by} & \path{UUID} & Có & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Có & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{default_labor_price_per_15g} & \path{NUMERIC(20,4)} & Có & -- & Đơn giá công mặc định cho 15 gam. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)}.\par}
+
+\clearpage
+\subsubsection*{Mẫu sản phẩm -- \path{design_models}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{design\_models}}\label{tab:live-design-models}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{design\_models} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{code} & \path{VARCHAR(80)} & Không & UQ & Mã dùng để nhận diện và tra cứu. \\ \hline
+\path{name} & \path{VARCHAR(180)} & Không & -- & Tên hiển thị của đối tượng. \\ \hline
+\path{status} & \path{VARCHAR(30)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{default_labor_price_per_15g} & \path{NUMERIC(20,4)} & Có & -- & Đơn giá công mặc định cho 15 gam. \\ \hline
+\path{default_labor_currency} & \path{CHAR(3)} & Có & -- & Loại tiền của giá công mặc định. \\ \hline
+\path{image_url} & \path{TEXT} & Có & -- & Đường dẫn ảnh mô tả. \\ \hline
+\path{weight_g} & \path{NUMERIC(20,4)} & Có & -- & Trọng lượng tính bằng gam. \\ \hline
+\path{design_description} & \path{TEXT} & Có & -- & Mô tả thiết kế sản phẩm. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{created_by} & \path{UUID} & Có & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Có & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{group_id} & \path{UUID} & Có & FK & Nhóm mà đối tượng thuộc về. \\ \hline
+\path{workflow_mode} & \path{VARCHAR(10)} & Không & -- & Chọn kế thừa quy trình nhóm hoặc quy trình riêng. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(group_id)} $\rightarrow$ \path{design_model_groups(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(code)}.\par}
+
+\clearpage
+\subsubsection*{Cấu kiện -- \path{components}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{components}}\label{tab:live-components}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{components} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{code} & \path{VARCHAR(80)} & Không & UQ & Mã dùng để nhận diện và tra cứu. \\ \hline
+\path{name} & \path{VARCHAR(180)} & Không & -- & Tên hiển thị của đối tượng. \\ \hline
+\path{weight_g} & \path{NUMERIC(20,4)} & Có & -- & Trọng lượng tính bằng gam. \\ \hline
+\path{length_mm} & \path{NUMERIC(20,4)} & Có & -- & Chiều dài tính bằng milimét. \\ \hline
+\path{width_mm} & \path{NUMERIC(20,4)} & Có & -- & Chiều rộng tính bằng milimét. \\ \hline
+\path{height_mm} & \path{NUMERIC(20,4)} & Có & -- & Chiều cao tính bằng milimét. \\ \hline
+\path{attributes} & \path{JSONB} & Có & -- & Các thuộc tính bổ sung dạng JSONB. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{created_by} & \path{UUID} & Có & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Có & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{image_url} & \path{TEXT} & Có & -- & Đường dẫn ảnh mô tả. \\ \hline
+\path{description} & \path{TEXT} & Có & -- & Thông tin mô tả bổ sung. \\ \hline
+\path{status} & \path{VARCHAR(30)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(code)}.\par}
+
+\clearpage
+\subsubsection*{Đầu định mức -- \path{boms}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{boms}}\label{tab:live-boms}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{boms} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{design_model_id} & \path{UUID} & Không & FK & Mẫu sản phẩm được tham chiếu. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{created_by} & \path{UUID} & Có & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Có & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(design_model_id)} $\rightarrow$ \path{design_models(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)}.\par}
+
+\clearpage
+\subsubsection*{Chi tiết định mức -- \path{bom_items}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{bom\_items}}\label{tab:live-bom-items}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{bom\_items} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{bom_id} & \path{UUID} & Không & FK & Bản định mức chứa dòng này. \\ \hline
+\path{item_type} & \path{VARCHAR(30)} & Không & -- & Phân biệt cấu kiện và vật liệu phụ. \\ \hline
+\path{component_id} & \path{UUID} & Có & FK & Cấu kiện trong danh mục; để trống với vật liệu phụ. \\ \hline
+\path{name_snapshot} & \path{VARCHAR(180)} & Có & -- & Tên thành phần được giữ tại dòng định mức. \\ \hline
+\path{quantity} & \path{NUMERIC(20,4)} & Có & -- & Số lượng hoặc trọng lượng theo đơn vị của dòng. \\ \hline
+\path{weight_g} & \path{NUMERIC(20,4)} & Có & -- & Trọng lượng tính bằng gam. \\ \hline
+\path{unit} & \path{VARCHAR(30)} & Có & -- & Đơn vị tính của số liệu. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(bom_id)} $\rightarrow$ \path{boms(id)};\ \path{(component_id)} $\rightarrow$ \path{components(id)};\ PK \path{(id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Dòng \path{COMPONENT} phải có \path{component_id}; dòng \path{AUX_MATERIAL} phải không có cột này và có tên mô tả. Tên snapshot không được rỗng.
+
+\clearpage
+\subsubsection*{Đơn hàng -- \path{orders}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{orders}}\label{tab:live-orders}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{orders} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{order_code} & \path{VARCHAR(50)} & Không & UQ & Mã đơn hàng duy nhất. \\ \hline
+\path{customer_id} & \path{UUID} & Không & FK & Khách hàng phát sinh nghiệp vụ. \\ \hline
+\path{status} & \path{VARCHAR(40)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{labor_payment_status} & \path{VARCHAR(40)} & Không & -- & Tình trạng thanh toán tiền công của đơn. \\ \hline
+\path{delivery_error} & \path{BOOLEAN} & Không & -- & Dấu hiệu cần xử lý sai lệch liên quan giao hàng. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{deleted_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm xóa mềm; để trống khi chưa xóa. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(customer_id)} $\rightarrow$ \path{customers(id)};\ PK \path{(id)};\ UQ \path{(order_code)}.\par}
+
+\clearpage
+\subsubsection*{Dòng sản phẩm -- \path{order_items}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{order\_items}}\label{tab:live-order-items}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{order\_items} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{order_id} & \path{UUID} & Có & FK & Đơn hàng chứa dòng; loại trừ với ledger\_id. \\ \hline
+\path{item_name} & \path{VARCHAR(180)} & Không & -- & Tên sản phẩm lưu trên dòng. \\ \hline
+\path{quantity} & \path{INTEGER} & Không & -- & Số lượng hoặc trọng lượng theo đơn vị của dòng. \\ \hline
+\path{unit_weight_g} & \path{NUMERIC(20,4)} & Không & -- & Trọng lượng mỗi sản phẩm, tính bằng gam. \\ \hline
+\path{labor_price_per_15g} & \path{NUMERIC(20,4)} & Không & -- & Đơn giá công áp dụng cho 15 gam. \\ \hline
+\path{line_labor_amount} & \path{NUMERIC(20,4)} & Có & Tự tính & Tiền công của dòng do database tự tính. \\ \hline
+\path{design_model_id} & \path{UUID} & Có & FK & Mẫu sản phẩm được tham chiếu. \\ \hline
+\path{design_code_snapshot} & \path{VARCHAR(80)} & Có & -- & Mã mẫu giữ tại thời điểm ghi nhận. \\ \hline
+\path{design_image_snapshot} & \path{TEXT} & Có & -- & Thông tin ảnh mẫu giữ tại thời điểm ghi nhận. \\ \hline
+\path{ledger_id} & \path{UUID} & Có & FK & Giao dịch giao trực tiếp chứa dòng; loại trừ với order\_id. \\ \hline
+\path{superseded_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm dòng được thay thế bởi phiên bản mới. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(design_model_id)} $\rightarrow$ \path{design_models(id)};\ \path{(ledger_id)} $\rightarrow$ \path{customers_ledger(id)};\ \path{(order_id)} $\rightarrow$ \path{orders(id)};\ PK \path{(id)}; UQ \path{(id,design_model_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} CHECK yêu cầu đúng một trong hai cột \path{order_id}, \path{ledger_id} có giá trị. Số lượng và trọng lượng mỗi sản phẩm lớn hơn 0; giá công không âm. \path{line_labor_amount} là cột sinh tự động từ số lượng, trọng lượng và giá công.
+
+\clearpage
+\subsubsection*{Tồn kho thành phẩm -- \path{finished_goods_inventory}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{finished\_goods\_inventory}}\label{tab:live-finished-goods-inventory}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{finished\_goods\_inventory} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{design_model_id} & \path{UUID} & Không & PK, FK & Mẫu sản phẩm được theo dõi tồn. \\ \hline
+\path{on_hand_quantity} & \path{INTEGER} & Không & -- & Số lượng thành phẩm tồn thực tế. \\ \hline
+\path{version} & \path{INTEGER} & Không & -- & Phiên bản dữ liệu tồn kho. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(design_model_id)}; \path{design_model_id} $\rightarrow$ \path{design_models(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} Tồn thực tế không âm. Tồn khả dụng được tính từ tồn thực tế trừ tổng lượng giữ hiện hành, không lưu lặp thành một số dư độc lập. Các nghiệp vụ nhập, xuất và phân bổ cùng kiểm tra và khóa dòng tồn tương ứng.
+
+\clearpage
+\subsubsection*{Lượng giữ hàng theo dòng đơn -- \path{order_item_reservations}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{order\_item\_reservations}}\label{tab:live-order-item-reservations}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{order\_item\_reservations} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{order_item_id} & \path{UUID} & Không & FK, UQ & Dòng đơn hàng được giữ thành phẩm. \\ \hline
+\path{design_model_id} & \path{UUID} & Không & FK ghép, FK & Mẫu thành phẩm dùng để đáp ứng dòng đơn. \\ \hline
+\path{reserved_quantity} & \path{INTEGER} & Không & -- & Lượng hàng đang giữ hiện hành cho dòng đơn. \\ \hline
+\path{version} & \path{INTEGER} & Không & -- & Phiên bản phân bổ để phát hiện dữ liệu đã thay đổi. \\ \hline
+\path{updated_by} & \path{UUID} & Không & FK & Người cập nhật phân bổ gần nhất. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(id)}; UQ \path{(order_item_id)}; \path{(order_item_id,design_model_id)} $\rightarrow$ \path{order_items(id,design_model_id)}; \path{design_model_id} $\rightarrow$ \path{finished_goods_inventory(design_model_id)}; \path{updated_by} $\rightarrow$ \path{users(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} UQ \path{(id,design_model_id)} tại \path{order_items} là đích của khóa ngoại ghép. Chỉ dòng thuộc đơn hàng và có mẫu cụ thể được giữ hàng. Lượng giữ không âm, không vượt nhu cầu chưa giao; tổng lượng giữ của mỗi mẫu không vượt tồn thực tế. Lượng giữ bằng không thể hiện đã giải phóng toàn bộ; lịch sử được giữ riêng.
+
+\clearpage
+\subsubsection*{Lịch sử nhập xuất thành phẩm -- \path{inventory_movements}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{inventory\_movements}}\label{tab:live-inventory-movements}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{inventory\_movements} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{design_model_id} & \path{UUID} & Không & FK & Mẫu thành phẩm phát sinh biến động. \\ \hline
+\path{quantity_delta} & \path{INTEGER} & Không & -- & Lượng tăng dương hoặc lượng giảm âm. \\ \hline
+\path{source_type} & \path{VARCHAR(30)} & Không & -- & Nguồn: nhập thành phẩm, giao hàng hoặc điều chỉnh. \\ \hline
+\path{source_id} & \path{UUID} & Có & -- & Mã chứng từ nguồn để đối chiếu. \\ \hline
+\path{request_id} & \path{UUID} & Không & UQ & Mã định danh duy nhất của dòng biến động. \\ \hline
+\path{occurred_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm phát sinh biến động. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản thực hiện. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Nội dung hoặc lý do điều chỉnh. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(id)}; UQ \path{(request_id)}; \path{design_model_id} $\rightarrow$ \path{finished_goods_inventory(design_model_id)}; \path{created_by} $\rightarrow$ \path{users(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} Lượng biến động khác không. Ghi lịch sử và cập nhật tồn trong cùng giao dịch; số tồn sau cập nhật không được thấp hơn lượng đang giữ còn hiệu lực. Khi xuất hàng phải giải phóng phần giữ được sử dụng trong cùng giao dịch.
+
+\clearpage
+\subsubsection*{Lịch sử điều chỉnh giữ hàng -- \path{reservation_events}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{reservation\_events}}\label{tab:live-reservation-events}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{reservation\_events} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{reservation_id} & \path{UUID} & Không & FK & Bản ghi giữ hàng được điều chỉnh. \\ \hline
+\path{request_id} & \path{UUID} & Không & -- & Mã phương án phân bổ; dùng chung cho các dòng cùng lần lưu. \\ \hline
+\path{quantity_before} & \path{INTEGER} & Không & -- & Lượng giữ trước khi thay đổi. \\ \hline
+\path{quantity_after} & \path{INTEGER} & Không & -- & Lượng giữ sau khi thay đổi. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản thực hiện. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{reason} & \path{TEXT} & Có & -- & Lý do hoặc nguồn điều chỉnh. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(id)}; UQ \path{(request_id,reservation_id)}; \path{reservation_id} $\rightarrow$ \path{order_item_reservations(id)}; \path{created_by} $\rightarrow$ \path{users(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} Lượng trước và sau không âm, khác nhau. Mã yêu cầu và bản ghi giữ hàng là duy nhất theo cặp, tránh ghi lặp khi gửi lại cùng phương án. Các dòng của một phương án được lưu toàn bộ hoặc không lưu dòng nào.
+
+\clearpage
+\subsubsection*{Giao dịch khách hàng -- \path{customers_ledger}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{customers\_ledger}}\label{tab:live-customers-ledger}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{customers\_ledger} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{business_date} & \path{DATE} & Không & -- & Ngày nghiệp vụ dùng để lập sổ và tổng hợp. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{customer_id} & \path{UUID} & Không & FK & Khách hàng phát sinh nghiệp vụ. \\ \hline
+\path{description} & \path{VARCHAR(255)} & Có & -- & Thông tin mô tả bổ sung. \\ \hline
+\path{gold_weight_g} & \path{NUMERIC(20,4)} & Không & -- & Lượng vàng ghi nhận trong sổ, tính bằng gam. \\ \hline
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{labor_amount_due} & \path{NUMERIC(20,4)} & Không & -- & Tiền công phải thu của giao dịch. \\ \hline
+\path{labor_amount_paid} & \path{NUMERIC(20,4)} & Không & -- & Tiền công đã thu theo dữ liệu tổng hợp giao dịch. \\ \hline
+\path{labor_currency} & \path{CHAR(3)} & Có & -- & Đơn vị tiền theo dõi tiền công. \\ \hline
+\path{labor_payment_status} & \path{VARCHAR(30)} & Không & -- & Tình trạng trả tiền công. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{occurred_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm phát sinh thực tế. \\ \hline
+\path{reference_id} & \path{UUID} & Có & -- & Định danh nguồn, đọc cùng reference\_type; không phải FK trực tiếp. \\ \hline
+\path{reference_type} & \path{VARCHAR(50)} & Có & -- & Loại nghiệp vụ hoặc chứng từ nguồn. \\ \hline
+\path{reversed_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm đảo hoặc hủy hiệu lực giao dịch. \\ \hline
+\path{reversed_by} & \path{UUID} & Có & FK & Tài khoản thực hiện đảo giao dịch. \\ \hline
+\path{transaction_type} & \path{VARCHAR(50)} & Không & -- & Loại phát sinh vàng hoặc tiền công. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{updated_by} & \path{UUID} & Có & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{actual_weight_g} & \path{NUMERIC(20,4)} & Có & -- & Trọng lượng thực của vàng thu hồi. \\ \hline
+\path{purity_percent} & \path{NUMERIC(7,4)} & Có & -- & Hàm lượng phần trăm của vàng thu hồi. \\ \hline
+\path{recovered_exact_gold_g} & \path{NUMERIC(30,10)} & Có & -- & Giá trị quy đổi chính xác trước làm tròn. \\ \hline
+\path{created_by} & \path{UUID} & Có & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{request_id} & \path{UUID} & Có & -- & Mã yêu cầu để nhận diện thao tác gửi lại. \\ \hline
+\path{approval_status} & \path{VARCHAR(30)} & Không & -- & Trạng thái xác nhận của giao dịch. \\ \hline
+\path{approved_by} & \path{UUID} & Có & FK & Tài khoản phê duyệt. \\ \hline
+\path{approved_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm phê duyệt. \\ \hline
+\path{transaction_employee_id} & \path{UUID} & Có & FK & Nhân viên thực hiện nghiệp vụ; khác tài khoản nhập. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(approved_by)} $\rightarrow$ \path{users(id)};\ \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(customer_id)} $\rightarrow$ \path{customers(id)};\ \path{(reversed_by)} $\rightarrow$ \path{users(id)};\ \path{(transaction_employee_id)} $\rightarrow$ \path{employees(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)}.\par}
+
+\clearpage
+\subsubsection*{Kết quả giao hàng -- \path{ledger_delivery_submissions}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{ledger\_delivery\_submissions}}\label{tab:live-ledger-delivery-submissions}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{ledger\_delivery\_submissions} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{order_id} & \path{UUID} & Không & FK, UQ & Đơn hàng được ghi nhận kết quả. \\ \hline
+\path{ledger_id} & \path{UUID} & Có & FK, UQ & Giao dịch được tạo sau khi xác nhận. \\ \hline
+\path{status} & \path{VARCHAR(20)} & Không & -- & DRAFT: chưa xác nhận; CONFIRMED: đã xác nhận. \\ \hline
+\path{total_weight_g} & \path{NUMERIC(20,4)} & Không & -- & Tổng trọng lượng hàng giao thực tế, tính bằng gam. \\ \hline
+\path{original_labor_baht} & \path{NUMERIC(20,4)} & Không & -- & Tiền công trước giảm giá theo kết quả giao. \\ \hline
+\path{discount_type} & \path{VARCHAR(20)} & Không & -- & Cách giảm: NONE, PERCENT hoặc AMOUNT. \\ \hline
+\path{discount_value} & \path{NUMERIC(20,4)} & Không & -- & Giá trị giảm theo cách đã chọn. \\ \hline
+\path{discount_baht} & \path{NUMERIC(20,4)} & Không & -- & Tiền giảm quy ra baht. \\ \hline
+\path{net_labor_baht} & \path{NUMERIC(20,4)} & Không & -- & Tiền công sau giảm giá. \\ \hline
+\path{actual_received_amount} & \path{NUMERIC(20,4)} & Có & -- & Số tiền khai báo đã nhận; không tự làm giảm công nợ. \\ \hline
+\path{received_currency} & \path{CHAR(3)} & Có & -- & Nguyên tệ của số tiền khai báo. \\ \hline
+\path{declared_by} & \path{UUID} & Không & FK & Người khai báo kết quả.  \\ \hline
+\path{declared_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm khai báo đầu tiên. \\ \hline
+\path{confirmed_by} & \path{UUID} & Có & FK & Người xác nhận kết quả cuối cùng. \\ \hline
+\path{confirmed_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm xác nhận và khóa phiếu. \\ \hline
+\path{request_id} & \path{UUID} & Có & UQ & Mã yêu cầu xác nhận để chống ghi sổ trùng. \\ \hline
+\path{version} & \path{INTEGER} & Không & -- & Phiên bản kiểm tra cập nhật đồng thời. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{review_note} & \path{TEXT} & Có & -- & Ghi chú đối chiếu kết quả. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(id)}; UQ \path{(order_id)}, \path{(ledger_id)}, \path{(request_id)}; \path{order_id} $\rightarrow$ \path{orders(id)}; \path{ledger_id} $\rightarrow$ \path{customers_ledger(id)}; \path{declared_by}, \path{confirmed_by} $\rightarrow$ \path{users(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} Trọng lượng và tiền công không âm; tiền giảm không vượt tiền công gốc. DRAFT chưa có giao dịch và thông tin xác nhận; CONFIRMED phải có đầy đủ các thông tin này. Chỉ phiếu chưa xác nhận được chỉnh sửa. Tiền khai báo đã nhận được đối chiếu qua nghiệp vụ thanh toán, không tự tạo thêm khoản thu trùng.
+
+\clearpage
+\subsubsection*{Dòng kết quả giao hàng -- \path{delivery_submission_items}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{delivery\_submission\_items}}\label{tab:live-delivery-submission-items}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{delivery\_submission\_items} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{submission_id} & \path{UUID} & Không & PK ghép, FK & Phiếu kết quả giao hàng.  \\ \hline
+\path{order_item_id} & \path{UUID} & Không & PK ghép, FK, UQ & Dòng sản phẩm thuộc đơn của phiếu. \\ \hline
+\path{delivered_quantity} & \path{INTEGER} & Không & -- & Số lượng giao thực tế của dòng sản phẩm. \\ \hline
+\path{unit_weight_g} & \path{NUMERIC(20,4)} & Không & -- & Trọng lượng một sản phẩm làm căn cứ đối chiếu. \\ \hline
+\path{labor_price_per_15g} & \path{NUMERIC(20,4)} & Không & -- & Đơn giá công sử dụng cho dòng giao. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú về kết quả giao. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(submission_id,order_item_id)}; UQ \path{(order_item_id)}; \path{submission_id} $\rightarrow$ \path{ledger_delivery_submissions(id)}; \path{order_item_id} $\rightarrow$ \path{order_items(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} Số lượng giao không âm, không vượt số lượng đặt; trọng lượng đơn vị dương và giá công không âm. Dòng đơn phải thuộc đúng đơn hàng của phiếu. Phiếu xác nhận phải có ít nhất một dòng giao với số lượng dương; dòng kết quả bị khóa cùng phiếu.
+
+\clearpage
+\subsubsection*{Thanh toán tiền công -- \path{ledger_payments}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{ledger\_payments}}\label{tab:live-ledger-payments}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{ledger\_payments} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{customer_id} & \path{UUID} & Không & FK & Khách hàng thanh toán khoản thu này. \\ \hline
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{request_id} & \path{UUID} & Không & UQ & Mã yêu cầu để nhận diện thao tác gửi lại. \\ \hline
+\path{source} & \path{VARCHAR(20)} & Không & -- & Nguồn ghi nhận: giao hàng, sổ khách hoặc thu chi. \\ \hline
+\path{amount} & \path{NUMERIC(20,4)} & Không & -- & Số tiền ghi nhận theo nguyên tệ. \\ \hline
+\path{currency} & \path{CHAR(3)} & Không & -- & Loại tiền của khoản ghi nhận. \\ \hline
+\path{confirmed_fx_per_baht} & \path{NUMERIC(20,4)} & Có & -- & Tỷ giá nguyên tệ trên một baht được xác nhận. \\ \hline
+\path{paid_baht} & \path{NUMERIC(20,4)} & Có & -- & Số tiền thanh toán sau quy đổi sang baht. \\ \hline
+\path{status} & \path{VARCHAR(20)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{business_date} & \path{DATE} & Không & -- & Ngày nghiệp vụ dùng để lập sổ và tổng hợp. \\ \hline
+\path{occurred_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm phát sinh thực tế. \\ \hline
+\path{collected_by} & \path{UUID} & Không & FK & Tài khoản ghi nhận thu tiền. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{approved_by} & \path{UUID} & Có & FK & Tài khoản phê duyệt. \\ \hline
+\path{approved_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm phê duyệt. \\ \hline
+\path{collected_employee_id} & \path{UUID} & Có & FK & Nhân viên thu tiền thực tế. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(approved_by)} $\rightarrow$ \path{users(id)};\ \path{(collected_by)} $\rightarrow$ \path{users(id)};\ \path{(collected_employee_id)} $\rightarrow$ \path{employees(id)};\ \path{(customer_id)} $\rightarrow$ \path{customers(id)};\ PK \path{(id)};\ UQ \path{(request_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Trạng thái gồm PENDING, APPROVED và VOID. Khi APPROVED phải có tỷ giá, giá trị quy đổi dương cùng người và thời điểm phê duyệt. Mã yêu cầu là duy nhất.
+
+\noindent Tổng các dòng phân bổ phải bằng \path{paid_baht} và cùng thuộc khách hàng của khoản thu.
+
+\clearpage
+\subsubsection*{Phân bổ khoản thanh toán -- \path{ledger_payment_allocations}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{ledger\_payment\_allocations}}\label{tab:live-ledger-payment-allocations}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{ledger\_payment\_allocations} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{payment_id} & \path{UUID} & Không & PK ghép, FK & Khoản thu được phân bổ. \\ \hline
+\path{ledger_id} & \path{UUID} & Không & PK ghép, FK & Giao dịch được thanh toán. \\ \hline
+\path{allocated_baht} & \path{NUMERIC(20,4)} & Không & -- & Số tiền phân bổ cho giao dịch, tính bằng baht. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} PK \path{(payment_id,ledger_id)}; \path{payment_id} $\rightarrow$ \path{ledger_payments(id)}; \path{ledger_id} $\rightarrow$ \path{customers_ledger(id)}.\par}
+
+\noindent\textit{Ràng buộc nghiệp vụ:} Số tiền phân bổ dương; cùng khách hàng với khoản thu và không vượt công nợ hợp lệ. Tổng phân bổ bằng giá trị quy đổi của khoản thu khi xác nhận. Khoản chờ duyệt chưa được trừ vào công nợ chính thức; khi duyệt phải kiểm tra lại số dư để tránh hai khoản thu cùng thanh toán vượt công nợ.
+
+\clearpage
+\subsubsection*{Bút toán thu chi -- \path{cash_transactions}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{cash\_transactions}}\label{tab:live-cash-transactions}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{cash\_transactions} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{direction} & \path{VARCHAR(3)} & Không & -- & Chiều thu IN hoặc chi OUT. \\ \hline
+\path{category_id} & \path{UUID} & Không & FK & Loại khoản thu hoặc chi. \\ \hline
+\path{amount} & \path{NUMERIC(20,4)} & Không & -- & Số tiền ghi nhận theo nguyên tệ. \\ \hline
+\path{currency} & \path{CHAR(3)} & Không & -- & Loại tiền của khoản ghi nhận. \\ \hline
+\path{customer_id} & \path{UUID} & Không & FK & Khách hàng phát sinh nghiệp vụ. \\ \hline
+\path{employee_id} & \path{UUID} & Có & FK & Hồ sơ nhân viên hoặc thợ liên quan. \\ \hline
+\path{business_date} & \path{DATE} & Không & -- & Ngày nghiệp vụ dùng để lập sổ và tổng hợp. \\ \hline
+\path{occurred_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm phát sinh thực tế. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{payment_id} & \path{UUID} & Có & FK, UQ & Khoản thu tiền công được liên kết duy nhất. \\ \hline
+\path{refund_id} & \path{UUID} & Có & FK, UQ & Khoản hoàn tiền được liên kết duy nhất. \\ \hline
+\path{reference_type} & \path{VARCHAR(50)} & Không & -- & Loại nghiệp vụ hoặc chứng từ nguồn. \\ \hline
+\path{reference_id} & \path{UUID} & Không & -- & Định danh nguồn, đọc cùng reference\_type; không phải FK trực tiếp. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(category_id)} $\rightarrow$ \path{cash_categories(id)};\ \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(customer_id)} $\rightarrow$ \path{customers(id)};\ \path{(employee_id)} $\rightarrow$ \path{employees(id)};\ \path{(payment_id)} $\rightarrow$ \path{ledger_payments(id)};\ \path{(refund_id)} $\rightarrow$ \path{ledger_refunds(id)};\ PK \path{(id)};\ UQ \path{(payment_id)};\ UQ \path{(refund_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Chiều IN phải liên kết khoản thanh toán và không có hoàn tiền; chiều OUT phải liên kết hoàn tiền và không có khoản thanh toán. Số tiền dương, loại tiền thuộc THB, LAK hoặc VND.
+
+\clearpage
+\subsubsection*{Phiên bản quy trình nguồn -- \path{production_workflow_revisions}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{production\_workflow\_revisions}}\label{tab:live-production-workflow-revisions}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{production\_workflow\_revisions} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{group_id} & \path{UUID} & Có & FK, UQ ghép & Nhóm mẫu sở hữu quy trình; loại trừ với model\_id. \\ \hline
+\path{model_id} & \path{UUID} & Có & FK, UQ ghép & Mẫu sở hữu quy trình riêng; loại trừ với group\_id. \\ \hline
+\path{revision} & \path{INTEGER} & Không & UQ ghép & Số phiên bản dữ liệu hoặc quy trình. \\ \hline
+\path{definition} & \path{JSONB} & Không & -- & Nội dung cấu hình quy trình lưu bằng JSONB. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(group_id)} $\rightarrow$ \path{design_model_groups(id)};\ \path{(model_id)} $\rightarrow$ \path{design_models(id)};\ PK \path{(id)};\ UQ \path{(group_id,revision)};\ UQ \path{(model_id,revision)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Đúng một trong hai cột \path{group_id}, \path{model_id} có giá trị. Nội dung \path{definition} là đối tượng JSON; số phiên bản lớn hơn 0.
+
+\clearpage
+\subsubsection*{Lô sản xuất -- \path{production_batches}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{production\_batches}}\label{tab:live-production-batches}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{production\_batches} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{code} & \path{VARCHAR(50)} & Không & UQ & Mã dùng để nhận diện và tra cứu. \\ \hline
+\path{design_model_id} & \path{UUID} & Không & FK & Mẫu sản phẩm được tham chiếu. \\ \hline
+\path{model_code_snapshot} & \path{VARCHAR(80)} & Không & -- & Mã mẫu được chụp khi tạo lô. \\ \hline
+\path{model_name_snapshot} & \path{VARCHAR(180)} & Không & -- & Tên mẫu được chụp khi tạo lô. \\ \hline
+\path{planned_quantity} & \path{INTEGER} & Không & -- & Số lượng sản phẩm theo kế hoạch. \\ \hline
+\path{product_unit} & \path{VARCHAR(30)} & Không & -- & Đơn vị sản phẩm của lô. \\ \hline
+\path{status} & \path{VARCHAR(40)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{planned_start} & \path{DATE} & Có & -- & Ngày bắt đầu dự kiến. \\ \hline
+\path{planned_end} & \path{DATE} & Có & -- & Ngày kết thúc dự kiến. \\ \hline
+\path{actual_start} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm bắt đầu thực hiện. \\ \hline
+\path{actual_end} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm hoàn tất thực hiện. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{source_revision_id} & \path{UUID} & Không & FK & Phiên bản quy trình nguồn đã chọn. \\ \hline
+\path{source_metadata} & \path{JSONB} & Không & -- & Thông tin xuất xứ quy trình tại lúc tạo lô. \\ \hline
+\path{revision} & \path{INTEGER} & Không & -- & Số phiên bản dữ liệu hoặc quy trình. \\ \hline
+\path{request_id} & \path{UUID} & Không & UQ & Mã yêu cầu để nhận diện thao tác gửi lại. \\ \hline
+\path{intent_hash} & \path{TEXT} & Không & -- & Dấu nhận diện nội dung yêu cầu chống xử lý lặp. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Không & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{standard_weight_per_unit_g} & \path{NUMERIC(20,4)} & Có & -- & Trọng lượng chuẩn mỗi sản phẩm được giữ theo lô. \\ \hline
+\path{planned_start_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm bắt đầu dự kiến có giờ. \\ \hline
+\path{planned_end_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm kết thúc dự kiến có giờ. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(design_model_id)} $\rightarrow$ \path{design_models(id)};\ \path{(source_revision_id)} $\rightarrow$ \path{production_workflow_revisions(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(code)};\ UQ \path{(request_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Số lượng kế hoạch và phiên bản lớn hơn 0. Khi có đủ thời điểm bắt đầu và kết thúc dự kiến, thời điểm kết thúc phải sau bắt đầu. Mã lô và mã yêu cầu là duy nhất.
+
+\clearpage
+\subsubsection*{Bản chụp quy trình lô -- \path{batch_workflow_snapshots}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_workflow\_snapshots}}\label{tab:live-batch-workflow-snapshots}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_workflow\_snapshots} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{batch_id} & \path{UUID} & Không & FK, UQ ghép & Lô sản xuất chứa công việc hoặc dữ liệu. \\ \hline
+\path{revision} & \path{INTEGER} & Không & UQ ghép & Số phiên bản dữ liệu hoặc quy trình. \\ \hline
+\path{definition} & \path{JSONB} & Không & -- & Nội dung cấu hình quy trình lưu bằng JSONB. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(batch_id)} $\rightarrow$ \path{production_batches(id)};\ \path{(created_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(batch_id,revision)}.\par}
+
+\clearpage
+\subsubsection*{Công đoạn trong lô -- \path{batch_steps}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_steps}}\label{tab:live-batch-steps}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_steps} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{batch_id} & \path{UUID} & Không & PK ghép, FK & Lô sản xuất chứa công việc hoặc dữ liệu. \\ \hline
+\path{step_id} & \path{VARCHAR(80)} & Không & PK ghép & Mã công đoạn trong phạm vi lô; đọc cùng batch\_id. \\ \hline
+\path{display_order} & \path{INTEGER} & Không & -- & Thứ tự hiển thị công đoạn trong lô. \\ \hline
+\path{name} & \path{VARCHAR(180)} & Không & -- & Tên hiển thị của đối tượng. \\ \hline
+\path{description} & \path{TEXT} & Không & -- & Thông tin mô tả bổ sung. \\ \hline
+\path{labor_rate_per_15g} & \path{NUMERIC(20,4)} & Có & -- & Giá công tham chiếu của công đoạn cho 15 gam. \\ \hline
+\path{requires_employee_confirmation} & \path{BOOLEAN} & Không & -- & Đánh dấu yêu cầu xác nhận của nhân viên. \\ \hline
+\path{execution_started_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm bắt đầu công đoạn. \\ \hline
+\path{execution_status} & \path{VARCHAR(20)} & Không & -- & Trạng thái thực hiện công đoạn. \\ \hline
+\path{completed_quantity} & \path{INTEGER} & Không & -- & Số lượng hoàn thành đã tổng hợp. \\ \hline
+\path{execution_finished_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm kết thúc công đoạn. \\ \hline
+\path{execution_locked_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm khóa dữ liệu thực hiện. \\ \hline
+\path{estimated_duration_minutes} & \path{INTEGER} & Có & -- & Thời lượng dự kiến theo phút. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(batch_id)} $\rightarrow$ \path{production_batches(id)};\ PK \path{(batch_id,step_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Khóa chính gồm cả mã lô và mã công đoạn. Sản lượng hoàn thành, thứ tự hiển thị và thời lượng dự kiến không âm.
+
+\clearpage
+\subsubsection*{Phụ thuộc công đoạn -- \path{batch_step_dependencies}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_step\_dependencies}}\label{tab:live-batch-step-dependencies}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_step\_dependencies} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{batch_id} & \path{UUID} & Không & PK ghép, FK ghép & Lô sản xuất chứa công việc hoặc dữ liệu. \\ \hline
+\path{step_id} & \path{VARCHAR(80)} & Không & PK ghép, FK ghép & Mã công đoạn trong phạm vi lô; đọc cùng batch\_id. \\ \hline
+\path{depends_on_id} & \path{VARCHAR(80)} & Không & PK ghép, FK ghép & Mã công đoạn phải thực hiện trước trong cùng lô. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(batch_id,depends_on_id)} $\rightarrow$ \path{batch_steps(batch_id,step_id)};\ \path{(batch_id,step_id)} $\rightarrow$ \path{batch_steps(batch_id,step_id)};\ PK \path{(batch_id,step_id,depends_on_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Hai khóa ngoại cùng trỏ đến công đoạn trong lô. CHECK không cho công đoạn phụ thuộc chính nó; kiểm tra chu trình cần được xử lý trong nghiệp vụ.
+
+\clearpage
+\subsubsection*{Phân công thợ -- \path{batch_assignments}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_assignments}}\label{tab:live-batch-assignments}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_assignments} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{batch_id} & \path{UUID} & Không & FK ghép, UQ ghép & Lô sản xuất chứa công việc hoặc dữ liệu. \\ \hline
+\path{step_id} & \path{VARCHAR(80)} & Không & FK ghép, UQ ghép & Mã công đoạn trong phạm vi lô; đọc cùng batch\_id. \\ \hline
+\path{employee_id} & \path{UUID} & Không & FK, UQ ghép & Hồ sơ nhân viên hoặc thợ liên quan. \\ \hline
+\path{planned_quantity} & \path{INTEGER} & Có & -- & Số lượng giao cho thợ; database cho phép bằng không. \\ \hline
+\path{assigned_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm ghi nhận phân công. \\ \hline
+\path{status} & \path{VARCHAR(20)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Không & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\path{applied_labor_rate_per_15g} & \path{NUMERIC(20,4)} & Có & -- & Đơn giá công được áp dụng cho phân công. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(batch_id,step_id)} $\rightarrow$ \path{batch_steps(batch_id,step_id)};\ \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(employee_id)} $\rightarrow$ \path{employees(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(batch_id,step_id,employee_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Số lượng kế hoạch được phép để trống; khi có giá trị phải không âm. Cặp lô--công đoạn--thợ là duy nhất.
+
+\clearpage
+\subsubsection*{Lần ghi sản lượng -- \path{batch_outputs}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_outputs}}\label{tab:live-batch-outputs}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_outputs} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{batch_id} & \path{UUID} & Không & FK ghép, UQ ghép & Lô sản xuất chứa công việc hoặc dữ liệu. \\ \hline
+\path{step_id} & \path{VARCHAR(80)} & Không & FK ghép, UQ ghép & Mã công đoạn trong phạm vi lô; đọc cùng batch\_id. \\ \hline
+\path{work_reference} & \path{VARCHAR(160)} & Không & UQ ghép & Mã tham chiếu lần ghi sản lượng trong công đoạn. \\ \hline
+\path{quantity} & \path{INTEGER} & Không & -- & Số lượng hoặc trọng lượng theo đơn vị của dòng. \\ \hline
+\path{occurred_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm phát sinh thực tế. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(batch_id,step_id)} $\rightarrow$ \path{batch_steps(batch_id,step_id)};\ \path{(created_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(batch_id,step_id,work_reference)}.\par}
+
+\clearpage
+\subsubsection*{Sản lượng theo phân công -- \path{batch_output_contributions}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_output\_contributions}}\label{tab:live-batch-output-contributions}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_output\_contributions} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{output_id} & \path{UUID} & Không & PK ghép, FK & Lần ghi nhận sản lượng được tham chiếu. \\ \hline
+\path{assignment_id} & \path{UUID} & Không & PK ghép, FK & Phân công thực hiện được tham chiếu. \\ \hline
+\path{quantity} & \path{INTEGER} & Không & -- & Số lượng hoặc trọng lượng theo đơn vị của dòng. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(assignment_id)} $\rightarrow$ \path{batch_assignments(id)};\ \path{(output_id)} $\rightarrow$ \path{batch_outputs(id)};\ PK \path{(output_id,assignment_id)}.\par}
+
+\clearpage
+\subsubsection*{Giao nhận nguyên liệu -- \path{batch_material_movements}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_material\_movements}}\label{tab:live-batch-material-movements}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_material\_movements} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{batch_id} & \path{UUID} & Không & FK ghép & Lô sản xuất chứa công việc hoặc dữ liệu. \\ \hline
+\path{step_id} & \path{VARCHAR(80)} & Không & FK ghép & Mã công đoạn trong phạm vi lô; đọc cùng batch\_id. \\ \hline
+\path{employee_id} & \path{UUID} & Không & FK & Hồ sơ nhân viên hoặc thợ liên quan. \\ \hline
+\path{material_type} & \path{VARCHAR(20)} & Không & -- & Loại nguyên liệu: vàng, bạc, đá hoặc loại khác. \\ \hline
+\path{material_name} & \path{VARCHAR(120)} & Không & -- & Tên nguyên liệu của dòng phát sinh. \\ \hline
+\path{unit} & \path{VARCHAR(10)} & Không & -- & Đơn vị tính của số liệu. \\ \hline
+\path{quantity} & \path{NUMERIC(20,4)} & Không & -- & Số lượng hoặc trọng lượng theo đơn vị của dòng. \\ \hline
+\path{kind} & \path{VARCHAR(30)} & Không & -- & Loại giao, nhận, hoàn trả hoặc chuyển giao. \\ \hline
+\path{effect} & \path{INTEGER} & Không & -- & Hệ số tác động, bằng 1 hoặc -1. \\ \hline
+\path{group_id} & \path{UUID} & Không & -- & Mã nhóm các dòng luân chuyển liên quan; không phải nhóm tài khoản. \\ \hline
+\path{reverses_id} & \path{UUID} & Có & FK, UQ & Dòng gốc được đảo; mỗi dòng chỉ được đảo một lần. \\ \hline
+\path{occurred_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm phát sinh thực tế. \\ \hline
+\path{note} & \path{TEXT} & Có & -- & Ghi chú nghiệp vụ. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{confirmed_by} & \path{UUID} & Có & FK & Tài khoản xác nhận phát sinh. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(batch_id,step_id)} $\rightarrow$ \path{batch_steps(batch_id,step_id)};\ \path{(confirmed_by)} $\rightarrow$ \path{users(id)};\ \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(employee_id)} $\rightarrow$ \path{employees(id)};\ \path{(reverses_id)} $\rightarrow$ \path{batch_material_movements(id)};\ PK \path{(id)};\ UQ \path{(reverses_id)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Số lượng dương; tác động bằng 1 hoặc -1. Vàng và bạc dùng đơn vị gam. Khóa ngoại đảo dòng không cho cùng một dòng gốc bị đảo nhiều lần.
+
+\clearpage
+\subsubsection*{Đối soát công việc -- \path{batch_worker_reconciliations}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{batch\_worker\_reconciliations}}\label{tab:live-batch-worker-reconciliations}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{batch\_worker\_reconciliations} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{assignment_id} & \path{UUID} & Không & PK, FK & Phân công thực hiện được tham chiếu. \\ \hline
+\path{status} & \path{VARCHAR(20)} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{issued_gold_g} & \path{NUMERIC(24,4)} & Có & -- & Tổng lượng vàng đã giao khi đối soát. \\ \hline
+\path{received_gold_g} & \path{NUMERIC(24,4)} & Có & -- & Tổng lượng vàng nhận lại khi đối soát. \\ \hline
+\path{difference_gold_g} & \path{NUMERIC(24,4)} & Có & -- & Chênh lệch vàng được xác định khi đối soát. \\ \hline
+\path{closed_by} & \path{UUID} & Có & FK & Tài khoản chốt hoặc đóng nghiệp vụ. \\ \hline
+\path{closed_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm chốt hoặc đóng. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(assignment_id)} $\rightarrow$ \path{batch_assignments(id)};\ \path{(closed_by)} $\rightarrow$ \path{users(id)};\ PK \path{(assignment_id)}.\par}
+
+\clearpage
+\subsubsection*{Phiên tịnh vàng -- \path{gold_refining_sessions}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{gold\_refining\_sessions}}\label{tab:live-gold-refining-sessions}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{gold\_refining\_sessions} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{business_date} & \path{DATE} & Không & UQ & Ngày nghiệp vụ dùng để lập sổ và tổng hợp. \\ \hline
+\path{status} & \path{TEXT} & Không & -- & Trạng thái xử lý hoặc sử dụng. \\ \hline
+\path{version} & \path{INTEGER} & Không & -- & Phiên bản dùng để kiểm tra cập nhật đồng thời. \\ \hline
+\path{source_snapshot} & \path{JSONB} & Không & -- & Bản chụp số liệu nguồn của phiên, dạng JSONB. \\ \hline
+\path{selected_work_ids} & \path{JSONB} & Không & -- & Danh sách công việc được chọn, lưu dạng JSONB. \\ \hline
+\path{manual_entries} & \path{JSONB} & Không & -- & Các số liệu nhập thực tế theo biểu mẫu, dạng JSONB. \\ \hline
+\path{layout_snapshot} & \path{JSONB} & Không & -- & Bản chụp biểu mẫu dùng trong phiên; không phải FK. \\ \hline
+\path{totals_snapshot} & \path{JSONB} & Có & -- & Bản chụp kết quả tổng hợp của phiên. \\ \hline
+\path{created_by} & \path{UUID} & Không & FK & Tài khoản tạo bản ghi. \\ \hline
+\path{updated_by} & \path{UUID} & Không & FK & Tài khoản cập nhật bản ghi. \\ \hline
+\path{finalized_by} & \path{UUID} & Có & FK & Tài khoản chốt phiên. \\ \hline
+\path{reopened_by} & \path{UUID} & Có & FK & Tài khoản mở lại phiên. \\ \hline
+\path{finalized_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm chốt phiên. \\ \hline
+\path{locked_at} & \path{TIMESTAMPTZ} & Có & -- & Thời điểm khóa phiên. \\ \hline
+\path{lock_after_hours} & \path{INTEGER} & Không & -- & Số giờ cấu hình khóa phiên, trong khoảng 0 đến 168. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\path{updated_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm cập nhật gần nhất. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(created_by)} $\rightarrow$ \path{users(id)};\ \path{(finalized_by)} $\rightarrow$ \path{users(id)};\ \path{(reopened_by)} $\rightarrow$ \path{users(id)};\ \path{(updated_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(business_date)}.\par}
+
+\noindent\textit{Ràng buộc cần chú ý:} Ngày nghiệp vụ là duy nhất. Trạng thái gồm DRAFT, FINALIZED, LOCKED và REOPENED; phiên bản lớn hơn 0. Các bản chụp và số liệu nhập được lưu bằng JSONB.
+
+\clearpage
+\subsubsection*{Phiên bản biểu mẫu tịnh vàng -- \path{gold_refining_layout_versions}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{gold\_refining\_layout\_versions}}\label{tab:live-gold-refining-layout-versions}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{gold\_refining\_layout\_versions} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{effective_from} & \path{DATE} & Không & UQ & Ngày bắt đầu hiệu lực của biểu mẫu. \\ \hline
+\path{template} & \path{JSONB} & Không & -- & Nội dung biểu mẫu dạng JSONB. \\ \hline
+\path{changed_by} & \path{UUID} & Không & FK & Tài khoản thay đổi biểu mẫu. \\ \hline
+\path{changed_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm thay đổi biểu mẫu. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(changed_by)} $\rightarrow$ \path{users(id)};\ PK \path{(id)};\ UQ \path{(effective_from)}.\par}
+
+\clearpage
+\subsubsection*{Lịch sử tịnh vàng -- \path{gold_refining_session_events}}
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{3.4cm}|p{3cm}|p{1.2cm}|p{1.55cm}|p{4.9cm}|}
+\caption{Cấu trúc bảng \texttt{gold\_refining\_session\_events}}\label{tab:live-gold-refining-session-events}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\caption[]{Cấu trúc bảng \texttt{gold\_refining\_session\_events} (tiếp theo)}\\
+\hline
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{NULL} & \textbf{Khóa} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+\endfoot
+\path{id} & \path{UUID} & Không & PK & Định danh duy nhất của bản ghi. \\ \hline
+\path{session_id} & \path{UUID} & Không & FK & Phiên tịnh vàng phát sinh sự kiện. \\ \hline
+\path{action} & \path{TEXT} & Không & -- & Loại thao tác được ghi vào lịch sử. \\ \hline
+\path{actor_id} & \path{UUID} & Không & FK & Tài khoản thực hiện thao tác. \\ \hline
+\path{before_version} & \path{INTEGER} & Có & -- & Phiên bản trước thao tác, có thể chưa có. \\ \hline
+\path{after_version} & \path{INTEGER} & Không & -- & Phiên bản sau thao tác. \\ \hline
+\path{details} & \path{JSONB} & Không & -- & Thông tin chi tiết sự kiện dạng JSONB. \\ \hline
+\path{created_at} & \path{TIMESTAMPTZ} & Không & -- & Thời điểm tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+{\small\raggedright\noindent\textit{Khóa và liên kết:} \path{(actor_id)} $\rightarrow$ \path{users(id)};\ \path{(session_id)} $\rightarrow$ \path{gold_refining_sessions(id)};\ PK \path{(id)}.\par}
+
+\clearpage

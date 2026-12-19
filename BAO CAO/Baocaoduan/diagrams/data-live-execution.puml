@@ -1,0 +1,58 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Thợ thực hiện\nemployees" as employees {
+ id : PK
+ employee_code : UQ
+}
+entity "Công đoạn\nbatch_steps" as batch_steps {
+ batch_id : PK, FK
+ step_id : PK
+}
+entity "Phân công cho thợ\nbatch_assignments" as batch_assignments {
+ id : PK
+ batch_id : FK
+ step_id : FK
+ employee_id : FK
+}
+entity "Lần ghi sản lượng\nbatch_outputs" as batch_outputs {
+ id : PK
+ batch_id : FK
+ step_id : FK
+ quantity
+}
+entity "Sản lượng theo phân công\nbatch_output_contributions" as batch_output_contributions {
+ output_id : PK, FK
+ assignment_id : PK, FK
+ quantity
+}
+entity "Giao nhận nguyên liệu\nbatch_material_movements" as batch_material_movements {
+ id : PK
+ batch_id : FK
+ step_id : FK
+ employee_id : FK
+ quantity
+}
+entity "Đối soát công việc\nbatch_worker_reconciliations" as batch_worker_reconciliations {
+ assignment_id : PK, FK
+ status
+ difference_gold_g [NULL]
+}
+batch_steps "1" -- "0..*" batch_assignments
+employees "1" -- "0..*" batch_assignments
+batch_steps "1" -- "0..*" batch_outputs
+batch_outputs "1" -- "0..*" batch_output_contributions
+batch_assignments "1" -- "0..*" batch_output_contributions
+batch_steps "1" -- "0..*" batch_material_movements
+employees "1" -- "0..*" batch_material_movements
+batch_assignments "1" -- "0..1" batch_worker_reconciliations
+@enduml

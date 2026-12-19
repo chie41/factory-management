@@ -1,0 +1,46 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+class GoldRefiningSession {
+ +id: UUID
+ +businessDate: Date
+ +status: SessionStatus
+ +version: Integer
+ +sourceSnapshot: JSON
+ +manualEntries: JSON
+ +totalsSnapshot: JSON
+}
+class GoldLayoutVersion {
+ +id: UUID
+ +effectiveFrom: Date
+ +template: JSON
+}
+class GoldSessionEvent {
+ +id: UUID
+ +actorId: UUID
+ +action: String
+ +createdAt: DateTime
+}
+class GoldRefiningService <<service>> {
+ +create(date)
+ +save(id, dto)
+ +finalize(id, dto)
+ +reopen(id, dto)
+}
+GoldRefiningService -[hidden]right-> GoldLayoutVersion
+GoldRefiningSession "1" *-- "0..*" GoldSessionEvent : lịch sử thao tác
+GoldRefiningService ..> GoldRefiningSession : tính tổng / đổi trạng thái
+GoldRefiningService ..> GoldLayoutVersion : chọn theo ngày hiệu lực
+GoldLayoutVersion ..> GoldRefiningSession : sao chép biểu mẫu
+
+@enduml

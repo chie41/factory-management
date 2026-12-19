@@ -1,0 +1,20 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+actor "Tổng quản lý" as owner
+actor "Quản lý hệ thống" as admin
+rectangle "Hệ thống quản lý xưởng - tịnh vàng" {
+ usecase "UC29\nThực hiện tịnh vàng hằng ngày" as UC29
+ usecase "UC30\nChốt phiên tịnh vàng" as UC30
+ usecase "UC31\nMở lại phiên tịnh vàng" as UC31
+}
+owner -- UC29
+owner -- UC30
+admin -- UC31
+@enduml

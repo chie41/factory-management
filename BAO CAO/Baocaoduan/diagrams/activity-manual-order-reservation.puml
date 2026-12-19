@@ -1,0 +1,39 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Mở màn hình phân bổ tổng hợp;
+:Đọc các đơn, nhu cầu, lượng\ngiữ\nvà tồn kho hiện hành;
+repeat
+ :Tăng, giảm hoặc đưa lượng giữ\nsau điều chỉnh về không;
+ :Tính lại phương án dự kiến\ntheo mẫu:\nlượng giữ, còn thiếu và khả\ndụng;
+ :Nhấn Lưu; hiển thị các thay\nđổi\nvà yêu cầu xác nhận;
+ if (Xác nhận áp dụng?) then (Không)
+  :Đóng xác nhận; chưa lưu;
+ else (Có)
+  :Kiểm tra quyền, điều kiện\nđơn, phiên bản,\nnhu cầu và tổng lượng giữ\ntheo mẫu;
+  if (Toàn bộ phương án hợp lệ?) then (Có)
+   :Áp dụng đồng thời mọi tăng /\ngiảm\ntrong một giao dịch;
+   if (Lưu thành công?) then (Có)
+    :Thông báo thành công;
+   else (Không)
+    :Hoàn tác toàn bộ; báo lỗi;
+   endif
+  else (Không)
+   :Từ chối toàn bộ; chỉ rõ lỗi /\nxung đột;\ncập nhật dữ liệu cần đối\nchiếu;
+  endif
+ endif
+ backward :Giữ phương án để người dùng\nrà soát, điều chỉnh và xác\nnhận lại;
+repeat while (Chưa áp dụng thành công?) is (Có) not (Không)
+:Hiển thị lượng giữ mới của\ncác đơn,\ncòn thiếu và tồn khả dụng;
+stop
+@enduml

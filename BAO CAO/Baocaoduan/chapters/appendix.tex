@@ -1,0 +1,50 @@
+\chapter{Nguồn đối chiếu và cách tái lập}
+\section{Các nhóm bằng chứng}
+Nguồn xác định tiến độ là tài liệu báo cáo hằng tuần. Bản trích văn bản trong thư mục \texttt{evidence} giữ lại nội dung để tiện tra cứu; bản DOCX gốc vẫn là tài liệu cần đối chiếu khi xem bảng và định dạng ban đầu. Việc một tính năng được mô tả trong tài liệu phân tích hoặc prototype không được dùng thay bằng chứng đã triển khai.
+
+Cấu trúc giao diện bắt đầu từ \path{frontend/src/app/App.tsx}. Backend được chia theo module trong \path{backend/src/}; hợp đồng dữ liệu ở \path{backend/src/prisma/contract.prisma}, đọc cùng SQL migration để xác định đầy đủ bảng và ràng buộc.
+
+\section{Tái tạo báo cáo}
+Các chương LaTeX được lưu riêng trong thư mục \texttt{chapters}. Các biểu đồ có mã nguồn PlantUML tương ứng trong thư mục \texttt{diagrams}. File \texttt{build.ps1} tái tạo hình và chạy LaTeX ba lượt để cập nhật mục lục, danh sách bảng, hình và tham chiếu.
+
+\section{Cấu trúc mã nguồn và nhóm API}
+Các bảng sau cung cấp thông tin tra cứu bổ sung cho phần cài đặt trong Chương 4.
+
+\begin{table}[H]
+\centering
+\caption{Cấu trúc mã nguồn liên quan}\label{tab:source-layout}
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{9cm}|}
+\hline
+\textbf{Thư mục} & \textbf{Trách nhiệm} \\ \hline
+\path{frontend/src/pages} & Ghép các màn hình nhân viên, khách hàng, sổ, danh mục và lô sản xuất. \\ \hline
+\path{frontend/src/features} & Form, hook, service và kiểu dữ liệu theo từng nghiệp vụ. \\ \hline
+\path{frontend/src/components} & Bố cục, bảng, bộ lọc, trạng thái và thông báo lỗi dùng chung. \\ \hline
+\path{backend/src/auth}, \path{users} & Xác thực, kiểm tra quyền, tài khoản, vai trò và nhóm. \\ \hline
+\path{backend/src/customer-ledger} & Sổ, nhập nhanh, dữ liệu tháng, in và nhập Excel. \\ \hline
+\path{backend/src/catalog}, \path{production} & Cấu kiện, mẫu, BOM, quy trình và lô sản xuất. \\ \hline
+\path{backend/src/gold-refining} & Phần xử lý phiên tịnh vàng và biểu mẫu theo ngày. \\ \hline
+\path{backend/src/prisma}, \path{backend/migrations/sql} & Hợp đồng ORM, ràng buộc và thay đổi dữ liệu. \\ \hline
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Một số nhóm API của hệ thống}\label{tab:api}
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{4.7cm}|}
+\hline
+\textbf{Nhóm} & \textbf{Đường dẫn tiêu biểu} & \textbf{Mục đích} \\ \hline
+Xác thực & \path{/auth/login}, \path{/auth/me/permissions} & Đăng nhập và lấy quyền hiệu lực. \\ \hline
+Tài khoản & \path{/users}, \path{/roles}, \path{/groups} & Quản trị truy cập theo quyền. \\ \hline
+Danh mục & \path{/employees}, \path{/customers}, \path{/design-models}, \path{/components} & Hồ sơ và dữ liệu sản phẩm. \\ \hline
+Sổ khách & \path{/customer-ledger/summary}, \path{/customer-ledger/customers/:id} & Tổng hợp và sổ chi tiết. \\ \hline
+Nhập nhanh & \path{/customer-ledger/quick-entries} & Ghi nhóm giao dịch. \\ \hline
+Nợ theo ngày & \path{/customer-ledger/daily-gold} & Đối chiếu công nợ tại ngày được chọn. \\ \hline
+Nhập Excel & \path{/customer-ledger/excel-import/preview}, \path{/customer-ledger/excel-import/confirm} & Xem trước và xác nhận riêng. \\ \hline
+Sản xuất & \path{/production-batches} & Kế hoạch lô và các nghiệp vụ thực hiện liên quan. \\ \hline
+Phiên tịnh vàng & \path{/gold-refining/sessions} & Phần quản lý phiên đã cài đặt. \\ \hline
+\end{tabular}
+}
+\end{table}

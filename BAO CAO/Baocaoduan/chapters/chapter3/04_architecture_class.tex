@@ -1,0 +1,82 @@
+% !TeX root = ../../main.tex
+\section{Thiết kế kiến trúc và mô hình lớp}
+Sau khi xác định cấu trúc lưu trữ, phần này trình bày cách tổ chức các thành phần phần mềm và các lớp nghiệp vụ của hệ thống. Mô hình lớp làm rõ trách nhiệm của đối tượng, quan hệ giữa các đối tượng và sự phối hợp của các dịch vụ trong quá trình xử lý yêu cầu.
+
+Hệ thống được tổ chức theo kiến trúc nguyên khối có phân chia module. Các nghiệp vụ tài khoản, danh mục, đơn hàng, sổ khách hàng, sản xuất và tịnh vàng được đặt trong những module riêng, cùng sử dụng một cơ sở dữ liệu quan hệ. Cách tổ chức này phù hợp với quy mô quản lý của xưởng và giúp tập trung việc kiểm soát các giao dịch liên quan nhiều nhóm dữ liệu.
+
+Ở mức tổng thể, hệ thống gồm tầng giao diện, tầng máy chủ và tầng dữ liệu. Giao diện tiếp nhận thao tác và trình bày thông tin. Máy chủ cung cấp API, kiểm tra quyền và xử lý nghiệp vụ. PostgreSQL lưu trữ dữ liệu, duy trì liên kết giữa các bảng và hỗ trợ cập nhật nhất quán.
+
+\subsection{Mô tả tổ chức component và package}
+Tầng giao diện được xây dựng bằng React và TypeScript. Các trang nghiệp vụ sử dụng chung bố cục, bảng dữ liệu, bộ lọc và thành phần nhập liệu. Lớp dịch vụ API tách phần trao đổi dữ liệu khỏi phần hiển thị; các chức năng được tổ chức theo nhóm tài khoản, khách hàng, danh mục, đơn hàng, sổ giao dịch, sản xuất và tịnh vàng.
+
+Phần máy chủ sử dụng NestJS, tổ chức theo module, controller, service và DTO. Controller tiếp nhận yêu cầu; DTO xác định dữ liệu đầu vào; service điều phối nghiệp vụ và phạm vi giao dịch. Các thành phần xác thực, phân quyền và truy cập dữ liệu được sử dụng chung giữa các module.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.60\textheight,keepaspectratio]{diagrams/architecture-components.png}
+\caption{Tổ chức các thành phần và tầng xử lý của hệ thống.}\label{fig:architecture}
+\end{figure}
+
+Hình \ref{fig:architecture} thể hiện quan hệ giữa giao diện, API và các nhóm xử lý nghiệp vụ. Nhóm hồ sơ và danh mục cung cấp dữ liệu dùng chung. Nhóm đơn hàng điều phối nhu cầu và giữ thành phẩm. Nhóm sổ khách hàng ghi nhận giao dịch, thanh toán và công nợ. Nhóm sản xuất theo dõi lô, công đoạn, phân công và giao nhận; nhóm tịnh vàng tổng hợp số liệu theo ngày.
+
+Các package nghiệp vụ tương ứng được đặt trong \path{auth}, \path{users}, \path{employees}, \path{customers}, \path{catalog}, \path{customer-ledger}, \path{production} và \path{gold-refining}. Những nhóm này trao đổi qua các dịch vụ nghiệp vụ; dữ liệu danh mục và hồ sơ được tham chiếu thống nhất để tránh tạo nhiều bản thông tin cho cùng một đối tượng.
+
+\clearpage
+\subsection{Sơ đồ lớp các nhóm nghiệp vụ chính}
+Các sơ đồ dưới đây thể hiện các lớp miền nghiệp vụ và dịch vụ điều phối ở mức thiết kế. Thuộc tính và phương thức được chọn lọc để làm rõ trách nhiệm của từng lớp. Đường liền biểu diễn quan hệ giữa các đối tượng; đường nét đứt biểu diễn sự phụ thuộc hoặc sử dụng dịch vụ. Số lượng đối tượng được đọc cùng các điều kiện nghiệp vụ của ca sử dụng tương ứng.
+
+\subsubsection*{Nhóm tài khoản và phân quyền}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.49\textheight,keepaspectratio]{diagrams/class-access.png}
+\caption{Sơ đồ lớp nhóm tài khoản và phân quyền.}\label{fig:class-access}
+\end{figure}
+
+Hình \ref{fig:class-access} mô tả các lớp và quan hệ trong nhóm nghiệp vụ. Lớp \texttt{User} biểu diễn tài khoản truy cập, còn \texttt{Employee} lưu hồ sơ người làm việc tại xưởng. Các lớp \texttt{Role} và \texttt{Permission} xác định vai trò và quyền thao tác. \texttt{AuthService} xử lý đăng nhập; \texttt{RbacService} xác định quyền hiệu lực và kiểm tra quyền khi thực hiện nghiệp vụ. Quyền qua nhóm và quyền cấp riêng được hợp vào kết quả kiểm tra chung.
+
+\clearpage
+\subsubsection*{Nhóm đơn hàng và phân bổ giữ hàng}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.59\textheight,keepaspectratio]{diagrams/class-orders-stock.png}
+\caption{Sơ đồ lớp nhóm đơn hàng và phân bổ giữ hàng.}\label{fig:class-orders-stock}
+\end{figure}
+
+Hình \ref{fig:class-orders-stock} mô tả các lớp và quan hệ trong nhóm nghiệp vụ. Lớp \texttt{Order} quản lý thông tin chung, \texttt{OrderItem} lưu nhu cầu theo sản phẩm. \texttt{FinishedGoodsInventory} biểu diễn tồn thực tế; \texttt{OrderItemReservation} xác định phần hàng đang giữ cho một dòng đơn. \texttt{ReservationService} kiểm tra và áp dụng phương án phân bổ. Việc thay đổi lượng giữ không làm giảm tồn thực tế trước khi xuất hàng.
+
+\clearpage
+\subsubsection*{Nhóm sổ khách hàng và thanh toán}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.59\textheight,keepaspectratio]{diagrams/class-ledger-payment.png}
+\caption{Sơ đồ lớp nhóm sổ khách hàng và thanh toán.}\label{fig:class-ledger-payment}
+\end{figure}
+
+Hình \ref{fig:class-ledger-payment} mô tả các lớp và quan hệ trong nhóm nghiệp vụ. \texttt{LedgerEntry} ghi nhận phát sinh theo khách hàng; \texttt{LedgerPayment} lưu khoản tiền nhận. Lớp \texttt{PaymentAllocation} liên kết một khoản thu với một hoặc nhiều giao dịch, đồng thời hỗ trợ một giao dịch được thanh toán nhiều lần. \texttt{LedgerWorkflowService} kiểm tra công nợ và trạng thái thanh toán trước khi ghi nhận bút toán tương ứng.
+
+\clearpage
+\subsubsection*{Nhóm lô sản xuất và giao nhận}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.59\textheight,keepaspectratio]{diagrams/class-production-core.png}
+\caption{Sơ đồ lớp nhóm lô sản xuất và giao nhận.}\label{fig:class-production-core}
+\end{figure}
+
+Hình \ref{fig:class-production-core} mô tả các lớp và quan hệ trong nhóm nghiệp vụ. \texttt{ProductionBatch} tổ chức kế hoạch theo lô; các \texttt{BatchStep} xác định công đoạn thực hiện. \texttt{BatchAssignment} ghi nhận phân công, \texttt{BatchOutput} lưu từng lần nhận sản lượng và \texttt{OutputContribution} xác định phần đóng góp của từng phân công. \texttt{MaterialMovement} theo dõi nguyên liệu giao nhận. \texttt{ExecutionService} điều phối ghi nhận kết quả và đối soát theo công đoạn.
+
+\clearpage
+\subsubsection*{Nhóm phiên tịnh vàng}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.59\textheight,keepaspectratio]{diagrams/class-gold-session.png}
+\caption{Sơ đồ lớp nhóm phiên tịnh vàng.}\label{fig:class-gold-session}
+\end{figure}
+
+Hình \ref{fig:class-gold-session} mô tả các lớp và quan hệ trong nhóm nghiệp vụ. \texttt{GoldRefiningSession} giữ dữ liệu nguồn, số liệu nhập và kết quả của một ngày nghiệp vụ. \texttt{GoldLayoutVersion} xác định biểu mẫu theo ngày hiệu lực; biểu mẫu được sao chép vào phiên để giữ căn cứ đối chiếu. \texttt{GoldSessionEvent} lưu lịch sử thao tác. \texttt{GoldRefiningService} xử lý tính tổng, lưu, chốt và mở lại phiên theo quyền hạn.
+
+\subsection{Luồng tương tác giữa các thành phần chính}
+Luồng xử lý bắt đầu từ thao tác trên giao diện. Lớp dịch vụ API gửi dữ liệu đến controller tương ứng. Máy chủ xác thực tài khoản, kiểm tra quyền và dữ liệu đầu vào trước khi chuyển yêu cầu cho service nghiệp vụ. Với truy vấn, service lấy dữ liệu và trả kết quả phù hợp để giao diện hiển thị.
+
+Với thao tác ghi như áp dụng phân bổ, xác nhận giao hàng hoặc ghi nhận thanh toán, service kiểm tra trạng thái và số liệu hiện hành trong phạm vi giao dịch. Các thay đổi liên quan được lưu cùng nhau; nếu một điều kiện không thỏa mãn, giao dịch được hủy và giao diện nhận thông báo để người dùng kiểm tra lại. Cách xử lý này bảo đảm dữ liệu tổng hợp và dữ liệu chi tiết không bị cập nhật dở dang.
+
+Các tác vụ tổng hợp số dư theo tháng được tổ chức trong backend. Khi cần xem công nợ theo ngày, dịch vụ đọc sử dụng mốc tổng hợp còn hợp lệ và các giao dịch phát sinh tiếp theo. Tác vụ bảo trì cập nhật các mốc cần tính lại theo từng nhóm, trong khi yêu cầu xem sổ vẫn dựa trên dữ liệu giao dịch để trả kết quả nhất quán.

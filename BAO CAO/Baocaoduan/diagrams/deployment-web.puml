@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+node "Máy người dùng" {
+ artifact "Trình duyệt\nỨng dụng React" as browser
+}
+node "Môi trường ứng dụng" {
+ artifact "Máy chủ giao diện\nTài nguyên web / Vite" as web
+ artifact "Máy chủ API\nNestJS · Node.js" as api
+ artifact "Tác vụ tổng hợp số dư tháng\nTrong tiến trình backend" as maintenance
+}
+node "Máy chủ dữ liệu" {
+ database "PostgreSQL" as db
+}
+browser --> web : tải giao diện
+browser --> api : /api/v1 · JSON
+api --> db : truy vấn và giao dịch
+maintenance --> db : cập nhật bản tổng hợp
+api -[hidden]- maintenance
+@enduml

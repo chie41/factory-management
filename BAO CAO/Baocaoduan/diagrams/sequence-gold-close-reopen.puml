@@ -1,0 +1,68 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Tổng quản lý" as U
+participant "Màn hình tịnh vàng" as UI
+participant "API tịnh vàng" as S
+database "Cơ sở dữ liệu" as DB
+actor "Quản lý hệ thống" as Admin
+U -> UI: Rà soát kết quả đã lưu; yêu cầu chốt
+activate UI
+UI --> U: Hiển thị xác nhận khóa phiên
+deactivate UI
+alt Hủy xác nhận
+ U -> UI: Hủy
+ activate UI
+ UI --> U: Giữ dữ liệu đã lưu; phiên chưa chốt
+ deactivate UI
+else Đồng ý chốt
+ U -> UI: Xác nhận chốt
+ activate UI
+ UI -> S: Yêu cầu chốt và phiên bản
+ activate S
+ S -> DB: Kiểm tra điều kiện; chốt, khóa và\nlưu\nlịch sử trong giao dịch
+ activate DB
+ DB --> S: Kết quả hoàn tất / từ chối / hoàn\ntác
+ deactivate DB
+ S --> UI: Kết quả chốt hoặc lý do không chốt\nđược
+ deactivate S
+ UI --> U: Thành công: chỉ xem; lỗi: giữ số\nliệu\ntrước đó
+ deactivate UI
+end
+opt Cần điều chỉnh phiên đã khóa (A7)
+ Admin -> UI: Yêu cầu mở lại phiên
+ activate UI
+ UI --> Admin: Yêu cầu xác nhận
+ Admin -> UI: Đồng ý mở lại
+ UI -> S: Yêu cầu mở lại của Quản lý hệ thống
+ activate S
+ S -> DB: Kiểm tra quyền Admin; mở lại phiên\nvà\nghi lịch sử
+ activate DB
+ DB --> S: Kết quả mở lại / từ chối / hoàn tác
+ deactivate DB
+ S --> UI: Trạng thái hiện hành
+ deactivate S
+ UI --> Admin: Kết quả thao tác
+ deactivate UI
+ ref over U,UI: Nếu đã mở lại: chỉnh số liệu, lưu và chốt\nlại.
+end
+note over S,DB: Theo cấu hình A6, tạo phiên mới có thể khóa\nphiên cũ.\nLuôn kiểm tra trạng thái khi lưu / chốt;\nphiên khóa bảo toàn dữ liệu.
+@enduml

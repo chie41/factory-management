@@ -1,0 +1,76 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Quản lý sản xuất" as U
+participant "Màn hình phân bổ tổng hợp" as UI
+participant "API phân bổ giữ hàng" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Mở phân bổ giữ hàng tổng hợp
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Đọc đơn, phân bổ và tồn kho
+activate DB
+DB --> S: Số liệu và phiên bản hiện hành
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị các đơn và tồn khả dụng
+deactivate UI
+
+loop Rà soát đến khi áp dụng thành công
+ U -> UI: Tăng / giảm lượng giữ giữa các đơn
+ activate UI
+ UI -> UI: Tính phương án dự kiến
+ UI --> U: Hiển thị thay đổi; yêu cầu xác nhận
+ deactivate UI
+ alt Hủy xác nhận
+  U -> UI: Hủy; tiếp tục chỉnh phương án
+  activate UI
+  UI --> U: Giữ phương án chưa lưu
+  deactivate UI
+ else Xác nhận áp dụng
+  U -> UI: Chấp nhận toàn bộ phương án
+  activate UI
+  UI -> S: Gửi thay đổi và thông tin phiên bản
+  activate S
+  S -> S: Kiểm tra quyền và yêu cầu
+  alt Yêu cầu bị từ chối
+   S --> UI: Từ chối; không ghi thay đổi
+   UI --> U: Thông báo để kiểm tra lại
+  else Đủ điều kiện tiếp nhận
+   S -> DB: Kiểm tra dữ liệu hiện hành; áp dụng\ntoàn bộ trong một giao dịch
+   activate DB
+   DB --> S: Kết quả; số liệu hiện hành
+   deactivate DB
+   alt Hoàn tất toàn bộ
+    S --> UI: Phân bổ mới và tồn khả dụng
+    UI --> U: Hiển thị kết quả các đơn
+   else Vượt tồn / xung đột / lỗi lưu
+    S --> UI: Từ chối hoặc hoàn tác toàn bộ; lý do
+    UI --> U: Giữ phương án; đối chiếu số liệu mới
+   end
+  end
+  deactivate S
+  deactivate UI
+ end
+end
+@enduml

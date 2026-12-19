@@ -1,0 +1,52 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 60
+hide circle
+top to bottom direction
+
+class Order {
+ +id: UUID
+ +customerId: UUID
+ +status: OrderStatus
+}
+class OrderItem {
+ +id: UUID
+ +quantity: Integer
+ +designModelId: UUID [0..1]
+}
+class DesignModel {
+ +id: UUID
+ +code: String
+ +name: String
+}
+class FinishedGoodsInventory {
+ +onHandQuantity: Integer
+ +version: Integer
+ +availableQuantity(): Integer
+}
+class OrderItemReservation {
+ +id: UUID
+ +reservedQuantity: Integer
+ +version: Integer
+}
+class ReservationService <<service>> {
+ +loadAllocationScope()
+ +validatePlan(plan)
+ +applyPlan(plan)
+}
+Order "0..1" -- "0..*" OrderItem : chứa
+DesignModel "0..1" -- "0..*" OrderItem : nhận diện mẫu
+DesignModel "1" -- "0..1" FinishedGoodsInventory : tồn thành phẩm
+OrderItem "1" -- "0..1" OrderItemReservation : giữ hàng
+FinishedGoodsInventory "1" -- "0..*" OrderItemReservation : nguồn hàng
+ReservationService ..> OrderItemReservation : điều chỉnh
+ReservationService ..> FinishedGoodsInventory : kiểm tra khả dụng
+
+@enduml

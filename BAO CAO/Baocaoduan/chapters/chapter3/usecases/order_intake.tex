@@ -1,0 +1,62 @@
+% !TeX root = ../../../main.tex
+\subsection{Ca sử dụng - Tiếp nhận đơn hàng}
+Ca sử dụng này mô tả quá trình tiếp nhận yêu cầu đặt hàng của khách hàng và ghi nhận đơn hàng vào hệ thống. Thông tin về khách hàng, sản phẩm và số lượng là cơ sở để theo dõi nhu cầu và tổ chức các công việc sản xuất tiếp theo.
+
+\clearpage
+{\small
+\begin{longtable}{|p{3.4cm}|p{10.1cm}|}
+    \caption{Đặc tả ca sử dụng UC09 - Tiếp nhận đơn hàng}
+    \label{table:order-intake}\\
+    \hline
+    \textbf{ID} & UC09 \\ \hline
+    \endfirsthead
+    \caption[]{Đặc tả ca sử dụng UC09 - Tiếp nhận đơn hàng (tiếp theo)}\\
+    \hline
+    \endhead
+    \endfoot
+    \textbf{Ca sử dụng} & Tiếp nhận đơn hàng \\ \hline
+    \textbf{Tác nhân} & Quản lý sản xuất hoặc người được cấp quyền tạo đơn hàng. \\ \hline
+    \textbf{Mục tiêu} & Ghi nhận yêu cầu đặt hàng của khách thành đơn hàng có thông tin sản phẩm và số lượng, phục vụ theo dõi và xử lý tiếp theo. \\ \hline
+    \textbf{Sự kiện kích hoạt} & Người dùng tiếp nhận nhu cầu đặt hàng và mở form tạo đơn mới. \\ \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập và có quyền tạo đơn; khách hàng tồn tại trong danh mục; thông tin sản phẩm cần đặt đã được xác định. \\ \hline
+    \multicolumn{2}{|l|}{\textbf{Luồng chính}} \\ \hline
+    \textbf{Tác nhân} & \textbf{Hệ thống} \\ \hline
+    1. Mở form tạo đơn hàng. & Hiển thị các trường chọn khách hàng và nhập các dòng sản phẩm, số lượng, trọng lượng cùng giá công liên quan. \\ \hline
+    2. Nhập thông tin và nhấn \textit{Tạo đơn hàng}. & Tiếp nhận thông tin trên form và hiển thị hộp thoại xác nhận tạo đơn hàng. \\ \hline
+    3. Chọn \textit{Tạo đơn hàng} trong hộp thoại xác nhận. & Kiểm tra quyền và dữ liệu; sinh mã đơn, lưu đơn cùng các dòng hàng trong một giao dịch cơ sở dữ liệu và thông báo tạo thành công. \\ \hline
+    4. Xem kết quả tiếp nhận đơn. & Hiển thị màn hình tổng hợp với đơn vừa tạo; cho phép tra cứu thông tin khách hàng và các dòng sản phẩm đã ghi nhận. \\ \hline
+    \multicolumn{2}{|l|}{\textbf{Luồng thay thế}} \\ \hline
+    \textbf{A1. Hủy xác nhận tạo đơn} & Tại bước 3, người dùng chọn \textit{Hủy}. Hệ thống đóng hộp thoại xác nhận, giữ nguyên form và dữ liệu đã nhập, không tạo đơn. Người dùng tiếp tục chỉnh sửa tại bước 2; khi nhấn tạo đơn lần nữa, hệ thống hiển thị lại hộp thoại xác nhận. \\ \hline
+    \textbf{A2. Điều chỉnh các dòng sản phẩm} & Tại bước 2 hoặc sau khi hủy xác nhận, người dùng thêm, sửa hoặc bỏ dòng sản phẩm. Hệ thống cập nhật nội dung trên form, chưa ghi đơn chính thức. Người dùng rà soát và tiếp tục nhấn \textit{Tạo đơn hàng} để thực hiện lại bước xác nhận. \\ \hline
+    \pagebreak
+    \multicolumn{2}{|l|}{\textbf{Luồng ngoại lệ}} \\* \hline
+    \textbf{E1. Dữ liệu đơn không hợp lệ} & Tại bước 3, nếu thiếu khách, không có dòng hàng hoặc tên sản phẩm, số lượng, trọng lượng, giá công không hợp lệ, hệ thống thông báo nội dung cần sửa và không lưu đơn. Form và dữ liệu được giữ để người dùng trở lại bước 2, điều chỉnh rồi xác nhận tạo đơn lại. \\ \hline
+    \textbf{E2. Không đủ quyền} & Tại bước 3, hệ thống từ chối thao tác và thông báo thiếu quyền tạo đơn. Không phát sinh đơn hoặc thay đổi dữ liệu từ yêu cầu bị từ chối. \\ \hline
+    \textbf{E3. Mẫu sản phẩm không sử dụng được} & Tại bước 3, nếu dòng hàng có tham chiếu đến mẫu không tồn tại hoặc đã ngừng sử dụng, hệ thống thông báo và không tạo đơn. Người dùng trở lại form để kiểm tra, chọn lại thông tin sản phẩm và xác nhận tạo đơn lại. \\ \hline
+    \textbf{E4. Lỗi tạo đơn} & Tại bước 3, nếu việc lưu thất bại, hệ thống hoàn tác thay đổi của lần tạo, thông báo lỗi và giữ form cùng dữ liệu đã nhập để người dùng xem xét hoặc thử lại. Không lưu đơn hoặc dòng hàng dở dang. \\ \hline
+    \textbf{Hậu điều kiện} & Tạo thành công thì đơn có mã và các dòng hàng liên kết đúng khách, có thể được tra cứu trên màn hình tổng hợp. Hủy xác nhận hoặc tạo thất bại không phát sinh đơn mới. \\ \hline
+    \textbf{Quy tắc nghiệp vụ} & Một đơn thuộc một khách hàng và có ít nhất một dòng sản phẩm. Số lượng phải là số nguyên dương, trọng lượng phải lớn hơn không, giá công không âm. Đơn và các dòng hàng phải được lưu nhất quán; việc hủy hộp thoại xác nhận không làm mất dữ liệu đang nhập. \\ \hline
+\end{longtable}
+}
+
+Bảng \ref{table:order-intake} trình bày quá trình ghi nhận yêu cầu đặt hàng, từ nhập thông tin và xác nhận đến lưu đơn vào hệ thống.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-order-intake.png}
+\caption{Biểu đồ hoạt động ca sử dụng Tiếp nhận đơn hàng.}\label{fig:review-activity-order-intake}
+\end{figure}
+
+Hình \ref{fig:review-activity-order-intake} mô tả quá trình nhập, xác nhận và tạo đơn. Hủy xác nhận hoặc thao tác bị từ chối giữ form để người dùng điều chỉnh; lỗi lưu được hoàn tác.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-order-intake.png}
+\caption{Biểu đồ tuần tự ca sử dụng Tiếp nhận đơn hàng.}\label{fig:review-sequence-order-intake}
+\end{figure}
+
+Hình \ref{fig:review-sequence-order-intake} mô tả yêu cầu tạo đơn chỉ được gửi sau xác nhận. API kiểm tra dữ liệu và quyền, lưu đơn cùng các dòng nhất quán rồi trả kết quả hoặc thông báo lỗi.
+
+\clearpage

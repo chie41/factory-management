@@ -1,0 +1,39 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Chọn ngày; tạo hoặc mở\nphiên hiện có / phiên tự động;
+if (Phiên đang khóa?) then (Có)
+ :Chỉ xem; nếu cần sửa, dùng\nquy trình mở lại bởi Quản lý\nhệ thống;
+ stop
+else (Không)
+ :Tải biểu mẫu, nguồn số liệu\nvà kết quả phiên trước;
+endif
+repeat
+ :Kiểm tra nguồn; bổ sung phát\nsinh\nở nghiệp vụ tương ứng nếu\nthiếu;
+ :Nhập số liệu thực tế; tính\nkết quả\nvà so sánh với phiên trước;
+ :Rà soát / sửa; ghi giải trình\nchênh lệch và ghi chú;
+ :Nhấn Lưu; kiểm tra quyền, số\nliệu,\nphiên bản và trạng thái;\nlưu kết quả phiên chưa khóa;
+ if (Lưu thành công?) then (Có)
+  :Hiển thị kết quả đã lưu;
+ else (Không)
+  :Từ chối / hoàn tác; báo lỗi\nhoặc dữ liệu cần kiểm tra;
+ endif
+ backward :Giữ dữ liệu để đối chiếu,\nbổ sung hoặc điều chỉnh;
+repeat while (Chưa lưu thành công?) is (Có) not (Không)
+if (Chốt ngay?) then (Có)
+ :UC30 - Chuyển bước kiểm tra\nvà chốt phiên;
+else (Không)
+ :Giữ phiên chưa chốt để tiếp\ntục sau;
+endif
+stop
+@enduml

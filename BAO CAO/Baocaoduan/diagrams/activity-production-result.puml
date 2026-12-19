@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+start
+:Chọn lô, công đoạn và phiếu\ngiao việc;\nđọc phân công, giao nhận và\nkết quả cũ;
+repeat
+ :Nhập / bổ sung nguyên liệu\nvà vàng giao cho thợ;
+ if (Đã có kết quả gia công?) then (Có)
+  :Nhập số thực hiện, đạt, lỗi;\ntrọng lượng sản phẩm và phần\nthu hồi;
+  :Đối chiếu lũy kế sản lượng,\nvàng giao,\nnhận lại và phần thợ còn giữ;
+  if (Đủ điều kiện đối soát\nhoàn tất?) then (Có)
+   :Xác định chênh lệch / hao\nhụt;\nbổ sung giải trình nếu có;
+  else (Không)
+   :Theo dõi phần chưa hoàn tất;\nchưa xác nhận đối soát hoàn\ntất;
+  endif
+ else (Chỉ giao nguyên liệu)
+  :UC14 - Chỉ ghi phát sinh giao;\ngiữ công việc chưa hoàn thành;
+ endif
+ :Yêu cầu lưu; xem tổng hợp\nvà xác nhận kết quả;
+ if (Xác nhận lưu?) then (Không)
+  :Không ghi; tiếp tục rà soát;
+ else (Có)
+  :Kiểm tra quyền, trạng thái,\ndữ liệu,\nphiên bản và điều kiện sửa /\nđối soát;\nlưu nhất quán nếu hợp lệ;
+  if (Lưu thành công?) then (Có)
+   :Thông báo đã ghi nhận phát\nsinh,\nkết quả và trạng thái tương\nứng;
+  else (Không)
+   :Từ chối / hoàn tác; chỉ rõ\nlỗi;\nđối chiếu lại dữ liệu hiện\nhành;
+  endif
+ endif
+ backward :Giữ dữ liệu nhập để bổ sung\nhoặc sửa;
+repeat while (Chưa lưu thành công?) is (Có) not (Không)
+:Hiển thị kết quả, giao nhận\nvà tiến độ;\nlàm căn cứ theo dõi và tính\ncông;
+stop
+@enduml

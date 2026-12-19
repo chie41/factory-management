@@ -1,0 +1,37 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+actor "Quản lý hệ thống" as admin
+actor "Kế toán" as accountant
+actor "Quản lý sản xuất" as production
+actor "Tổng quản lý" as owner
+rectangle "Hệ thống quản lý xưởng - quản trị và danh mục" {
+ usecase "UC01\nĐăng nhập hệ thống" as UC01
+ usecase "UC02\nQuản lý tài khoản truy cập" as UC02
+ usecase "UC03\nQuản lý phân quyền người dùng" as UC03
+ usecase "UC04\nQuản lý hồ sơ nhân viên" as UC04
+ usecase "UC05\nQuản lý thông tin khách hàng" as UC05
+ usecase "UC06\nQuản lý danh mục cấu kiện" as UC06
+ usecase "UC07\nQuản lý mẫu mã và định mức\nsản phẩm" as UC07
+ usecase "UC08\nThiết lập quy trình sản xuất\nmẫu" as UC08
+}
+admin -- UC01
+admin -- UC02
+admin -- UC03
+admin -- UC04
+admin -- UC05
+accountant -- UC01
+accountant -- UC05
+accountant -- UC07 : cập nhật giá công
+production -- UC01
+production -- UC06
+production -- UC07
+production -- UC08
+owner -- UC01
+@enduml

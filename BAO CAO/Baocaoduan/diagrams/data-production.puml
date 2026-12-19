@@ -1,0 +1,27 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+
+hide circle
+hide methods
+entity design_models
+entity production_batches
+entity batch_workflow_snapshots
+entity batch_steps
+entity batch_step_dependencies
+entity batch_assignments
+entity batch_outputs
+entity batch_material_movements
+design_models ||--o{ production_batches
+production_batches ||--o{ batch_workflow_snapshots
+production_batches ||--o{ batch_steps
+batch_steps ||--o{ batch_step_dependencies : "bước sau"
+batch_steps ||--o{ batch_step_dependencies : "bước trước"
+batch_steps ||--o{ batch_assignments
+batch_steps ||--o{ batch_outputs
+batch_steps ||--o{ batch_material_movements
+
+@enduml

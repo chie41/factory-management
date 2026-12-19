@@ -1,0 +1,55 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+skinparam roundcorner 8
+
+hide circle
+hide methods
+entity "Khách hàng" as Customer {
+ mã khách
+ thông tin liên hệ
+}
+entity "Giao dịch khách hàng" as Ledger {
+ khách hàng
+ ngày nghiệp vụ
+ loại giao dịch
+ người ghi nhận
+}
+entity "Dòng giao dịch" as Line {
+ giao dịch
+ mẫu / nhóm mẫu
+ số lượng, trọng lượng
+ giá công được ghi nhận
+}
+entity "Giá theo khách" as Price {
+ khách hàng
+ nhóm mẫu
+ đơn giá
+}
+entity "Mẫu mã" as Design {
+ mã mẫu
+ nhóm mẫu
+}
+entity "Định mức" as BOM {
+ mẫu mã
+ cấu kiện
+ số lượng
+}
+entity "Cấu kiện" as Component {
+ mã cấu kiện
+ thông tin mô tả
+}
+Customer ||--o{ Ledger
+Ledger ||--o{ Line
+Customer ||--o{ Price
+Design ||--o{ BOM
+Component ||--o{ BOM
+note bottom of Line
+ Lưu thông tin tại thời điểm giao dịch.
+ Dữ liệu cũ có thể chỉ xác định đến nhóm mẫu.
+end note
+
+@enduml

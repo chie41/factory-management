@@ -1,0 +1,77 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Quản lý sản xuất" as U
+participant "Màn hình kế hoạch lô" as UI
+participant "API lô sản xuất" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Mở tạo / điều chỉnh lô và chọn mẫu
+activate UI
+UI -> S: Yêu cầu dữ liệu
+activate S
+S -> DB: Đọc mẫu, quy trình và phiên bản lô
+activate DB
+DB --> S: Kế hoạch, nguồn và phân công hiện\ntại
+deactivate DB
+S --> UI: Dữ liệu được phép xem
+deactivate S
+UI --> U: Hiển thị bản nháp kế hoạch
+deactivate UI
+
+ref over U, UI
+ Đổi mẫu / khôi phục nguồn (A2, A3):
+ xác nhận bỏ chỉnh sửa; hủy thì giữ bản nháp.
+end ref
+loop Rà soát kế hoạch đến khi lưu hoặc hủy
+ U -> UI: Nhập kế hoạch, chỉnh quy trình lô
+ activate UI
+ opt Phân công ngay (tùy chọn)
+  U -> UI: Chọn thợ cho một số / mọi công đoạn
+  UI --> U: Cập nhật phân công trên bản nháp
+ end
+ alt Hủy lập kế hoạch
+  U -> UI: Chọn Hủy
+  UI --> U: Xác nhận bỏ thay đổi nếu có
+  alt Đồng ý bỏ
+   UI --> U: Quay về danh sách; không lưu
+  else Tiếp tục nhập
+   UI --> U: Giữ bản nháp
+  end
+ else Tạo / cập nhật lô
+  U -> UI: Gửi lưu kế hoạch
+  UI -> S: Kế hoạch, phiên bản và phân công
+  activate S
+  S -> DB: Kiểm tra nguồn và điều kiện sửa; lưu\nlô, quy trình, phân công nhất quán
+  activate DB
+  DB --> S: Kết quả hoàn tất / từ chối / hoàn\ntác
+  deactivate DB
+  alt Thành công
+   S --> UI: Chi tiết lô và phân công
+   UI --> U: Hiển thị lô và phân công đã lưu
+  else Bị từ chối hoặc lỗi lưu
+   S --> UI: Lý do từ chối / xung đột / lỗi
+   UI --> U: Giữ bản nháp để sửa hoặc đối chiếu
+  end
+  deactivate S
+ end
+ deactivate UI
+end
+@enduml

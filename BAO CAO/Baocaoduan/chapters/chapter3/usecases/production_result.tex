@@ -1,0 +1,398 @@
+% !TeX root = ../../../main.tex
+
+\subsection{Ca sử dụng - Ghi nhận kết quả sản xuất}
+
+Ca sử dụng này mô tả quá trình người quản lý ghi nhận
+kết quả thực hiện các công đoạn sản xuất của thợ,
+bao gồm thông tin giao nhận nguyên liệu, số lượng
+sản phẩm thực hiện và trọng lượng vàng giao nhận.
+
+Trên cơ sở dữ liệu đã ghi nhận, hệ thống hỗ trợ
+đối soát sản lượng, xác định chênh lệch và hao hụt
+trong quá trình gia công. Kết quả được sử dụng để
+theo dõi tiến độ lô sản xuất, quản lý vàng giao
+nhận và làm căn cứ tính tiền công cho thợ.
+
+Trong quá trình ghi nhận kết quả, người dùng có thể thực hiện giao nhận nguyên liệu theo UC14 và đối soát nguyên liệu, hao hụt theo UC15. UC13 tập trung vào kết quả thực hiện công đoạn; hai ca liên quan vẫn có thể được thực hiện độc lập khi phát sinh giao nhận hoặc đến thời điểm đối soát.
+
+\clearpage
+
+{\small
+\begin{longtable}{|p{3.4cm}|p{10.1cm}|}
+    \caption{Đặc tả ca sử dụng UC13 - Ghi nhận kết quả sản xuất}
+    \label{table:production-result}\\
+    \hline
+    \textbf{ID} & UC13 \\ \hline
+    \endfirsthead
+
+    \caption[]{Đặc tả ca sử dụng UC13 - Ghi nhận kết quả sản xuất (tiếp theo)}\\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \textbf{Ca sử dụng} &
+    Ghi nhận kết quả sản xuất \\ \hline
+
+    \textbf{Tác nhân} &
+    Quản lý sản xuất hoặc người được cấp quyền
+    ghi nhận và đối soát kết quả sản xuất.
+    \\ \hline
+
+    \textbf{Mục tiêu} &
+    Ghi nhận kết quả thực hiện công đoạn, đối
+    soát sản lượng và lượng vàng giao nhận của
+    thợ, xác định chênh lệch và hao hụt, làm
+    cơ sở theo dõi tiến độ sản xuất và tính
+    tiền công gia công.
+    \\ \hline
+
+    \textbf{Sự kiện kích hoạt} &
+    Phát sinh thông tin giao nhận nguyên liệu
+    hoặc kết quả thực hiện công việc của thợ
+    cần được ghi nhận và đối soát trên hệ thống.
+    \\ \hline
+
+    \textbf{Tiền điều kiện} &
+    Người dùng đã đăng nhập và có quyền ghi
+    nhận kết quả sản xuất. Lô sản xuất và
+    công đoạn tương ứng đã tồn tại. Thợ thực
+    hiện đã được phân công hoặc xác định thông
+    qua phiếu giao việc. Các thông tin thực tế
+    cần ghi nhận đã được người quản lý tiếp nhận.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng chính}} \\ \hline
+
+    \textbf{Tác nhân} & \textbf{Hệ thống} \\ \hline
+
+    1. Mở chức năng ghi nhận kết quả sản xuất. &
+    Hiển thị danh sách lô sản xuất, các công
+    đoạn, thông tin phân công thợ và tình
+    trạng thực hiện tương ứng.
+    \\ \hline
+
+    2. Chọn lô sản xuất, công đoạn và phiếu
+    giao việc cần ghi nhận. &
+    Hiển thị thông tin công việc, thợ thực
+    hiện, số lượng cần gia công, thông tin
+    nguyên liệu đã giao, kết quả đã ghi nhận
+    và các số liệu giao nhận trước đó.
+    \\ \hline
+
+    3. Nhập hoặc bổ sung thông tin giao nhận
+    nguyên liệu của thợ. &
+    Ghi nhận thông tin về lượng nguyên liệu,
+    trọng lượng vàng giao cho thợ và các lần
+    giao nhận liên quan đến công việc.
+    Hiển thị số liệu giao nhận đã nhập để
+    người dùng kiểm tra.
+    \\ \hline
+
+    4. Nhập kết quả thực hiện công đoạn. &
+    Tiếp nhận số lượng sản phẩm thực hiện,
+    số lượng đạt yêu cầu, số lượng lỗi,
+    trọng lượng sản phẩm sau gia công và
+    các thông tin kết quả liên quan.
+    \\ \hline
+
+    5. Nhập thông tin vàng và nguyên liệu
+    thu hồi sau gia công. &
+    Ghi nhận trọng lượng sản phẩm, vàng
+    và nguyên liệu được hoàn trả hoặc
+    chuyển giao theo nghiệp vụ thực tế.
+    Tổng hợp số liệu giao nhận tương ứng
+    với công việc của thợ.
+    \\ \hline
+
+    6. Kiểm tra và đối soát kết quả sản xuất. &
+    Đối chiếu số lượng được giao với số
+    lượng đã thực hiện và số lượng còn lại.
+    Tổng hợp lượng vàng đã giao, lượng
+    vàng đã nhận lại và lượng còn đang
+    được thợ quản lý nếu có.
+    Tính toán chênh lệch và hao hụt theo
+    quy tắc nghiệp vụ tương ứng.
+    \\ \hline
+
+    7. Rà soát kết quả đối soát, bổ sung
+    giải trình hoặc ghi chú nếu cần và
+    yêu cầu lưu kết quả. &
+    Hiển thị tổng hợp kết quả sản xuất,
+    số liệu giao nhận vàng, chênh lệch
+    và hao hụt để người dùng kiểm tra
+    trước khi xác nhận.
+    \\ \hline
+
+    8. Xác nhận lưu kết quả sản xuất. &
+    Kiểm tra quyền, tính hợp lệ của dữ
+    liệu, trạng thái công đoạn và các
+    số liệu đã ghi nhận trước đó.
+    Nếu hợp lệ, lưu kết quả sản xuất,
+    thông tin giao nhận và kết quả
+    đối soát một cách nhất quán.
+    \\ \hline
+
+    9. Xem kết quả ghi nhận. &
+    Thông báo lưu thành công; cập nhật
+    sản lượng thực hiện, tình trạng
+    công đoạn, số liệu vàng giao nhận
+    và tiến độ của lô sản xuất.
+    Dữ liệu được sử dụng làm căn cứ
+    theo dõi hao hụt và tính tiền công
+    cho thợ.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng thay thế}} \\ \hline
+
+    \textbf{A1. Ghi nhận giao nguyên liệu trước} &
+    Tại bước 3, nếu thợ mới nhận nguyên
+    liệu và chưa hoàn thành công việc,
+    người dùng chỉ ghi nhận thông tin
+    giao nguyên liệu. Hệ thống lưu phát
+    sinh giao nhận và giữ nguyên trạng
+    thái công việc chưa hoàn thành.
+    Kết quả sản xuất được bổ sung sau.
+    \\ \hline
+
+    \textbf{A2. Ghi nhận kết quả từng phần} &
+    Tại bước 4, nếu thợ chưa thực hiện
+    hết số lượng được giao, người dùng
+    ghi nhận phần sản phẩm đã hoàn
+    thành và các thông tin giao nhận
+    tương ứng. Hệ thống cập nhật kết quả
+    lũy kế, xác định phần công việc còn
+    lại và không tự động kết thúc công
+    việc khi chưa đủ điều kiện.
+    \\ \hline
+
+    \textbf{A3. Phát sinh sản phẩm lỗi} &
+    Tại bước 4, nếu có sản phẩm không
+    đạt yêu cầu, người dùng ghi nhận
+    số lượng lỗi, tình trạng sản phẩm
+    và nguyên nhân nếu có. Hệ thống
+    theo dõi riêng số lượng đạt yêu
+    cầu và số lượng lỗi, không tính
+    sản phẩm lỗi vào sản lượng đạt.
+    \\ \hline
+
+    \textbf{A4. Chưa hoàn tất đối soát} &
+    Tại bước 6, nếu chưa có đầy đủ
+    số liệu giao nhận hoặc thợ vẫn
+    còn giữ nguyên liệu, người dùng
+    ghi nhận các thông tin thực tế
+    hiện có. Hệ thống theo dõi phần
+    vàng chưa được đối soát và cho
+    phép bổ sung số liệu sau.
+    Không xác định toàn bộ lượng vàng
+    chưa hoàn trả là hao hụt.
+    \\ \hline
+
+    \textbf{A5. Phát sinh chênh lệch hoặc hao hụt} &
+    Tại bước 6, nếu kết quả đối soát
+    phát sinh chênh lệch, hệ thống
+    hiển thị số liệu để người dùng
+    kiểm tra. Người dùng rà soát các
+    lần giao nhận, bổ sung giải trình
+    hoặc điều chỉnh thông tin chưa
+    chính xác trước khi tiếp tục
+    xác nhận kết quả tại bước 7.
+    \\ \hline
+
+    \textbf{A6. Điều chỉnh kết quả đã ghi nhận} &
+    Người có quyền mở thông tin kết
+    quả sản xuất đã lưu để bổ sung
+    hoặc điều chỉnh dữ liệu.
+    Hệ thống kiểm tra điều kiện sửa
+    đổi, cập nhật các số liệu liên
+    quan và lưu lịch sử thay đổi.
+    Nếu dữ liệu không còn được phép
+    điều chỉnh, xử lý theo E6.
+    \\ \hline
+
+    \textbf{A7. Hủy xác nhận lưu kết quả} &
+    Tại bước 8, người dùng hủy xác nhận.
+    Hệ thống không ghi nhận thay đổi
+    từ lần lưu đang thực hiện và giữ
+    dữ liệu đã nhập để người dùng
+    tiếp tục rà soát hoặc điều chỉnh.
+    \\ \hline
+
+    \multicolumn{2}{|l|}{\textbf{Luồng ngoại lệ}} \\ \hline
+
+    \textbf{E1. Thông tin công việc không hợp lệ} &
+    Tại bước 2 hoặc bước 8, nếu lô,
+    công đoạn hoặc phiếu giao việc
+    không tồn tại hay không còn đủ
+    điều kiện ghi nhận kết quả, hệ
+    thống thông báo và từ chối thao tác.
+    Người dùng kiểm tra lại công
+    việc cần ghi nhận.
+    \\ \hline
+
+    \textbf{E2. Số liệu sản xuất không hợp lệ} &
+    Tại bước 8, nếu số lượng nhập
+    không hợp lệ, các số liệu sản
+    lượng không nhất quán hoặc kết
+    quả vượt giới hạn được phép
+    ghi nhận của công việc, hệ thống
+    thông báo nội dung cần sửa.
+    Người dùng quay lại bước 4 để
+    điều chỉnh dữ liệu.
+    \\ \hline
+
+    \textbf{E3. Số liệu giao nhận không hợp lệ} &
+    Nếu trọng lượng vàng, nguyên
+    liệu hoặc thông tin giao nhận
+    không hợp lệ, hệ thống từ chối
+    lưu và chỉ rõ dữ liệu cần kiểm
+    tra. Người dùng quay lại bước 3
+    hoặc bước 5 để điều chỉnh.
+    \\ \hline
+
+    \textbf{E4. Không đủ điều kiện đối soát} &
+    Tại bước 6 hoặc bước 8, nếu
+    thiếu dữ liệu cần thiết để
+    hoàn tất đối soát, hệ thống
+    thông báo các thông tin còn
+    thiếu và không xác nhận kết
+    quả đối soát hoàn tất.
+    Người dùng bổ sung dữ liệu
+    hoặc tiếp tục theo dõi công
+    việc chưa hoàn tất.
+    \\ \hline
+
+    \textbf{E5. Dữ liệu đã thay đổi} &
+    Nếu thông tin phân công, sản
+    lượng hoặc số liệu giao nhận
+    đã thay đổi trong quá trình
+    nhập kết quả, hệ thống thông
+    báo để người dùng đối chiếu
+    lại dữ liệu hiện hành.
+    Không ghi đè dữ liệu theo
+    thông tin không còn phù hợp.
+    \\ \hline
+
+    \textbf{E6. Kết quả không được phép điều chỉnh} &
+    Tại luồng A6, nếu dữ liệu đã
+    được chốt hoặc được sử dụng
+    trong nghiệp vụ liên quan
+    và không còn đủ điều kiện sửa,
+    hệ thống từ chối điều chỉnh
+    và thông báo nguyên nhân.
+    Dữ liệu đã ghi nhận được
+    giữ nguyên.
+    \\ \hline
+
+    \textbf{E7. Không đủ quyền} &
+    Khi truy cập, ghi nhận hoặc
+    điều chỉnh kết quả, nếu người
+    dùng không có quyền tương
+    ứng, hệ thống thông báo và
+    từ chối thao tác.
+    Không phát sinh thay đổi
+    dữ liệu từ yêu cầu bị từ chối.
+    \\ \hline
+
+    \textbf{E8. Lỗi lưu kết quả sản xuất} &
+    Tại bước 8, nếu quá trình
+    lưu xảy ra lỗi, hệ thống
+    hoàn tác các thay đổi thuộc
+    lần lưu thất bại, thông báo
+    lỗi và giữ dữ liệu đang nhập
+    để người dùng kiểm tra hoặc
+    thực hiện lại. Không ghi nhận
+    kết quả sản xuất và số liệu
+    giao nhận dở dang.
+    \\ \hline
+
+    \textbf{Hậu điều kiện} &
+    Khi lưu thành công, kết quả
+    sản xuất, thông tin giao nhận
+    nguyên liệu và vàng của thợ
+    được ghi nhận theo công việc
+    và công đoạn tương ứng.
+    Sản lượng thực hiện, tiến độ
+    sản xuất, chênh lệch và hao
+    hụt được cập nhật theo dữ
+    liệu thực tế. Kết quả được
+    sử dụng làm cơ sở tính tiền
+    công và tổng hợp số liệu sản
+    xuất.
+
+    Khi hủy hoặc lưu thất bại,
+    không phát sinh thay đổi từ
+    lần thao tác đó và không
+    làm mất dữ liệu đã ghi nhận
+    trước đó.
+    \\ \hline
+
+    \textbf{Quy tắc nghiệp vụ} &
+    Mỗi kết quả sản xuất phải
+    gắn với lô, công đoạn và
+    công việc của thợ tương ứng.
+
+    Sản lượng được ghi nhận theo
+    thực tế thực hiện, phân biệt
+    sản phẩm đạt yêu cầu, sản
+    phẩm lỗi và phần công việc
+    chưa hoàn thành.
+
+    Số liệu vàng giao nhận phải
+    được theo dõi theo từng công
+    việc và không được ghi nhận
+    trùng lặp.
+
+    Việc đối soát vàng phải sử
+    dụng số liệu có cùng cơ sở
+    quy đổi và tính đến lượng
+    vàng còn đang được thợ quản lý.
+
+    Chênh lệch vàng giao nhận
+    chưa mặc nhiên là hao hụt
+    khi công việc chưa hoàn
+    tất đối soát.
+
+    Chỉ ghi nhận hoàn thành công
+    việc khi đáp ứng các điều
+    kiện nghiệp vụ tương ứng.
+
+    Việc điều chỉnh kết quả không
+    được làm sai lệch dữ liệu
+    giao nhận, đối soát và các
+    nghiệp vụ liên quan đã được
+    ghi nhận.
+    \\ \hline
+
+\end{longtable}
+}
+
+Bảng \ref{table:production-result} trình bày quá
+trình ghi nhận kết quả thực hiện công đoạn sản
+xuất, từ thông tin giao nhận nguyên liệu, sản
+lượng gia công đến đối soát lượng vàng giao
+nhận và xác định hao hụt. Kết quả được sử dụng
+để theo dõi tiến độ lô sản xuất, kiểm soát vàng
+trong quá trình gia công và cung cấp dữ liệu
+cho nghiệp vụ tính tiền công của thợ.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.76\textheight,keepaspectratio]{diagrams/activity-production-result.png}
+\caption{Biểu đồ hoạt động ca sử dụng Ghi nhận kết quả sản xuất.}\label{fig:review-activity-production-result}
+\end{figure}
+
+Hình \ref{fig:review-activity-production-result} mô tả người dùng có thể chỉ giao nguyên liệu hoặc ghi kết quả từng phần, sản phẩm đạt và lỗi. Đối soát tính cả phần vàng thợ còn giữ; dữ liệu chưa đầy đủ không được xác nhận là đối soát hoàn tất.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{diagrams/sequence-production-result.png}
+\caption{Biểu đồ tuần tự ca sử dụng Ghi nhận kết quả sản xuất.}\label{fig:review-sequence-production-result}
+\end{figure}
+
+Hình \ref{fig:review-sequence-production-result} mô tả dữ liệu giao nhận và kết quả được đối chiếu theo công việc rồi xác nhận lưu. API kiểm tra phiên bản và điều kiện sửa; cập nhật sản lượng, trạng thái và lịch sử theo phần thực tế đã ghi nhận.
+
+\clearpage

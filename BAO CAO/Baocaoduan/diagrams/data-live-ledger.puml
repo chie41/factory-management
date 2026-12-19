@@ -1,0 +1,44 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 35
+skinparam ranksep 85
+hide circle
+hide methods
+top to bottom direction
+entity "Khách hàng\ncustomers" as customers {
+ id : PK
+ customer_code : UQ
+}
+entity "Giao dịch khách hàng\ncustomers_ledger" as customers_ledger {
+ id : PK
+ customer_id : FK
+ business_date
+}
+entity "Khoản thu tiền công\nledger_payments" as ledger_payments {
+ id : PK
+ customer_id : FK
+ amount / currency
+ paid_baht / status
+}
+entity "Phân bổ khoản thu\nledger_payment_allocations" as ledger_payment_allocations {
+ payment_id : PK, FK
+ ledger_id : PK, FK
+ allocated_baht
+}
+entity "Bút toán thu / chi\ncash_transactions" as cash_transactions {
+ id : PK
+ payment_id : FK, UQ [NULL]
+ refund_id : FK, UQ [NULL]
+ amount
+}
+customers "1" -- "0..*" customers_ledger
+customers "1" -- "0..*" ledger_payments
+customers_ledger "1" -- "0..*" ledger_payment_allocations
+ledger_payments "1" -- "0..*" ledger_payment_allocations
+ledger_payments "0..1" -- "0..1" cash_transactions
+@enduml

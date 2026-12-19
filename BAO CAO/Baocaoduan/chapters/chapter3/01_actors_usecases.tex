@@ -1,0 +1,134 @@
+% !TeX root = ../../main.tex
+\section{Xác định tác nhân và ca sử dụng}
+Phần này xác định các tác nhân tương tác với hệ thống và các ca sử dụng trong phạm vi dự án. Các nghiệp vụ được tổ chức theo mục tiêu công việc, làm cơ sở lựa chọn những ca sử dụng tiêu biểu để đặc tả và xây dựng các biểu đồ tương ứng.
+
+\subsection{Các tác nhân hệ thống}
+Hệ thống có bốn tác nhân chính, được phân chia theo trách nhiệm quản trị, kế toán, điều hành sản xuất và quản lý tổng thể. Mỗi tác nhân có phạm vi thao tác phù hợp với công việc; một người có thể đảm nhiệm nhiều vai trò khi được cấp quyền. Thợ là đối tượng được quản lý giao việc, giao nhận và tiền lương, không mặc nhiên là người trực tiếp sử dụng phần mềm.
+
+\begin{table}[H]
+\centering
+\caption{Các tác nhân chính của hệ thống}\label{tab:actors}
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{tabular}{|p{3.4cm}|p{10.1cm}|}
+\hline
+\textbf{Tác nhân} & \textbf{Vai trò trong hệ thống} \\ \hline
+Quản lý hệ thống & Quản lý tài khoản, phân quyền, hồ sơ nhân viên và khách hàng; thực hiện quyền quản trị đối với tịnh vàng và lương thợ, bao gồm mở lại phiên tịnh vàng và phiên tính lương thợ đã khóa. \\ \hline
+Kế toán & Quản lý khách hàng, sổ giao dịch, công nợ và thanh toán tiền công; ghi nhận kết quả giao hàng theo quyền; quản lý giá công mẫu mã, sổ thu/chi, kho vật dụng và sổ lương thợ. \\ \hline
+Quản lý sản xuất & Tiếp nhận đơn hàng, phân bổ giữ hàng và ghi nhận kết quả giao hàng; quản lý lô sản xuất, phân công, kết quả công đoạn, mẫu mã và cấu kiện. \\ \hline
+Tổng quản lý & Xem thông tin của tất cả các phân hệ; theo dõi bảng tổng quan (dashboard), báo cáo số liệu và quản lý tịnh vàng. \\ \hline
+\end{tabular}
+}
+\end{table}
+
+Bảng \ref{tab:actors} trình bày phạm vi trách nhiệm của từng tác nhân. Tổng quản lý được xem thông tin trên toàn hệ thống và thực hiện nghiệp vụ tịnh vàng. Quyền mở lại phiên tịnh vàng hoặc phiên tính lương thợ đã khóa chỉ thuộc Quản lý hệ thống, nhằm kiểm soát việc điều chỉnh dữ liệu sau khi chốt phiên. Các thao tác được kiểm tra theo quyền của tài khoản.
+
+\subsection{Ca sử dụng}
+Các ca sử dụng được chia theo những nhóm công việc chính của xưởng, gồm quản trị và danh mục, đơn hàng và giao hàng, sản xuất, sổ khách hàng và thu chi, vật dụng và lương thợ, tịnh vàng. Các biểu đồ dưới đây trình bày mối liên hệ giữa tác nhân và công việc trong từng nhóm, làm cơ sở mô tả các luồng nghiệp vụ tiêu biểu ở phần tiếp theo.
+
+
+\clearpage
+\subsubsection*{Biểu đồ ca sử dụng tổng quát}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{diagrams/usecase-access.png}
+\caption{Biểu đồ ca sử dụng nhóm quản trị và danh mục.}\label{fig:uc-access}
+\end{figure}
+
+Hình \ref{fig:uc-access} mô tả các chức năng đăng nhập, quản trị tài khoản và duy trì dữ liệu dùng chung. Hồ sơ khách hàng, mẫu mã và quy trình sản xuất là cơ sở để người dùng thực hiện các nghiệp vụ của xưởng.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{diagrams/usecase-orders.png}
+\caption{Biểu đồ ca sử dụng nhóm đơn hàng và giao hàng.}\label{fig:uc-orders}
+\end{figure}
+
+Hình \ref{fig:uc-orders} thể hiện quá trình tiếp nhận nhu cầu, phân bổ thành phẩm và ghi nhận kết quả giao hàng theo đơn. Các chức năng này liên kết thông tin đặt hàng với tồn kho và phát sinh trong sổ khách hàng.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{diagrams/usecase-production.png}
+\caption{Biểu đồ ca sử dụng nhóm sản xuất.}\label{fig:uc-production}
+\end{figure}
+
+Hình \ref{fig:uc-production} trình bày các công việc lập kế hoạch, phân công và ghi nhận kết quả sản xuất. Giao nhận nguyên liệu và đối soát hao hụt hỗ trợ theo dõi quá trình thực hiện của từng lô, công đoạn và thợ.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{diagrams/usecase-ledger.png}
+\caption{Biểu đồ ca sử dụng nhóm sổ khách hàng và thu chi.}\label{fig:uc-ledger}
+\end{figure}
+
+Hình \ref{fig:uc-ledger} mô tả việc ghi nhận giao dịch, thanh toán và theo dõi công nợ. Các nghiệp vụ thu chi, xử lý hàng trả và báo cáo hỗ trợ kế toán kiểm soát phát sinh và Tổng quản lý theo dõi hoạt động của xưởng.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{diagrams/usecase-resources.png}
+\caption{Biểu đồ ca sử dụng nhóm vật dụng và lương thợ.}\label{fig:uc-resources}
+\end{figure}
+
+Hình \ref{fig:uc-resources} thể hiện việc ghi nhận nhập xuất vật dụng, tính lương và chốt phiên lương. Quyền mở lại phiên đã khóa được dành cho Quản lý hệ thống để kiểm soát các điều chỉnh sau khi chốt.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{diagrams/usecase-gold.png}
+\caption{Biểu đồ ca sử dụng nhóm tịnh vàng.}\label{fig:uc-gold}
+\end{figure}
+
+Hình \ref{fig:uc-gold} trình bày các công việc thực hiện, chốt và mở lại phiên tịnh vàng. Tổng quản lý thực hiện và chốt phiên; Quản lý hệ thống xử lý việc mở lại khi cần điều chỉnh số liệu đã khóa.
+
+\clearpage
+\subsubsection*{Danh sách các ca sử dụng}
+Bảng \ref{table:danh_sach_uc} tổng hợp các ca sử dụng chính của hệ thống. Mỗi ca có một mã định danh thống nhất với các biểu đồ và bảng đặc tả chi tiết.
+
+{\renewcommand{\baselinestretch}{1.0}\small
+\begin{longtable}{|p{2.2cm}|p{11.3cm}|}
+\caption{Danh sách các ca sử dụng chính của hệ thống}\label{table:danh_sach_uc}\\
+\hline
+\textbf{ID} & \textbf{Ca sử dụng} \\ \hline
+\endfirsthead
+\caption[]{Danh sách các ca sử dụng chính của hệ thống (tiếp theo)}\\
+\hline
+\textbf{ID} & \textbf{Ca sử dụng} \\ \hline
+\endhead
+\endfoot
+UC01 & Đăng nhập hệ thống \\ \hline
+UC02 & Quản lý tài khoản truy cập \\ \hline
+UC03 & Quản lý phân quyền người dùng \\ \hline
+UC04 & Quản lý hồ sơ nhân viên \\ \hline
+UC05 & Quản lý thông tin khách hàng \\ \hline
+UC06 & Quản lý danh mục cấu kiện \\ \hline
+UC07 & Quản lý mẫu mã và định mức sản phẩm \\ \hline
+UC08 & Thiết lập quy trình sản xuất mẫu \\ \hline
+UC09 & Tiếp nhận đơn hàng \\ \hline
+UC10 & Phân bổ giữ hàng cho các đơn hàng \\ \hline
+UC11 & Lập kế hoạch lô sản xuất \\ \hline
+UC12 & Phân công sản xuất cho thợ \\ \hline
+UC13 & Ghi nhận kết quả sản xuất \\ \hline
+UC14 & Giao nhận và luân chuyển nguyên liệu sản xuất \\ \hline
+UC15 & Đối soát nguyên liệu và hao hụt sản xuất \\ \hline
+UC16 & Ghi nhận kết quả giao hàng \\ \hline
+UC17 & Ghi nhận giao dịch khách hàng \\ \hline
+UC18 & Theo dõi và đối chiếu công nợ khách hàng \\ \hline
+UC19 & Ghi nhận thanh toán tiền công \\ \hline
+UC20 & Ghi nhận khoản thu, chi \\ \hline
+UC21 & Đối soát và duyệt khoản thu, chi \\ \hline
+UC22 & Tổng hợp và chốt kỳ thu chi \\ \hline
+UC23 & Tiếp nhận hàng khách trả \\ \hline
+UC24 & Duyệt xử lý hàng trả và hoàn tiền \\ \hline
+UC25 & Ghi nhận nhập, xuất vật dụng \\ \hline
+UC26 & Tính lương thợ theo phiên \\ \hline
+UC27 & Chốt phiên tính lương thợ \\ \hline
+UC28 & Mở lại phiên tính lương thợ \\ \hline
+UC29 & Thực hiện tịnh vàng hằng ngày \\ \hline
+UC30 & Chốt phiên tịnh vàng \\ \hline
+UC31 & Mở lại phiên tịnh vàng \\ \hline
+UC32 & Xem bảng tổng quan và báo cáo số liệu \\ \hline
+\end{longtable}
+}
+
+\clearpage

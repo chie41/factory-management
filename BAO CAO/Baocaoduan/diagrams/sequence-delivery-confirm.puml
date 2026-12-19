@@ -1,0 +1,55 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 16
+skinparam dpi 200
+skinparam roundcorner 0
+skinparam activity {
+ BackgroundColor White
+ BorderColor Black
+ DiamondBackgroundColor White
+}
+skinparam sequence {
+ ParticipantBackgroundColor #EEEEEE
+ ParticipantBorderColor Black
+ ActorBackgroundColor #EEEEEE
+ ActorBorderColor Black
+ LifeLineBorderColor #777777
+ ActivationBorderColor Black
+ ActivationBackgroundColor White
+}
+actor "Người được cấp quyền" as U
+participant "Màn hình kết quả giao hàng" as UI
+participant "API kết quả giao hàng" as S
+database "Cơ sở dữ liệu" as DB
+U -> UI: Rà soát phiếu đã lưu; chọn Xác nhận
+activate UI
+UI --> U: Cảnh báo khóa phiếu; hiển thị tổng\nhợp
+deactivate UI
+alt Hủy xác nhận
+ U -> UI: Chọn Hủy
+ activate UI
+ UI --> U: Giữ kết quả đã lưu; phiếu chưa khóa
+ deactivate UI
+else Đồng ý xác nhận
+ U -> UI: Xác nhận kết quả cuối cùng
+ activate UI
+ UI -> S: Phiếu và phiên bản cần xác nhận
+ activate S
+ S -> DB: Kiểm tra hiện hành; trong một giao\ndịch: khóa phiếu, cập nhật đơn và\ntạo\nsổ
+ activate DB
+ DB --> S: Kết quả và trạng thái phiếu
+ deactivate DB
+ alt Thành công hoặc yêu cầu đã được xử lý
+  S --> UI: Phiếu khóa, đơn đã giao và sổ liên\nkết
+  UI --> U: Hiển thị kết quả; không cho sửa trực\ntiếp
+ else Bị từ chối hoặc lỗi ghi sổ
+  S --> UI: Lý do; không ghi một phần lần xác\nnhận
+  UI --> U: Giữ số liệu đã lưu để rà soát lại
+ end
+ deactivate S
+ deactivate UI
+end
+note over UI,DB: Một kết quả xác nhận chỉ tạo một giao dịch.\nKhông đồng nghĩa đã thanh toán tiền công.
+@enduml

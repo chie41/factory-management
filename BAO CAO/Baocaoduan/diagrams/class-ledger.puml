@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 180
+
+skinparam classAttributeIconSize 0
+class QuickEntryController {
+ +options(kind, q)
+ +save(dto, req)
+ +update(id, dto, req)
+}
+class QuickEntryService {
+ +options(actor, kind, search)
+ +save(dto, actor, ...)
+ +eligibleEmployees(client)
+}
+class RbacService {
+ +require(actor, permissions, client)
+ +effective(actor, client)
+}
+class LedgerWorkflowService
+class LaborPricingService
+QuickEntryController --> QuickEntryService : service
+QuickEntryService --> RbacService : rbac
+QuickEntryService --> LedgerWorkflowService : workflow
+QuickEntryService --> LaborPricingService : pricing
+
+@enduml

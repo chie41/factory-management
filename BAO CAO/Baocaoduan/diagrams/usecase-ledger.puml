@@ -1,0 +1,38 @@
+@startuml
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 18
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+actor "Kế toán" as accountant
+actor "Tổng quản lý" as owner
+rectangle "Hệ thống quản lý xưởng - sổ khách hàng và thu chi" {
+ usecase "UC17\nGhi nhận giao dịch khách hàng" as UC17
+ usecase "UC18\nTheo dõi và đối chiếu công nợ\nkhách hàng" as UC18
+ usecase "UC19\nGhi nhận thanh toán tiền công" as UC19
+ usecase "UC20\nGhi nhận khoản thu, chi" as UC20
+ usecase "UC21\nĐối soát và duyệt khoản thu,\nchi" as UC21
+ usecase "UC22\nTổng hợp và chốt kỳ thu chi" as UC22
+ usecase "UC23\nTiếp nhận hàng khách trả" as UC23
+ usecase "UC24\nDuyệt xử lý hàng trả và hoàn\ntiền" as UC24
+ usecase "UC32\nXem bảng tổng quan và báo cáo\nsố liệu" as UC32
+}
+accountant -- UC17
+accountant -- UC18
+accountant -- UC19
+accountant -- UC20
+accountant -- UC21
+accountant -- UC22
+accountant -- UC23
+accountant -- UC24
+owner -- UC18
+owner -- UC32
+note bottom of owner
+ Có quyền xem thông tin ở mọi phân hệ.
+ Quyền xem không bao gồm quyền sửa
+ hoặc mở lại phiên đã khóa.
+end note
+@enduml
